@@ -1,0 +1,5 @@
+/* Estilos próprios do modelo. Use SEMPRE um prefixo do seu jogo (aqui: .mod-). */
+.mod-pergunta {
+  font-size: clamp(80px, 18vmin, 160px); font-weight: 900; color: var(--rosa);
+  animation: entrar-mola .5s var(--mola) both;
+}

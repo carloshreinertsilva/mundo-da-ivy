@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Castelo</title>
+  <path d="M0,340 Q200,316 400,340 L400,396 L0,396 Z" data-regiao="1" data-cor-original="#7BD389" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M126,344 L126,196 L126.0,196 L147.1,196 L147.1,178 L168.3,178 L168.3,196 L189.4,196 L189.4,178 L210.6,178 L210.6,196 L231.7,196 L231.7,178 L252.9,178 L252.9,196 L274.0,196 L274,344 Z" data-regiao="2" data-cor-original="#D6CCC2" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M54,344 L54,158 L134,158 L134,344 Z" data-regiao="3" data-cor-original="#E3D5CA" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M44,162 L94,72 L144,162 Z" data-regiao="4" data-cor-original="#7B2CBF" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M94,72 L94,34" data-fixo="1" pointer-events="none" fill="none" stroke="#3B2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M94,30 L140,46 L94,64 Z" data-regiao="5" data-cor-original="#FFB703" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M80,250 L80,222 Q94,204 108,222 L108,250 Z" data-regiao="6" data-cor-original="#9ED8F5" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M266,344 L266,158 L346,158 L346,344 Z" data-regiao="7" data-cor-original="#E3D5CA" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M256,162 L306,72 L356,162 Z" data-regiao="8" data-cor-original="#7B2CBF" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M306,72 L306,34" data-fixo="1" pointer-events="none" fill="none" stroke="#3B2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M306,30 L352,46 L306,64 Z" data-regiao="9" data-cor-original="#FFB703" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M292,250 L292,222 Q306,204 320,222 L320,250 Z" data-regiao="10" data-cor-original="#9ED8F5" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M168,344 L168,272 Q200,236 232,272 L232,344 Z" data-regiao="11" data-cor-original="#8E5A3C" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M200,252 L200,344 M168,300 L232,300" data-fixo="1" pointer-events="none" fill="none" stroke="#3B2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M200,176 L200,130" data-fixo="1" pointer-events="none" fill="none" stroke="#3B2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M200,124 L246,140 L200,158 Z" data-regiao="12" data-cor-original="#E63946" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="200" cy="214" r="16" data-regiao="13" data-cor-original="#9ED8F5" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

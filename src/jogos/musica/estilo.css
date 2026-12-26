@@ -1,0 +1,401 @@
+/* Estilos do jogo Música (prefixo .mus-) */
+
+.mus-raiz {
+  position: relative; flex: 1 1 auto; min-height: 0;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: opacity .25s ease, transform .25s ease;
+  -webkit-user-select: none; user-select: none;
+}
+.mus-raiz.trocando .mus-area { opacity: 0; transform: scale(.97); }
+
+/* ---------------- painel: maestro, de quem é a vez, botões ---------------- */
+.mus-painel {
+  flex: none; display: flex; align-items: center; gap: 10px; min-height: 76px;
+}
+.mus-maestro { flex: none; width: 74px; height: 72px; display: grid; place-items: end center; }
+.mus-maestro .guia { width: 70px; }
+.mus-maestro .guia-amora { width: 66px; }
+.mus-maestro.cantando .guia-pulo { animation: mus-dancar .5s ease-in-out infinite alternate; }
+@keyframes mus-dancar { from { transform: rotate(-7deg) translateY(0); } to { transform: rotate(7deg) translateY(-6px); } }
+
+.mus-status { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mus-selo-vez {
+  flex: none; width: 58px; height: 58px; border-radius: 50%; background: #fff; border: var(--contorno);
+  box-shadow: 0 4px 0 rgba(59,36,64,.2); display: grid; place-items: center;
+}
+.mus-selo-vez svg { width: 70%; height: 70%; }
+.mus-status[data-vez="ouvir"] .mus-selo-vez { background: #FFF3B0; animation: mus-respirar 1.2s ease-in-out infinite; }
+.mus-status[data-vez="vez"] .mus-selo-vez { background: #D7F2BF; }
+.mus-selo-vez.entra { animation: entrar-mola .45s var(--mola) both; }
+.mus-status[data-vez="ouvir"] .mus-selo-vez.entra { animation: entrar-mola .45s var(--mola) both, mus-respirar 1.2s ease-in-out .45s infinite; }
+@keyframes mus-respirar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+.mus-pontos { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.mus-pontos i {
+  --cor: var(--grama);
+  width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--ameixa);
+  background: color-mix(in srgb, var(--cor) 28%, #fff);
+  transition: transform .2s var(--mola), background .2s;
+}
+.mus-pontos i.feito { background: var(--cor); transform: scale(1.15); }
+
+.mus-botoes { flex: none; display: flex; gap: 10px; align-items: center; }
+.mus-botoes .botao.redondo { width: 72px; height: 72px; }
+.mus-ouvir { background: var(--manga); }
+.mus-ouvir svg { width: 62%; height: 62%; }
+.mus-ouvir .onda { animation: mus-onda 1.6s ease-in-out infinite; }
+.mus-ouvir .onda2 { animation-delay: .2s; } .mus-ouvir .onda3 { animation-delay: .4s; }
+@keyframes mus-onda { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.mus-pronto svg { width: 64%; height: 64%; }
+.mus-play { background: var(--grama); }
+.mus-play.tocando { background: var(--coral); }
+.mus-limpar svg { width: 56%; height: 56%; }
+
+/* ---------------- área do instrumento ---------------- */
+.mus-area {
+  position: relative; flex: 1 1 auto; min-height: 0; min-width: 0;
+  display: flex; flex-direction: column; gap: 10px;
+  background: rgba(255, 255, 255, .55); border: var(--contorno); border-radius: 30px;
+  box-shadow: inset 0 -8px 0 rgba(59,36,64,.06), 0 6px 0 rgba(59,36,64,.15);
+  padding: 12px; overflow: hidden;
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+@media (orientation: landscape) {
+  .mus-raiz { flex-direction: row; }
+  .mus-painel { flex-direction: column; justify-content: space-between; width: 92px; min-height: 0; padding: 2px 0; }
+  .mus-status { flex-direction: column; flex-wrap: nowrap; justify-content: center; }
+  .mus-pontos { justify-content: center; max-width: 92px; }
+  .mus-botoes { flex-direction: column; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .mus-maestro { width: 64px; height: 58px; }
+  .mus-maestro .guia { width: 58px; }
+  .mus-maestro .guia-amora { width: 56px; }
+  .mus-selo-vez { width: 46px; height: 46px; }
+  .mus-pontos i { width: 16px; height: 16px; border-width: 2.5px; }
+  .mus-pontos { gap: 4px; }
+  .mus-botoes { gap: 8px; }
+  .mus-botoes .botao.redondo { width: 64px; height: 64px; }
+  .mus-area { padding: 8px; border-radius: 24px; }
+}
+
+/* ---------------- xilofone ---------------- */
+.mus-xilo { position: relative; flex: 1 1 auto; min-height: 0; touch-action: none; }
+.mus-xilo-barras {
+  position: relative; z-index: 1; width: 100%; height: 100%;
+  display: flex; flex-direction: column-reverse; align-items: center; justify-content: center;
+  gap: clamp(5px, 1.2vmin, 12px);
+}
+.mus-barra {
+  --cor: #ccc;
+  position: relative; flex: 1 1 0; min-height: 0; max-height: 104px;
+  width: calc(100% * (1 - var(--i) * .36 / var(--n)));
+  border-radius: 18px; border: 3.5px solid var(--ameixa);
+  background: var(--cor);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 45%, rgba(0,0,0,.08));
+  box-shadow: 0 5px 0 rgba(59,36,64,.28);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; touch-action: none; outline: none;
+  transition: transform .12s var(--mola), box-shadow .12s, filter .12s;
+}
+.mus-prego { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #E9E1EC; border: 2.5px solid var(--ameixa); top: 50%; margin-top: -5.5px; }
+.mus-prego.p1 { left: 7%; } .mus-prego.p2 { right: 7%; }
+.mus-barra-nome {
+  font-size: clamp(15px, 2.6vmin, 22px); font-weight: 900; color: var(--ameixa); opacity: .8; letter-spacing: .5px;
+  pointer-events: none;
+}
+.mus-barra.escura .mus-barra-nome { color: #fff; opacity: .95; }
+.mus-barra.tocada {
+  animation: mus-barra-pula .32s var(--mola);
+  filter: brightness(1.18) saturate(1.1);
+  box-shadow: 0 0 0 5px #fff, 0 0 22px 6px var(--cor), 0 3px 0 rgba(59,36,64,.28);
+}
+@keyframes mus-barra-pula { 0% { transform: scale(1); } 35% { transform: scale(.93, 1.12); } 70% { transform: scale(1.04, .97); } 100% { transform: scale(1); } }
+.mus-barra.proxima { animation: mus-brilho 1s ease-in-out infinite; z-index: 2; box-shadow: 0 0 0 6px #fff, 0 0 20px 8px var(--cor), 0 5px 0 rgba(59,36,64,.28); }
+.mus-barra.proxima.tocada { animation: mus-barra-pula .32s var(--mola); }
+@keyframes mus-brilho {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+.mus-xilo.bloqueado .mus-barra { cursor: default; }
+
+/* trilhos de madeira atrás das barras */
+.mus-xilo-trilho { position: absolute; z-index: 0; background: #C98C65; border: 3px solid var(--ameixa); border-radius: 8px; opacity: .85; }
+.mus-xilo-trilho.t1 { top: 3%; bottom: 3%; left: 22%; width: 12px; }
+.mus-xilo-trilho.t2 { top: 3%; bottom: 3%; right: 22%; width: 12px; }
+
+.mus-xilo-fx { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: visible; }
+.mus-notinha {
+  position: absolute; font-size: 34px; font-weight: 900; line-height: 1; color: #fff;
+  text-shadow: 0 0 6px var(--cor, #fff), 2px 2px 0 rgba(59,36,64,.35);
+  -webkit-text-stroke: 2px var(--ameixa);
+  animation: mus-notinha .95s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes mus-notinha {
+  0% { transform: translate(-50%, 0) scale(.4); opacity: 0; }
+  20% { transform: translate(-50%, -14px) scale(1.15); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx, 0px)), -70px) scale(.9) rotate(12deg); opacity: 0; }
+}
+
+@media (orientation: landscape) {
+  .mus-xilo-barras { flex-direction: row; }
+  .mus-barra {
+    width: auto; max-width: 118px; max-height: none; flex: 1 1 0;
+    height: calc(100% * (1 - var(--i) * .36 / var(--n)));
+    flex-direction: column;
+  }
+  .mus-prego { left: 50%; top: auto; margin: 0 0 0 -5.5px; }
+  .mus-prego.p1 { left: 50%; top: 6%; } .mus-prego.p2 { right: auto; bottom: 6%; }
+  .mus-xilo-trilho.t1 { left: 3%; right: 3%; top: 24%; bottom: auto; width: auto; height: 12px; }
+  .mus-xilo-trilho.t2 { left: 3%; right: 3%; bottom: 24%; top: auto; width: auto; height: 12px; }
+}
+
+/* ---------------- canção: título e "partitura" de bolinhas ---------------- */
+.mus-cabeca { flex: none; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; justify-content: center; }
+.mus-titulo {
+  display: flex; align-items: center; gap: 8px; background: #fff; border: var(--contorno); border-radius: 18px;
+  padding: 3px 14px 3px 6px; box-shadow: 0 4px 0 rgba(59,36,64,.18); max-width: 100%;
+}
+.mus-titulo-fig { width: 34px; height: 34px; flex: none; }
+.mus-titulo-txt { font-weight: 900; font-size: clamp(16px, 2.8vmin, 22px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mus-partitura { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 30px; flex-wrap: nowrap; max-width: 100%; }
+.mus-pnota {
+  --u: clamp(16px, 3.4vmin, 26px);
+  flex: 0 1 auto; display: block; height: var(--u); min-width: 10px;
+  width: calc(var(--u) * (.55 + var(--d) * .45));
+  border-radius: 999px; border: 2.5px solid var(--ameixa);
+  background: color-mix(in srgb, var(--cor) 30%, #fff);
+  transition: transform .2s var(--mola), background .2s;
+}
+.mus-pnota.feita { background: var(--cor); }
+.mus-pnota.atual { background: var(--cor); transform: scale(1.3); box-shadow: 0 0 0 3px #fff, 0 0 0 5.5px var(--ameixa); }
+
+/* ---------------- bateria dos bichos ---------------- */
+.mus-pads {
+  container-type: size;
+  flex: 1 1 auto; min-height: 0; width: 100%;
+  display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 14px;
+}
+.mus-pads[data-n="2"] { --s: max(min(46cqw, 88cqh), min(90cqw, 44cqh)); }
+.mus-pads[data-n="3"] { --s: max(min(30cqw, 88cqh), min(90cqw, 29cqh), min(46cqw, 44cqh)); }
+.mus-pads[data-n="4"] { --s: max(min(46cqw, 45cqh), min(23cqw, 88cqh)); }
+.mus-pads[data-n="5"] { --s: max(min(46cqw, 30cqh), min(30.5cqw, 45cqh), min(18.6cqw, 88cqh)); }
+.mus-pad {
+  --cor: #fff;
+  position: relative; width: calc(var(--s) - 4px); height: calc(var(--s) - 4px); min-width: 72px; min-height: 72px;
+  border-radius: 28%; border: var(--contorno); background: var(--cor);
+  background-image: radial-gradient(circle at 50% 35%, rgba(255,255,255,.65), rgba(255,255,255,0) 62%);
+  box-shadow: 0 8px 0 rgba(59,36,64,.28);
+  display: grid; place-items: center; padding: 0; cursor: pointer; touch-action: none;
+  transition: transform .1s var(--mola), box-shadow .1s;
+}
+.mus-pad-icone { width: 66%; height: 66%; display: block; pointer-events: none; }
+.mus-pad-icone svg { width: 100%; height: 100%; display: block; }
+.mus-pad-bicho {
+  position: absolute; right: -6%; bottom: -6%; width: 36%; height: 36%;
+  background: #fff; border: 3px solid var(--ameixa); border-radius: 50%; padding: 5%; pointer-events: none;
+  box-shadow: 0 3px 0 rgba(59,36,64,.2);
+}
+.mus-pad.batida { animation: mus-pad-bate .25s var(--mola); box-shadow: 0 0 0 6px #fff, 0 0 26px 8px var(--cor), 0 3px 0 rgba(59,36,64,.28); }
+@keyframes mus-pad-bate { 0% { transform: scale(1); } 40% { transform: scale(.9) translateY(4px); } 100% { transform: scale(1); } }
+.mus-pads.bloqueado .mus-pad { cursor: default; }
+
+/* pauta do ritmo */
+.mus-pauta { flex: none; display: flex; gap: 6px; align-items: stretch; justify-content: center; min-height: 54px; }
+.mus-slot {
+  flex: var(--d) 1 0; max-width: calc(var(--d) * 84px); min-width: 42px; height: 54px;
+  border-radius: 16px; border: 3px dashed rgba(59,36,64,.55); background: rgba(255,255,255,.8);
+  display: grid; place-items: center; transition: transform .15s var(--mola), background .15s;
+}
+.mus-slot-icone { width: 40px; height: 40px; opacity: .55; }
+.mus-slot-icone svg { width: 100%; height: 100%; display: block; }
+.mus-slot.tocando { background: var(--cor); border-style: solid; transform: scale(1.12); }
+.mus-slot.tocando .mus-slot-icone, .mus-slot.feito .mus-slot-icone { opacity: 1; }
+.mus-slot.feito { background: var(--cor); border-style: solid; border-color: var(--ameixa); }
+.mus-slot.atual { border-style: solid; border-color: var(--ameixa); animation: mus-respirar 1s ease-in-out infinite; }
+
+/* faixa do tempo: uma bolinha por tempo, acende no compasso */
+.mus-tempo { flex: none; display: flex; justify-content: center; gap: 12px; min-height: 22px; align-items: center; }
+.mus-tempo i {
+  width: 18px; height: 18px; border-radius: 50%; border: 3px solid rgba(59,36,64,.5); background: #fff;
+  transition: background .12s;
+}
+.mus-tempo i.aceso { background: var(--manga); border-color: var(--ameixa); animation: mus-tempo-bate .3s var(--mola); }
+@keyframes mus-tempo-bate { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1.1); } }
+
+/* ---------------- desafios de escolha ---------------- */
+.mus-cena { flex: 1 1 auto; min-height: 70px; display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.mus-opcoes {
+  --tam: clamp(96px, min(28vw, 30vh), 200px);
+  flex: none; display: flex; justify-content: center; align-items: center; gap: clamp(12px, 3vmin, 28px); padding-bottom: 6px;
+}
+/* enquanto o som toca, as opções ficam esmaecidas; um toque nelas só dá um "calma, ouve primeiro" */
+.mus-opcoes.esperando .mus-opcao, .mus-opcoes.esperando .mus-numero { opacity: .55; transition: opacity .2s; }
+.mus-opcao.mus-calma { animation: mus-calma .4s var(--mola); }
+@keyframes mus-calma { 0% { transform: scale(1); } 35% { transform: scale(.93) rotate(-2deg); } 70% { transform: scale(1.02) rotate(1deg); } 100% { transform: scale(1); } }
+.mus-selo-vez.mus-cutuca { animation: mus-cutuca .45s var(--mola); }
+@keyframes mus-cutuca { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.mus-opcao { width: var(--tam); height: var(--tam); border-radius: 28px; gap: 2px; padding: 8px; }
+.mus-opcao-fig { width: 72%; flex: 1 1 auto; min-height: 0; display: grid; place-items: center; }
+.mus-opcao-fig > *, .mus-opcao-fig svg, .mus-opcao-fig img.arte { width: 100%; height: 100%; max-height: 100%; display: block; object-fit: contain; }
+.mus-opcao-fig > span { display: block; }
+.mus-opcao-rotulo { font-weight: 900; font-size: clamp(15px, 2.6vmin, 22px); line-height: 1.1; }
+.mus-opcao.mus-grave { --cor-opcao: #E3DDF0; }
+.mus-opcao.mus-agudo { --cor-opcao: #FFF1C9; }
+.mus-opcao-som { --cor-opcao: #DDF4F8; }
+.mus-opcao-num {
+  position: absolute; top: -10px; left: -10px; width: 42px; height: 42px; border-radius: 50%;
+  background: var(--rosa); color: #fff; border: 3px solid var(--ameixa); font-size: 24px; font-weight: 900;
+  display: grid; place-items: center; line-height: 1;
+}
+.mus-opcao-som.tocando, .mus-falante.tocando { animation: mus-falante-toca .45s var(--mola); box-shadow: 0 0 0 6px #fff, 0 0 26px 10px #FFC93C, 0 7px 0 rgba(59,36,64,.28); --cor-opcao: #FFF3B0; }
+.mus-opcao-som.tocando .onda, .mus-falante.tocando .onda { animation: mus-onda .5s ease-in-out infinite; }
+@keyframes mus-falante-toca { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1.04); } }
+
+.mus-falante {
+  position: relative; width: clamp(100px, min(30vw, 22vh), 180px); height: clamp(100px, min(30vw, 22vh), 180px); border-radius: 50%;
+  background: #fff; border: var(--contorno); box-shadow: 0 7px 0 rgba(59,36,64,.22);
+  display: grid; place-items: center; transition: background .2s;
+}
+.mus-falante.grande { width: clamp(110px, min(40vw, 28vh), 230px); height: clamp(110px, min(40vw, 28vh), 230px); }
+.mus-falante.tocando { background: #FFF3B0; }
+.mus-falante-icone { width: 60%; height: 60%; display: block; }
+.mus-falante-icone svg { width: 100%; height: 100%; display: block; }
+
+.mus-pergunta {
+  display: flex; align-items: center; gap: 10px; background: #fff; border: var(--contorno); border-radius: 22px;
+  padding: 6px 18px 6px 8px; box-shadow: 0 5px 0 rgba(59,36,64,.2); animation: entrar-mola .45s var(--mola) both;
+}
+.mus-pergunta.agudo { background: #FFF1C9; } .mus-pergunta.grave { background: #E3DDF0; }
+.mus-pergunta-fig { width: clamp(54px, 11vmin, 84px); height: clamp(54px, 11vmin, 84px); }
+.mus-pergunta-txt { font-size: clamp(22px, 4.4vmin, 38px); font-weight: 900; }
+
+.mus-trilha-sons { display: flex; gap: 8px; }
+.mus-trilha-sons i { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--ameixa); background: #fff; transition: background .15s, transform .2s var(--mola); }
+.mus-trilha-sons i.aceso { background: var(--manga); transform: scale(1.2); }
+
+/* quantas batidas */
+.mus-tambor-caixa { position: relative; display: grid; place-items: center; }
+.mus-tambor-grande { width: clamp(120px, min(42vw, 30vh), 260px); height: clamp(120px, min(42vw, 30vh), 260px); filter: drop-shadow(0 6px 0 rgba(59,36,64,.2)); }
+.mus-tambor-grande svg { width: 100%; height: 100%; display: block; }
+.mus-tambor-grande.bate { animation: mus-tambor-bate .3s var(--mola); }
+@keyframes mus-tambor-bate { 0% { transform: scale(1); } 35% { transform: scale(1.12, .86) translateY(6px); } 100% { transform: scale(1); } }
+.mus-ondas { position: absolute; inset: 0; pointer-events: none; }
+.mus-onda {
+  position: absolute; left: 50%; top: 45%; width: 60%; aspect-ratio: 1; border-radius: 50%;
+  border: 5px solid var(--coral); transform: translate(-50%, -50%) scale(.6); opacity: .9;
+  animation: mus-onda-sai .7s ease-out forwards;
+}
+@keyframes mus-onda-sai { to { transform: translate(-50%, -50%) scale(1.8); opacity: 0; } }
+.mus-numero { width: calc(var(--tam) * .8); height: calc(var(--tam) * .8); font-size: calc(var(--tam) * .36); }
+.mus-opcoes[data-n="4"] .mus-numero { width: calc(var(--tam) * .7); height: calc(var(--tam) * .7); }
+
+/* ---------------- compositor ---------------- */
+.mus-raiz[data-modo="compositor"] .mus-area { flex-direction: column; padding: 8px; gap: 8px; }
+/* passos em linhas, notas em colunas; cada célula tem pelo menos 66 px: se não couber, a grade rola
+   (a música toca e a grade acompanha o cursor) */
+.mus-grade {
+  position: relative; flex: 1 1 auto; min-height: 0; display: grid; gap: 5px;
+  grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(var(--passos, 8), minmax(66px, 1fr));
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  scrollbar-width: thin; padding: 2px;
+}
+.mus-grade.mais-abaixo { -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), rgba(0,0,0,.25)); mask-image: linear-gradient(#000 calc(100% - 44px), rgba(0,0,0,.25)); }
+.mus-grade.mais-acima { -webkit-mask-image: linear-gradient(rgba(0,0,0,.25), #000 44px); mask-image: linear-gradient(rgba(0,0,0,.25), #000 44px); }
+.mus-grade.mais-acima.mais-abaixo { -webkit-mask-image: linear-gradient(rgba(0,0,0,.25), #000 44px, #000 calc(100% - 44px), rgba(0,0,0,.25)); mask-image: linear-gradient(rgba(0,0,0,.25), #000 44px, #000 calc(100% - 44px), rgba(0,0,0,.25)); }
+.mus-grade.mais-direita { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), rgba(0,0,0,.25)); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), rgba(0,0,0,.25)); }
+.mus-grade.limpando { animation: mus-limpar .5s var(--suave); }
+@keyframes mus-limpar { 0% { transform: none; } 30% { transform: rotate(-1.2deg) scale(.97); } 60% { transform: rotate(.8deg) scale(1.01); } 100% { transform: none; } }
+.mus-celula.apertada { transform: scale(.94); }
+.mus-limpar.certeza { background: #FFE1DE; animation: mus-tremer .5s ease-in-out infinite; }
+.mus-limpar.certeza::after {
+  content: "?"; position: absolute; top: -8px; right: -8px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--coral); color: #fff; border: 3px solid var(--ameixa); font-weight: 900; font-size: 18px;
+  display: grid; place-items: center; line-height: 1;
+}
+.mus-limpar { position: relative; }
+@keyframes mus-tremer { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+.mus-celula {
+  --cor: #ccc;
+  grid-column: var(--n); grid-row: var(--p);
+  position: relative; min-width: 0; min-height: 0; padding: 0; cursor: pointer;
+  border-radius: 16px; border: 2.5px solid rgba(59,36,64,.35);
+  background: color-mix(in srgb, var(--cor) 16%, #fff);
+  display: grid; place-items: center; container-type: size;
+}
+.mus-celula::after {
+  content: ""; width: min(66cqw, 66cqh); height: min(66cqw, 66cqh); border-radius: 50%;
+  background: color-mix(in srgb, var(--cor) 25%, #fff); border: 2.5px dashed rgba(59,36,64,.3);
+  transition: transform .2s var(--mola), background .15s;
+}
+.mus-celula.ligada::after { background: var(--cor); border: 3px solid var(--ameixa); transform: scale(1.12); box-shadow: inset 0 -4px 0 rgba(0,0,0,.12); }
+.mus-celula.cursor { background: color-mix(in srgb, var(--cor) 40%, #fff); border-color: var(--ameixa); }
+.mus-celula.ligada.cursor::after { transform: scale(1.3); }
+.mus-celula.pop::after { animation: mus-pop .3s var(--mola); }
+@keyframes mus-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.35); } 100% { transform: scale(1.12); } }
+
+.mus-timbres { flex: none; display: flex; justify-content: center; gap: 12px; }
+.mus-timbre {
+  width: 68px; height: 68px; border-radius: 20px; border: var(--contorno); background: #fff; padding: 6px; cursor: pointer;
+  box-shadow: 0 5px 0 rgba(59,36,64,.2); transition: transform .15s var(--mola);
+}
+.mus-timbre span, .mus-timbre svg { width: 100%; height: 100%; display: block; }
+.mus-timbre.ativo { background: #D7F2BF; transform: scale(1.08); box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--grama); }
+
+@media (orientation: landscape) {
+  .mus-raiz[data-modo="compositor"] .mus-area { flex-direction: row; }
+  .mus-timbres { flex-direction: column; justify-content: center; }
+}
+/* paisagem alta (tablet): passos em colunas, notas em linhas (agudo em cima); rola para o lado se precisar */
+@media (orientation: landscape) and (min-height: 501px) {
+  .mus-grade {
+    grid-template-columns: repeat(var(--passos, 8), minmax(66px, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr));
+    overflow-x: auto; overflow-y: hidden; touch-action: pan-x;
+  }
+  .mus-celula { grid-column: var(--p); grid-row: var(--ninv); }
+}
+/* paisagem baixa (celular deitado): 5 linhas não cabem com 64 px, então fica como no retrato
+   (passos em linhas, que rolam) */
+@media (orientation: landscape) and (max-height: 500px) {
+  .mus-timbre { width: 64px; height: 64px; border-radius: 18px; }
+  .mus-timbres { gap: 6px; }
+}
+
+/* canção no retrato: cabeçalho enxuto e folgas menores, para as barras (8 ou 9) passarem de 64 px */
+@media (orientation: portrait) {
+  .mus-raiz[data-modo="cancao"] { gap: 6px; }
+  .mus-raiz[data-modo="cancao"] .mus-area { padding: 6px; gap: 6px; }
+  .mus-raiz[data-modo="cancao"] .mus-xilo-barras { gap: 3px; }
+  .mus-raiz[data-modo="cancao"] .mus-titulo { padding: 2px 10px 2px 4px; }
+  .mus-raiz[data-modo="cancao"] .mus-titulo-fig { width: 26px; height: 26px; }
+  .mus-raiz[data-modo="cancao"] .mus-cabeca { flex-wrap: nowrap; }
+}
+@media (orientation: portrait) and (max-width: 500px) {
+  /* o nome da canção já é dito pela Ivy; no celular fica só a figurinha */
+  .mus-raiz[data-modo="cancao"] .mus-titulo-txt { display: none; }
+  .mus-raiz[data-modo="cancao"] .mus-titulo { padding: 2px 4px; }
+}
+
+/* paisagem: nos desafios de escolha, o som fica à esquerda e as opções grandes à direita */
+@media (orientation: landscape) {
+  .mus-raiz:is([data-modo="altura"], [data-modo="instrumento"], [data-modo="batidas"]) .mus-area { flex-direction: row; align-items: center; }
+  .mus-raiz:is([data-modo="altura"], [data-modo="instrumento"], [data-modo="batidas"]) .mus-cena { flex: 1 1 0; min-width: 0; height: 100%; }
+  .mus-opcoes { --tam: clamp(96px, min(19vw, 50vh), 210px); flex: 0 1 auto; padding: 0 6px 6px 0; }
+  .mus-opcoes[data-n="4"] { display: grid; grid-template-columns: repeat(2, auto); }
+}
+
+/* poucas barras (3–4 anos): barras ainda maiores */
+@media (orientation: portrait) {
+  .mus-xilo[data-n="3"] .mus-barra, .mus-xilo[data-n="5"] .mus-barra { max-height: 150px; }
+}
+@media (orientation: landscape) {
+  .mus-xilo[data-n="3"] .mus-barra { max-width: 200px; }
+  .mus-xilo[data-n="5"] .mus-barra { max-width: 150px; }
+}
+
+/* duas opções (grave/agudo, sobe/desce): cartões bem grandes */
+.mus-opcoes[data-n="2"] { --tam: clamp(110px, min(40vw, 26vh), 230px); }
+@media (orientation: landscape) {
+  .mus-opcoes[data-n="2"] { --tam: clamp(100px, min(25vw, 58vh), 230px); }
+}

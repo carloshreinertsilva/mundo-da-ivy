@@ -1,0 +1,4427 @@
+[
+ {
+  "texto": "O Leleco voltou de viagem! Ele trouxe palavras em inglês.",
+  "lang": "pt-BR",
+  "quem": "ivy"
+ },
+ {
+  "texto": "O Leleco voltou de viagem! Ele trouxe palavras em espanhol.",
+  "lang": "pt-BR",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Escuta o Leleco e toca na figura!",
+  "lang": "pt-BR",
+  "quem": "ivy"
+ },
+ {
+  "texto": "O Leleco vai pedir. Escuta e toca!",
+  "lang": "pt-BR",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Acha os pares: a figura e o som!",
+  "lang": "pt-BR",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Lê a palavra e toca na figura!",
+  "lang": "pt-BR",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Qual é a palavra dessa figura?",
+  "lang": "pt-BR",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Completa a frase! Toca no bloquinho certo.",
+  "lang": "pt-BR",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Monta a frase! Toca os bloquinhos na ordem.",
+  "lang": "pt-BR",
+  "quem": "ivy"
+ },
+ {
+  "texto": "O Leleco perguntou. Toca na resposta!",
+  "lang": "pt-BR",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Toca no Leleco para ouvir de novo!",
+  "lang": "pt-BR",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Vira duas cartas: uma figura e um som.",
+  "lang": "pt-BR",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Olá…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Bom dia…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Boa noite…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Obrigado…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Vermelho…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Azul…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Amarelo…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Verde…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Laranja…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Roxo…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Rosa…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Um…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Dois…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Três…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Quatro…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Cinco…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Seis…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Sete…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Oito…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Nove…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Dez…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Cachorro…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Gato…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Vaca…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Pato…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Porco…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Cavalo…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Peixe…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Passarinho…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Coelho…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Leão…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Elefante…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Macaco…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Sapo…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Urso…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Ovelha…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Galinha…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Maçã…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Banana…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Uva…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Morango…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Pera…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Melancia…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Abacaxi…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Cereja…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Limão…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Manga…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Pêssego…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Coco…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Mão…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Pé…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Olhos…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Nariz…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Orelha…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Boca…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Perna…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Dente…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Camiseta…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Calça…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Tênis…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Meias…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Vestido…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Boné…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Chapéu…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Luvas…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Cachecol…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Casaco…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Pão…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Queijo…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Ovo…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Leite…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Cenoura…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Milho…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Tomate…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Batata…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Mel…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Brócolis…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Abacate…",
+  "lang": "pt-BR",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Hello!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Bye-bye!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Very good!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Try again!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Good morning!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Good night!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Thank you!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Red!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like red.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Blue!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like blue.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Yellow!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like yellow.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Green!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like green.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Orange!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like orange.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Purple!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like purple.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Pink!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like pink.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "One!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Two!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Three!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Four!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Five!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Six!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Seven!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Eight!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Nine!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Ten!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Dog!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the dog!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like dogs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Cat!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the cat!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like cats.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Cow!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the cow!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like cows.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Duck!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the duck!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like ducks.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Pig!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the pig!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like pigs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Horse!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the horse!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like horses.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Fish!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the fish!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like fish.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Bird!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the bird!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like birds.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Rabbit!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the rabbit!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like rabbits.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Lion!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the lion!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like lions.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Elephant!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the elephant!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like elephants.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Monkey!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the monkey!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like monkeys.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Frog!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the frog!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like frogs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Bear!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the bear!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like bears.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Sheep!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the sheep!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like sheep.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Chicken!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the chicken!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like chickens.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Apple!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the apple!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like apples.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Banana!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the banana!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like bananas.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Grapes!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the grapes!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like grapes.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Strawberry!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the strawberry!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like strawberries.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Pear!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the pear!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like pears.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Watermelon!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the watermelon!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like watermelon.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Pineapple!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the pineapple!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like pineapple.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Cherries!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the cherries!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like cherries.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Lemon!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the lemon!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like lemons.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Mango!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the mango!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like mangoes.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Peach!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the peach!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like peaches.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Coconut!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the coconut!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like coconut.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Hand!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the hand!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Foot!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the foot!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Eyes!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the eyes!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Nose!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the nose!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Ear!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the ear!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Mouth!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the mouth!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Leg!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the leg!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Tooth!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the tooth!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "T-shirt!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the T-shirt!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Pants!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the pants!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Shoe!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the shoe!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Socks!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the socks!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Dress!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the dress!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Cap!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the cap!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Hat!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the hat!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Gloves!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the gloves!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Scarf!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the scarf!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Coat!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the coat!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Bread!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the bread!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like bread.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Cheese!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the cheese!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like cheese.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Egg!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the egg!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like eggs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Milk!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the milk!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like milk.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Carrot!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the carrot!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like carrots.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Corn!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the corn!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like corn.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Tomato!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the tomato!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like tomatoes.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Potato!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the potato!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like potatoes.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Honey!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the honey!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like honey.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Broccoli!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the broccoli!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like broccoli.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Avocado!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the avocado!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like avocado.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I like…",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the red ball!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the red balloon!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the red star!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the red heart!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the blue ball!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the blue balloon!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the blue star!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the blue heart!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the yellow ball!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the yellow balloon!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the yellow star!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the yellow heart!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the green ball!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the green balloon!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the green star!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the green heart!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the orange ball!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the orange balloon!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the orange star!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the orange heart!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the purple ball!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the purple balloon!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the purple star!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the purple heart!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the pink ball!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the pink balloon!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the pink star!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Touch the pink heart!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find one cat!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find one dog!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find one duck!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find one fish!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find one bird!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find one apple!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find one strawberry!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find one egg!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find two cats!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see two cats.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find two dogs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see two dogs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find two ducks!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see two ducks.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find two fish!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see two fish.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find two birds!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see two birds.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find two apples!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see two apples.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find two strawberries!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see two strawberries.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find two eggs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see two eggs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find three cats!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see three cats.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find three dogs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see three dogs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find three ducks!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see three ducks.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find three fish!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see three fish.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find three birds!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see three birds.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find three apples!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see three apples.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find three strawberries!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see three strawberries.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find three eggs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see three eggs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find four cats!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see four cats.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find four dogs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see four dogs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find four ducks!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see four ducks.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find four fish!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see four fish.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find four birds!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see four birds.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find four apples!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see four apples.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find four strawberries!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see four strawberries.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find four eggs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see four eggs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find five cats!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see five cats.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find five dogs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see five dogs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find five ducks!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see five ducks.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find five fish!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see five fish.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find five birds!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see five birds.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find five apples!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see five apples.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find five strawberries!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see five strawberries.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find five eggs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see five eggs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find six cats!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see six cats.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find six dogs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see six dogs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find six ducks!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see six ducks.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find six fish!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see six fish.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find six birds!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see six birds.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find six apples!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see six apples.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find six strawberries!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see six strawberries.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find six eggs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see six eggs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find seven cats!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see seven cats.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find seven dogs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see seven dogs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find seven ducks!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see seven ducks.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find seven fish!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see seven fish.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find seven birds!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see seven birds.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find seven apples!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see seven apples.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find seven strawberries!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see seven strawberries.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find seven eggs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see seven eggs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find eight cats!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see eight cats.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find eight dogs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see eight dogs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find eight ducks!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see eight ducks.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find eight fish!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see eight fish.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find eight birds!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see eight birds.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find eight apples!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see eight apples.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find eight strawberries!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see eight strawberries.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find eight eggs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see eight eggs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find nine cats!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see nine cats.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find nine dogs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see nine dogs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find nine ducks!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see nine ducks.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find nine fish!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see nine fish.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find nine birds!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see nine birds.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find nine apples!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see nine apples.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find nine strawberries!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see nine strawberries.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find nine eggs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see nine eggs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find ten cats!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see ten cats.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find ten dogs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see ten dogs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find ten ducks!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see ten ducks.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find ten fish!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see ten fish.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find ten birds!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see ten birds.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find ten apples!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see ten apples.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find ten strawberries!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see ten strawberries.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Find ten eggs!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see ten eggs.",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I see…",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Hello! What's your name?",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "My name is Ivy.",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "How are you?",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I'm fine, thank you!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "You're welcome!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Good morning, Ivy!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Good morning, Leleco!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Goodbye! See you tomorrow!",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Bye-bye! See you!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "How old are you?",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "I'm four years old.",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "What is this?",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "It's a dog.",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "What color is the ball?",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "It's red.",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "How many cats?",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Three cats.",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Do you like apples?",
+  "lang": "en",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Yes, I like apples!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Very good!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "That's it!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "You got it!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Awesome!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Great job!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Perfect!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Congratulations!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "You did it!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Hello! Let's play!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Hello again!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Hello!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "Good night!",
+  "lang": "en",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¡Hola!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Adiós!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Muy bien!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Otra vez!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Buenos días!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Buenas noches!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Gracias!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Rojo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta el rojo.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Azul!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta el azul.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Amarillo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta el amarillo.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Verde!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta el verde.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Naranja!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta el naranja.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Morado!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta el morado.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Rosa!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta el rosa.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Uno!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Dos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Tres!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Cuatro!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Cinco!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Seis!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Siete!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Ocho!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Nueve!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Diez!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Perro!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el perro!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los perros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Gato!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el gato!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los gatos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Vaca!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la vaca!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan las vacas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Pato!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el pato!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los patos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Cerdo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el cerdo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los cerdos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Caballo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el caballo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los caballos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Pez!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el pez!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los peces.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Pájaro!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el pájaro!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los pájaros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Conejo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el conejo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los conejos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡León!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el león!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los leones.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Elefante!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el elefante!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los elefantes.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Mono!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el mono!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los monos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Rana!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la rana!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan las ranas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Oso!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el oso!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los osos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Oveja!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la oveja!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan las ovejas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Gallina!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la gallina!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan las gallinas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Manzana!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la manzana!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan las manzanas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Banana!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la banana!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan las bananas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Uvas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca las uvas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan las uvas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Fresa!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la fresa!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan las fresas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Pera!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la pera!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan las peras.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Sandía!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la sandía!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta la sandía.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Piña!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la piña!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta la piña.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Cerezas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca las cerezas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan las cerezas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Limón!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el limón!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los limones.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Mango!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el mango!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los mangos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Durazno!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el durazno!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los duraznos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Coco!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el coco!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta el coco.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Mano!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la mano!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Pie!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el pie!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Ojos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca los ojos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Nariz!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la nariz!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Oreja!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la oreja!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Boca!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la boca!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Pierna!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la pierna!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Diente!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el diente!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Camiseta!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la camiseta!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Pantalón!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el pantalón!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Zapato!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el zapato!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Calcetines!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca los calcetines!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Vestido!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el vestido!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Gorra!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la gorra!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Sombrero!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el sombrero!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Guantes!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca los guantes!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Bufanda!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la bufanda!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Abrigo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el abrigo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Pan!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el pan!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta el pan.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Queso!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el queso!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta el queso.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Huevo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el huevo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los huevos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Leche!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la leche!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta la leche.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Zanahoria!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la zanahoria!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan las zanahorias.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Maíz!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el maíz!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta el maíz.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Tomate!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el tomate!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan los tomates.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Papa!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la papa!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan las papas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Miel!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la miel!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta la miel.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Brócoli!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el brócoli!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta el brócoli.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Aguacate!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el aguacate!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta el aguacate.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gusta…",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me gustan…",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la pelota roja!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el globo rojo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la estrella roja!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el corazón rojo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la pelota azul!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el globo azul!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la estrella azul!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el corazón azul!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la pelota amarilla!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el globo amarillo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la estrella amarilla!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el corazón amarillo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la pelota verde!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el globo verde!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la estrella verde!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el corazón verde!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la pelota naranja!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el globo naranja!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la estrella naranja!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el corazón naranja!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la pelota morada!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el globo morado!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la estrella morada!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el corazón morado!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la pelota rosa!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el globo rosa!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca la estrella rosa!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Toca el corazón rosa!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca un gato!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca un perro!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca un pato!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca un pez!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca un pájaro!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca una manzana!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca una fresa!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca un huevo!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca dos gatos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo dos gatos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca dos perros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo dos perros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca dos patos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo dos patos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca dos peces!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo dos peces.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca dos pájaros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo dos pájaros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca dos manzanas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo dos manzanas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca dos fresas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo dos fresas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca dos huevos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo dos huevos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca tres gatos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo tres gatos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca tres perros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo tres perros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca tres patos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo tres patos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca tres peces!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo tres peces.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca tres pájaros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo tres pájaros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca tres manzanas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo tres manzanas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca tres fresas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo tres fresas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca tres huevos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo tres huevos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca cuatro gatos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo cuatro gatos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca cuatro perros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo cuatro perros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca cuatro patos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo cuatro patos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca cuatro peces!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo cuatro peces.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca cuatro pájaros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo cuatro pájaros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca cuatro manzanas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo cuatro manzanas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca cuatro fresas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo cuatro fresas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca cuatro huevos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo cuatro huevos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca cinco gatos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo cinco gatos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca cinco perros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo cinco perros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca cinco patos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo cinco patos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca cinco peces!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo cinco peces.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca cinco pájaros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo cinco pájaros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca cinco manzanas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo cinco manzanas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca cinco fresas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo cinco fresas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca cinco huevos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo cinco huevos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca seis gatos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo seis gatos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca seis perros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo seis perros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca seis patos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo seis patos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca seis peces!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo seis peces.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca seis pájaros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo seis pájaros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca seis manzanas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo seis manzanas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca seis fresas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo seis fresas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca seis huevos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo seis huevos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca siete gatos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo siete gatos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca siete perros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo siete perros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca siete patos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo siete patos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca siete peces!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo siete peces.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca siete pájaros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo siete pájaros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca siete manzanas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo siete manzanas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca siete fresas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo siete fresas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca siete huevos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo siete huevos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca ocho gatos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo ocho gatos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca ocho perros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo ocho perros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca ocho patos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo ocho patos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca ocho peces!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo ocho peces.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca ocho pájaros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo ocho pájaros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca ocho manzanas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo ocho manzanas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca ocho fresas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo ocho fresas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca ocho huevos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo ocho huevos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca nueve gatos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo nueve gatos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca nueve perros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo nueve perros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca nueve patos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo nueve patos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca nueve peces!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo nueve peces.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca nueve pájaros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo nueve pájaros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca nueve manzanas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo nueve manzanas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca nueve fresas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo nueve fresas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca nueve huevos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo nueve huevos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca diez gatos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo diez gatos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca diez perros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo diez perros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca diez patos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo diez patos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca diez peces!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo diez peces.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca diez pájaros!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo diez pájaros.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca diez manzanas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo diez manzanas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca diez fresas!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo diez fresas.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Busca diez huevos!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo diez huevos.",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Veo…",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Hola! ¿Cómo te llamas?",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Me llamo Ivy.",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¿Cómo estás?",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Muy bien, gracias!",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¡De nada!",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¡Buenos días, Ivy!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Buenos días, Leleco!",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¡Adiós! ¡Hasta mañana!",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Adiós! ¡Hasta luego!",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¿Cuántos años tienes?",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Tengo cuatro años.",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¿Qué es esto?",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Es un perro.",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¿De qué color es la pelota?",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Es roja.",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¿Cuántos gatos hay?",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "Hay tres gatos.",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¿Te gustan las manzanas?",
+  "lang": "es",
+  "quem": "leleco"
+ },
+ {
+  "texto": "¡Sí, me gustan!",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¡Muy bien!",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¡Eso es!",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¡Correcto!",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¡Genial!",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¡Buen trabajo!",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¡Perfecto!",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¡Felicidades!",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¡Lo lograste!",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¡Hola! ¡A jugar!",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¡Hola otra vez!",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¡Hola!",
+  "lang": "es",
+  "quem": "ivy"
+ },
+ {
+  "texto": "¡Buenas noches!",
+  "lang": "es",
+  "quem": "ivy"
+ }
+]

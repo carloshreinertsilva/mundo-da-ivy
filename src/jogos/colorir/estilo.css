@@ -1,0 +1,243 @@
+/* Estilos do jogo Colorir (prefixo .cl-) */
+
+.cl-raiz {
+  --bt: clamp(64px, 9vmin, 76px);     /* botões de ação e ferramentas (≥ 64 px mesmo no celular) */
+  --bola: clamp(64px, 8.6vmin, 72px); /* bolinhas da paleta */
+  position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
+}
+
+/* enquanto o Colorir está aberto, o balão da Ivy não "rouba" toques do desenho nem dos botões */
+body:has(.cl-raiz) #camadas > .balao { pointer-events: none; }
+
+/* ===================== ESTANTE ===================== */
+.cl-estante { flex: 1 1 auto; min-height: 0; padding: 2px 4px 22px; }
+.cl-secao { margin-bottom: 10px; }
+.cl-secao-titulo {
+  display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 12px 2px; padding: 3px 16px 3px 6px;
+  font-size: clamp(18px, 3vmin, 24px); font-weight: 900; color: var(--ameixa);
+  background: #fff; border: var(--contorno); border-radius: 999px; box-shadow: 0 4px 0 rgba(59,36,64,.18);
+}
+.cl-secao-icone { width: 32px; height: 32px; display: grid; place-items: center; }
+.cl-secao-icone svg { width: 100%; height: 100%; display: block; }
+.cl-minhas .cl-secao-titulo { background: #FFE3EE; }
+.cl-grade {
+  display: grid; gap: clamp(12px, 2.4vmin, 20px);
+  grid-template-columns: repeat(auto-fill, minmax(clamp(142px, 26vmin, 210px), 1fr));
+}
+.cl-cartao {
+  position: relative; aspect-ratio: 1; width: 100%; padding: 9%;
+  background: #fff; border: var(--contorno); border-radius: 28px; cursor: pointer;
+  background-image: radial-gradient(circle at 50% 40%, #fff 0 55%, #FFF4F8 100%);
+  box-shadow: 0 7px 0 rgba(59,36,64,.22);
+  transition: transform .14s var(--mola), box-shadow .14s ease;
+}
+.cl-cartao.apertado { transform: translateY(5px) scale(.96); box-shadow: 0 2px 0 rgba(59,36,64,.22); }
+.cl-cartao-fig { width: 100%; height: 100%; display: grid; place-items: center; }
+.cl-cartao:not(.carregada) .cl-cartao-fig {
+  border-radius: 20px; background: linear-gradient(100deg, #F6EEF4 30%, #FFF 50%, #F6EEF4 70%); background-size: 300% 100%;
+  animation: cl-brilho-carregando 1.2s linear infinite;
+}
+@keyframes cl-brilho-carregando { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.cl-mini { width: 100%; height: 100%; display: block; pointer-events: none; }
+.cl-cartao.bloqueada { background: #F4EEF7; }
+.cl-cartao.bloqueada .cl-mini { opacity: .5; }
+.cl-cartao-erro { font-size: 48px; font-weight: 900; color: var(--cinza); }
+.cl-selo {
+  position: absolute; top: 7px; right: 7px; width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center; background: #fff; border: var(--contorno);
+  box-shadow: 0 3px 0 rgba(59,36,64,.22); pointer-events: none;
+}
+.cl-selo svg { width: 66%; height: 66%; display: block; }
+.cl-selo-cadeado { background: var(--manga); animation: cl-cadeado 3.2s ease-in-out infinite; }
+.cl-selo-estrela { background: #FFF6D6; }
+@keyframes cl-cadeado { 0%, 82%, 100% { transform: rotate(0); } 86% { transform: rotate(-12deg); } 92% { transform: rotate(9deg); } 96% { transform: rotate(-4deg); } }
+.cl-aviso { margin: 30px auto; text-align: center; font-size: 22px; font-weight: 800; background: #fff; border: var(--contorno); border-radius: 22px; padding: 16px; }
+
+/* pergunta: continuar ou começar de novo */
+.cl-pergunta {
+  position: absolute; inset: 0; z-index: 6; display: grid; place-items: center;
+  background: rgba(59,36,64,.32); border-radius: 30px; animation: fundo-entra .2s ease both;
+}
+.cl-pergunta.saindo { animation: fundo-sai .2s ease forwards; pointer-events: none; }
+.cl-pergunta-cartao {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px;
+  max-width: 94%; max-height: 96%; padding: 18px 22px 22px;
+  background: var(--creme); border: var(--contorno); border-radius: 34px; box-shadow: 0 10px 0 rgba(59,36,64,.25);
+  animation: janela-entra .45s var(--mola) both;
+}
+.cl-pergunta-fig {
+  width: min(58vmin, 300px); aspect-ratio: 1; padding: 10px; display: grid; place-items: center;
+  background: #fff; border: var(--contorno); border-radius: 26px;
+}
+.cl-pergunta-botoes { display: flex; align-items: center; justify-content: center; gap: 26px; }
+.cl-pergunta-botoes .botao svg { width: 62%; height: 62%; }
+.cl-pergunta-fechar { position: absolute; top: -16px; right: -16px; }
+@media (orientation: landscape) {
+  .cl-pergunta-cartao { flex-direction: row; }
+  .cl-pergunta-fig { width: min(52vh, 300px); }
+  .cl-pergunta-botoes { flex-direction: column-reverse; gap: 18px; }
+}
+
+/* ===================== MESA ===================== */
+.cl-carregando { margin: auto; display: flex; gap: 12px; }
+.cl-carregando-pingo { width: 22px; height: 22px; border-radius: 50%; background: var(--rosa); border: 3px solid var(--ameixa); animation: cl-pingo .9s ease-in-out infinite; }
+.cl-carregando-pingo:nth-child(2) { background: var(--manga); animation-delay: .15s; }
+.cl-carregando-pingo:nth-child(3) { background: var(--anil); animation-delay: .3s; }
+@keyframes cl-pingo { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-16px); } }
+
+/* retrato: ações em cima, desenho, ferramentas, paleta (2 fileiras) */
+.cl-mesa { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; animation: tela-entra .35s var(--suave) both; }
+.cl-painel { display: contents; }
+.cl-acoes { order: 0; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 2px; }
+.cl-espaco { flex: 1; }
+.cl-cena {
+  position: relative;
+  order: 1; flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; padding: 8px;
+  background: #fff; border: var(--contorno); border-radius: 30px;
+  box-shadow: inset 0 -8px 0 rgba(59,36,64,.05), 0 6px 0 rgba(59,36,64,.15);
+}
+.cl-quadro {
+  position: relative; flex: 1 1 auto; min-width: 0; min-height: 0;
+  touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  cursor: pointer;
+}
+.cl-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.cl-svg [data-fixo], .cl-svg .cl-anim { pointer-events: none; }
+/* zoom de pinça: o que sai do viewBox não vaza para fora do quadro */
+.cl-quadro.cl-zoom { overflow: hidden; border-radius: 22px; }
+.cl-quadro.cl-zoom .cl-svg { overflow: hidden; }
+.cl-bt-zoom {
+  position: absolute; z-index: 3; top: 8px; right: 8px; display: none;
+  animation: entrar-mola .4s var(--mola) both;
+}
+.cl-cena.cl-com-zoom .cl-bt-zoom { display: grid; }
+.cl-bt-zoom svg { width: 80%; height: 80%; }
+.cl-regiao.cl-pulso { transform-box: fill-box; transform-origin: center; animation: cl-pulso .38s var(--mola); }
+@keyframes cl-pulso { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
+.cl-quadro.cl-comemora .cl-svg { animation: cl-dancar 1.4s var(--mola) both; }
+@keyframes cl-dancar {
+  0% { transform: scale(1) rotate(0); }
+  18% { transform: scale(1.07) rotate(-3deg); }
+  36% { transform: scale(1.05) rotate(3deg); }
+  54% { transform: scale(1.06) rotate(-2deg); }
+  72% { transform: scale(1.03) rotate(1deg); }
+  100% { transform: scale(1.02) rotate(0); }
+}
+.cl-mesa.cl-terminando .cl-ferramentas, .cl-mesa.cl-terminando .cl-paleta, .cl-mesa.cl-terminando .cl-acoes .cl-bt {
+  opacity: .45; pointer-events: none; transition: opacity .3s;
+}
+.cl-mesa.cl-terminando .cl-pronto { pointer-events: none; animation: cl-pronto-festa .9s var(--mola) both; }
+@keyframes cl-pronto-festa { 0% { transform: scale(1); } 30% { transform: scale(1.25, .85); } 55% { transform: scale(.92, 1.1); } 100% { transform: scale(1.08); } }
+
+/* botões de ação */
+.cl-bt { width: var(--bt); height: var(--bt); min-width: var(--bt); min-height: var(--bt); flex: none; }
+.cl-bt svg { width: 60%; height: 60%; }
+.cl-pronto {
+  height: calc(var(--bt) + 6px); min-height: 0; min-width: calc(var(--bt) * 1.7); padding: 0 16px; flex: none;
+}
+.cl-pronto svg { width: calc(var(--bt) * .66); height: calc(var(--bt) * .66); }
+.cl-bt[data-acao="limpar"] { position: relative; overflow: visible; }
+/* 1º toque no "limpar": o botão fica coral, pulsa e ganha uma etiqueta "Tem certeza?" (sem mudar o layout) */
+.cl-certeza {
+  position: absolute; z-index: 4; left: 50%; top: calc(100% + 10px); transform: translateX(-50%);
+  display: none; padding: 6px 12px; white-space: nowrap; pointer-events: none;
+  font-size: clamp(16px, 2.6vmin, 20px); font-weight: 900; color: #fff;
+  background: var(--coral); border: var(--contorno); border-radius: 14px; box-shadow: 0 4px 0 rgba(59,36,64,.25);
+}
+.cl-certeza::before {
+  content: ""; position: absolute; left: 50%; top: -9px; width: 12px; height: 12px; margin-left: -6px;
+  background: var(--coral); border: var(--contorno); border-right: 0; border-bottom: 0; transform: rotate(45deg);
+}
+.cl-bt.armado { --cor: var(--coral); --cor-texto: #fff; animation: cl-armado .9s ease-in-out infinite; }
+.cl-bt.armado .cl-certeza { display: block; animation: entrar-mola .4s var(--mola) both; }
+@keyframes cl-armado { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+/* ferramentas */
+.cl-ferramentas { order: 2; flex: none; display: flex; justify-content: center; gap: 10px; }
+.cl-ferr {
+  position: relative; width: var(--bt); height: var(--bt); padding: 0; flex: none; cursor: pointer;
+  display: grid; place-items: center; background: #fff; border: var(--contorno); border-radius: 22px;
+  box-shadow: 0 5px 0 rgba(59,36,64,.22);
+  transition: transform .16s var(--mola), box-shadow .16s ease, background .2s;
+}
+.cl-ferr svg { width: 74%; height: 74%; display: block; }
+.cl-ferr.apertado { transform: translateY(4px) scale(.94); box-shadow: 0 1px 0 rgba(59,36,64,.22); }
+.cl-ferr.escolhida {
+  background: #FFE3EE; transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--rosa), 0 8px 0 rgba(59,36,64,.2);
+}
+.cl-raiz[data-faixa="0"] .cl-ferr { width: calc(var(--bt) * 1.18); height: calc(var(--bt) * 1.18); }
+.cl-tinta { fill: var(--cl-cor, #E8343B); }
+
+/* paleta: 2 fileiras (retrato) ou colunas (deitado), SEM rolagem: o que não cabe fica atrás do botão "mais"
+   (src/core/transbordo.js), que abre uma janelinha com o resto. */
+.cl-paleta-caixa { order: 3; flex: none; position: relative; display: flex; min-width: 0; min-height: 0; margin: 0 -4px; }
+.cl-paleta {
+  flex: 1 1 auto; min-width: 0; min-height: 0; display: grid; grid-auto-flow: column;
+  grid-template-rows: repeat(2, var(--bola)); grid-auto-columns: var(--bola);
+  gap: 10px; padding: 10px 14px; justify-content: space-evenly; align-content: center;
+  overflow: hidden; touch-action: manipulation;
+  background: rgba(255,255,255,.6); border: var(--contorno); border-radius: 26px;
+}
+.cl-cor {
+  position: relative; width: var(--bola); height: var(--bola); padding: 0; cursor: pointer;
+  border-radius: 50%; border: 3px solid var(--ameixa); background: var(--c, #fff);
+  box-shadow: inset 0 -6px 0 rgba(0,0,0,.14), 0 4px 0 rgba(59,36,64,.25);
+  transition: transform .18s var(--mola), box-shadow .18s ease;
+}
+.cl-cor::after { /* brilho de gota */
+  content: ""; position: absolute; top: 14%; left: 20%; width: 26%; height: 18%;
+  border-radius: 50%; background: rgba(255,255,255,.6); transform: rotate(-25deg); pointer-events: none;
+}
+.cl-cor.cl-cor-branco { box-shadow: inset 0 -6px 0 rgba(59,36,64,.08), 0 4px 0 rgba(59,36,64,.25); }
+.cl-cor.apertado { transform: scale(.9); }
+.cl-cor.escolhida {
+  transform: scale(1.1); z-index: 1;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ameixa), 0 5px 8px rgba(59,36,64,.3);
+}
+.cl-mesa[data-modo="arco"] .cl-cor, .cl-mesa[data-modo="varinha"] .cl-cor, .cl-mesa[data-modo="borracha"] .cl-cor { opacity: .7; }
+.cl-chip-estampa { display: none; background: #fff; }
+.cl-chip-estampa::after { display: none; }
+.cl-chip-estampa svg { position: absolute; inset: -3px; width: calc(100% + 6px); height: calc(100% + 6px); display: block; }
+.cl-chip-estampa .cl-selo { top: auto; bottom: -8px; right: -8px; width: 30px; height: 30px; border-width: 2.5px; }
+.cl-chip-estampa.bloqueada svg { opacity: .55; }
+.cl-mesa[data-modo="estampa"] .cl-chip-estampa { display: block; }
+.cl-mesa[data-modo="estampa"] .cl-cor:not(.cl-chip-estampa) { opacity: 1; }
+
+/* ---------- paisagem: desenho à esquerda; à direita ações, ferramentas e paleta em colunas ---------- */
+@media (orientation: landscape) {
+  .cl-mesa { flex-direction: row; gap: 10px; }
+  .cl-cena { order: 0; }
+  .cl-painel {
+    --cols: 4;
+    order: 1; flex: none; min-height: 0; display: grid; gap: 10px;
+    grid-template-columns: auto auto; grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "acoes acoes" "ferr pal";
+  }
+  .cl-acoes { grid-area: acoes; padding: 0; }
+  .cl-ferramentas { grid-area: ferr; display: grid; grid-template-columns: repeat(2, var(--bt)); align-content: start; gap: 10px; padding-top: 6px; }
+  .cl-ferramentas[data-n="2"] { grid-template-columns: calc(var(--bt) * 1.18); }
+  .cl-paleta-caixa { grid-area: pal; margin: 0; }
+  .cl-paleta {
+    min-height: 0;
+    grid-auto-flow: row; grid-template-rows: none; grid-auto-rows: var(--bola);
+    grid-template-columns: repeat(var(--cols), var(--bola));
+    align-content: space-evenly;
+  }
+}
+/* retrato com folga na altura: 3 fileiras de cores (o desenho continua grande) */
+@media (orientation: portrait) and (min-height: 760px) {
+  .cl-paleta { grid-template-rows: repeat(3, var(--bola)); }
+}
+@media (orientation: landscape) and (min-height: 600px) {
+  .cl-painel { --cols: 3; }
+}
+
+/* botão "mais" (src/core/transbordo.js): bolinha arco-íris com "+" na paleta; nas ferramentas, botão branco.
+   Se a cor escolhida estiver lá dentro, ela aparece como um pontinho no canto. */
+.cl-mais-cores { background: conic-gradient(#E8343B, #FF8A2B, #FFD23F, #2FA84F, #6FCBF0, #3D6FD9, #8A4FC8, #F0508A, #E8343B); }
+.cl-mais-cores svg { position: relative; z-index: 1; width: 62%; height: 62%; padding: 8%; background: #fff; border: 3px solid var(--ameixa); border-radius: 50%; }
+.cl-mais.tem-escolhido::before {
+  content: ""; position: absolute; z-index: 2; top: -6px; right: -6px; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--escolhido, var(--rosa)); border: 3px solid #fff; box-shadow: 0 0 0 3px var(--ameixa);
+}

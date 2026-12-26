@@ -1,0 +1,20 @@
+{
+  "appId": "br.dev.chstech.mundodaivy",
+  "appName": "Mundo da Ivy",
+  "webDir": "www",
+  "backgroundColor": "#8FD8E8",
+  "android": {
+    "backgroundColor": "#8FD8E8"
+  },
+  "ios": {
+    "backgroundColor": "#8FD8E8",
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#8FD8E8",
+      "showSpinner": false
+    }
+  }
+}

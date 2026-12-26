@@ -1,0 +1,79 @@
+[
+  {
+    "id": "menu-ukulele",
+    "arquivo": "assets/musica/menu-ukulele.mp3",
+    "uso": "menu",
+    "titulo": "Carefree",
+    "autor": "Kevin MacLeod",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037",
+    "atribuicao": "\"Carefree\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\n(editada: trecho cortado, volume normalizado, fades)",
+    "duracao": 151.5
+  },
+  {
+    "id": "menu-caixinha-polca",
+    "arquivo": "assets/musica/menu-caixinha-polca.mp3",
+    "uso": "menu",
+    "titulo": "Music Box: Happy Polka (musicbox4_happy_polka)",
+    "autor": "Aureolus_Omicron",
+    "licenca": "CC0 1.0",
+    "fonte": "https://opengameart.org/content/4-music-box-tracks",
+    "atribuicao": "",
+    "duracao": 154.5
+  },
+  {
+    "id": "jogo-limao",
+    "arquivo": "assets/musica/jogo-limao.mp3",
+    "uso": "jogo",
+    "titulo": "Easy Lemon",
+    "autor": "Kevin MacLeod",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200076",
+    "atribuicao": "\"Easy Lemon\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\n(editada: trecho cortado, volume normalizado, fades)",
+    "duracao": 124.4
+  },
+  {
+    "id": "jogo-arco-iris",
+    "arquivo": "assets/musica/jogo-arco-iris.mp3",
+    "uso": "jogo",
+    "titulo": "Rainbows",
+    "autor": "Kevin MacLeod",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600063",
+    "atribuicao": "\"Rainbows\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\n(editada: trecho cortado, volume normalizado, fades)",
+    "duracao": 121.5
+  },
+  {
+    "id": "jogo-sininhos",
+    "arquivo": "assets/musica/jogo-sininhos.mp3",
+    "uso": "jogo",
+    "titulo": "Happy Lullaby (song17)",
+    "autor": "cynicmusic",
+    "licenca": "CC0 1.0",
+    "fonte": "https://opengameart.org/content/happy-lullaby-song17",
+    "atribuicao": "",
+    "duracao": 39.5
+  },
+  {
+    "id": "descanso-caixinha",
+    "arquivo": "assets/musica/descanso-caixinha.mp3",
+    "uso": "descanso",
+    "titulo": "Music Box: Cute Tune (musicbox2_cute_tune)",
+    "autor": "Aureolus_Omicron",
+    "licenca": "CC0 1.0",
+    "fonte": "https://opengameart.org/content/4-music-box-tracks",
+    "atribuicao": "",
+    "duracao": 137.1
+  },
+  {
+    "id": "festa-marchinha",
+    "arquivo": "assets/musica/festa-marchinha.mp3",
+    "uso": "festa",
+    "titulo": "Children's March Theme",
+    "autor": "CleytonKauffman",
+    "licenca": "CC0 1.0",
+    "fonte": "https://opengameart.org/content/childrens-march-theme",
+    "atribuicao": "",
+    "duracao": 34.5
+  }
+]

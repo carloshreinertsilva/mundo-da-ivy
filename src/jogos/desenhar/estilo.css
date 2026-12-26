@@ -1,0 +1,289 @@
+/* Estilos do Desenhar (prefixo .des-) */
+
+/* jogo livre: a barrinha de progresso do topo não tem sentido aqui */
+.des-rodada .rodada-progresso { display: none; }
+
+/* Tamanhos de toque: botões de ação (--bt) ≥ 64 px no celular (72 de preferência). Ferramentas e cores
+   ficam em barras que rolam; o tamanho delas (--item, ≥ 64 px) e o vão (--vao-item) são calculados no
+   JS para que o último item visível apareça cortado ao meio (convite a rolar), com degradê e setinha. */
+.des-raiz {
+  --bt: 72px;            /* botões de ação (tamanho, desfazer, refazer, pronto) */
+  --vao: 8px;
+  --eixo: x;             /* direção em que as barras rolam (lido pelo JS) */
+  --cor-atual: #2F6FE4;
+  position: relative; flex: 1 1 auto; min-height: 0; min-width: 0;
+  display: grid; gap: var(--vao);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  grid-template-areas: "mesa" "ferr" "cores" "acoes";
+  user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.des-raiz[data-faixa="0"] {
+  --bt: 64px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  grid-template-areas: "mesa mesa" "ferr ferr" "cores acoes";
+}
+
+/* ---------------- mesa e folha ---------------- */
+.des-mesa {
+  grid-area: mesa; position: relative; min-height: 0; min-width: 0;
+  display: flex; align-items: center; justify-content: center;
+  touch-action: none; overscroll-behavior: contain;
+}
+.des-folha {
+  position: relative; flex: none;
+  border: var(--contorno); border-radius: 22px; overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 0 rgba(59,36,64,.18), 0 12px 26px rgba(59,36,64,.12);
+  touch-action: none; cursor: crosshair;
+  transition: box-shadow .3s ease, transform .3s var(--mola);
+}
+.des-folha[data-modo="carimbo"] { cursor: copy; }
+.des-folha canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.des-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.des-pulo {
+  position: absolute; pointer-events: none; object-fit: contain;
+  animation: des-carimbo .42s var(--mola) both; transform-origin: 50% 90%;
+}
+@keyframes des-carimbo {
+  0% { transform: translateY(0) scale(.25); opacity: .7; }
+  40% { transform: translateY(-16%) scale(1.14, .94); opacity: 1; }
+  70% { transform: translateY(0) scale(.94, 1.06); }
+  100% { transform: translateY(0) scale(1); }
+}
+.des-linha-espelho {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 0;
+  border-left: 3px dashed rgba(167,123,203,.6); pointer-events: none;
+  opacity: 0; transition: opacity .3s ease;
+}
+.des-linha-espelho.visivel { opacity: 1; }
+.des-folha[data-papel="noite"] .des-linha-espelho, .des-folha[data-papel="mar"] .des-linha-espelho { border-left-color: rgba(255,255,255,.55); }
+
+.des-folha.limpando { animation: des-limpar .5s var(--suave); }
+@keyframes des-limpar { 0% { transform: none; } 30% { transform: rotate(-1.5deg) scale(.97); } 60% { transform: rotate(1deg) scale(1.01); } 100% { transform: none; } }
+
+/* moldura dourada do "Pronto!" */
+.des-folha.emoldurada {
+  box-shadow: 0 0 0 8px #FFC93C, 0 0 0 11px var(--ameixa), 0 14px 30px rgba(59,36,64,.3);
+  animation: des-moldura .7s var(--mola);
+}
+@keyframes des-moldura { 0% { transform: scale(.94); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
+.des-raiz.concluindo .des-ferr, .des-raiz.concluindo .des-cores, .des-raiz.concluindo .des-acoes { opacity: .45; pointer-events: none; transition: opacity .3s; }
+
+/* ---------------- botões de ferramenta ---------------- */
+.des-ferr, .des-cores, .des-acoes { min-width: 0; min-height: 0; }
+.des-ferr {
+  grid-area: ferr; display: flex; gap: var(--vao-item, 6px); align-items: center;
+  overflow: hidden; padding: 4px 4px 8px; touch-action: manipulation;
+}
+.des-ferr::-webkit-scrollbar, .des-cores::-webkit-scrollbar, .des-acoes::-webkit-scrollbar, .des-painel-corpo::-webkit-scrollbar { display: none; }
+.des-ferr > .des-bt { width: var(--item, 64px); height: var(--item, 64px); padding: 8px; }
+
+.des-bt {
+  position: relative; flex: none;
+  width: var(--bt); height: var(--bt); padding: 6px;
+  border: var(--contorno); border-radius: 18px; background: #fff;
+  box-shadow: 0 4px 0 rgba(59,36,64,.22);
+  display: grid; place-items: center; cursor: pointer; color: var(--ameixa);
+  transition: transform .14s var(--mola), box-shadow .14s ease, background .2s ease, opacity .2s;
+}
+.des-bt > svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.des-bt.apertado { transform: translateY(3px) scale(.94); box-shadow: 0 1px 0 rgba(59,36,64,.22); }
+.des-bt.ativo {
+  background: #DDF4FA; transform: translateY(-3px);
+  box-shadow: 0 0 0 4px #fff, 0 0 0 7px #4FC3DC, 0 6px 0 rgba(59,36,64,.2);
+}
+.des-bt.apagado { opacity: .38; }
+.des-bt.bloqueado > svg { opacity: .55; filter: saturate(.5); }
+.des-cadeado {
+  position: absolute; top: -9px; right: -9px; width: 28px; height: 28px; pointer-events: none;
+  filter: drop-shadow(0 2px 0 rgba(59,36,64,.25));
+}
+.des-cadeado svg { width: 100%; height: 100%; display: block; }
+.des-bt-mini {
+  position: absolute; right: -6px; bottom: -6px; width: 30px; height: 30px; object-fit: contain;
+  background: #fff; border: 2.5px solid var(--ameixa); border-radius: 50%; padding: 2px; pointer-events: none;
+}
+.des-lixeira.certeza { background: #FFE1DE; animation: des-tremer .5s ease-in-out infinite; }
+@keyframes des-tremer { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+.des-bt.acesa { animation: des-acender 1s ease; }
+@keyframes des-acender {
+  0% { background: #fff; } 25% { background: #FFF4B8; box-shadow: 0 0 0 6px rgba(255,226,122,.7), 0 4px 0 rgba(59,36,64,.22); transform: scale(1.1); }
+  100% { background: #fff; }
+}
+
+/* ---------------- paleta ---------------- */
+.des-cores {
+  grid-area: cores; display: flex; gap: var(--vao-item, 6px); align-items: center;
+  overflow: hidden; padding: 6px 8px; touch-action: manipulation;
+  background: rgba(255,255,255,.55); border: var(--contorno); border-radius: 999px;
+}
+.des-raiz[data-faixa="0"] .des-cores {
+  display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, var(--item, 64px));
+  grid-auto-columns: var(--item, 64px); row-gap: 6px; column-gap: var(--vao-item, 6px);
+  border-radius: 30px; padding: 6px;
+}
+.des-cor {
+  flex: none; width: var(--item, 64px); height: var(--item, 64px); border-radius: 50%; padding: 0; cursor: pointer;
+  background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.55) 0 14%, transparent 15%), var(--c);
+  border: 3px solid var(--ameixa); box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), 0 3px 0 rgba(59,36,64,.2);
+  transition: transform .16s var(--mola), box-shadow .16s ease;
+}
+.des-cor.clara { background: radial-gradient(circle at 34% 30%, #EEF3F8 0 14%, transparent 15%), #fff; }
+.des-cor.apertado { transform: scale(.9); }
+.des-cor.ativa {
+  box-shadow: inset 0 0 0 4px #fff, inset 0 -6px 0 rgba(0,0,0,.14), 0 0 0 3px var(--ameixa);
+  animation: des-cor-escolhida .35s var(--mola);
+}
+@keyframes des-cor-escolhida { 0% { transform: scale(.8); } 100% { transform: scale(1); } }
+
+/* ---------------- ações ---------------- */
+.des-acoes { grid-area: acoes; display: flex; align-items: center; gap: 12px; padding: 2px 4px 6px; }
+/* botão do tamanho do traço (mostra o tamanho atual) e a bolha com as 3 opções */
+.des-bt-tam i { display: block; width: var(--d, 22px); height: var(--d, 22px); border-radius: 50%; background: var(--cor-atual); border: 3px solid var(--ameixa); }
+.des-tam-pop {
+  position: absolute; z-index: 6; display: none; flex-direction: column; gap: 8px; padding: 8px;
+  background: #fff; border: var(--contorno); border-radius: 40px; box-shadow: 0 6px 0 rgba(59,36,64,.2), 0 10px 24px rgba(59,36,64,.18);
+}
+.des-tam-pop.deitado { flex-direction: row; }
+.des-tam-pop.aberto { display: flex; animation: entrar-mola .3s var(--mola) both; }
+.des-tam {
+  width: 66px; height: 66px; border-radius: 50%; border: 0; background: #F4F0F6; padding: 0;
+  display: grid; place-items: center; cursor: pointer; transition: background .2s, transform .14s var(--mola);
+}
+.des-tam i { display: block; width: var(--d); height: var(--d); border-radius: 50%; background: var(--cor-atual); border: 3px solid var(--ameixa); }
+.des-tam.ativo { background: #DDF4FA; box-shadow: inset 0 0 0 4px #4FC3DC; }
+.des-tam.apertado { transform: scale(.88); }
+.des-pronto {
+  margin-left: auto; width: calc(var(--bt) * 1.3); border-radius: 999px;
+  background: #5BC24A; box-shadow: 0 5px 0 #3A8A2E;
+}
+.des-pronto > svg { width: 78%; filter: drop-shadow(0 2px 0 rgba(59,36,64,.45)); }
+.des-raiz:not(.concluindo) .des-pronto { animation: des-respirar 2.6s ease-in-out infinite; }
+@keyframes des-respirar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+.des-raiz[data-faixa="0"] .des-acoes { flex-direction: column; justify-content: center; padding: 0; }
+.des-raiz[data-faixa="0"] .des-pronto { margin: 0; width: var(--bt); }
+
+/* ---------------- painéis (gaveta de carimbos, papéis) ---------------- */
+.des-painel {
+  position: absolute; inset: 0; z-index: 5;
+  background: var(--creme); border: var(--contorno); border-radius: 26px;
+  box-shadow: 0 8px 0 rgba(59,36,64,.18);
+  display: flex; flex-direction: column; overflow: hidden;
+  animation: entrar-mola .4s var(--mola) both; touch-action: pan-y;
+}
+.des-painel.saindo { animation: des-painel-sai .2s ease forwards; }
+@keyframes des-painel-sai { to { opacity: 0; transform: scale(.94); } }
+.des-painel-corpo { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 14px 18px; scrollbar-width: none; }
+.des-fechar { position: absolute; top: 8px; right: 8px; z-index: 2; width: 52px; height: 52px; border-radius: 50%; padding: 10px; }
+.des-grade-carimbos {
+  display: grid; gap: 10px; padding-top: 50px;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(64px, 17vmin, 96px), 1fr));
+}
+.des-carimbo {
+  position: relative; aspect-ratio: 1; padding: 10%; cursor: pointer;
+  background: #fff; border: var(--contorno); border-radius: 20px; box-shadow: 0 4px 0 rgba(59,36,64,.2);
+  transition: transform .14s var(--mola);
+}
+.des-carimbo img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+.des-carimbo.apertado { transform: scale(.92); }
+.des-carimbo.ativo { background: #DDF4FA; box-shadow: 0 0 0 4px #4FC3DC; }
+.des-carimbo.bloqueado img { opacity: .5; filter: saturate(.4); }
+.des-carimbo .des-cadeado { top: -6px; right: -6px; }
+
+.des-grade-papeis, .des-grade-guias {
+  display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(clamp(92px, 22vmin, 140px), 1fr));
+}
+.des-grade-papeis { padding-top: 50px; }
+.des-grade-guias { grid-template-columns: repeat(auto-fill, minmax(clamp(72px, 17vmin, 104px), 1fr)); }
+.des-papel-op, .des-guia-op {
+  position: relative; padding: 0; overflow: visible; cursor: pointer; background: #fff;
+  border: var(--contorno); border-radius: 18px; box-shadow: 0 4px 0 rgba(59,36,64,.2);
+  transition: transform .14s var(--mola);
+}
+.des-papel-op { aspect-ratio: 4 / 3; }
+.des-papel-op canvas { width: 100%; height: 100%; display: block; border-radius: 15px; }
+.des-guia-op { aspect-ratio: 1; padding: 10%; }
+.des-guia-op img, .des-guia-op svg { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+.des-guia-op.bloqueado img { opacity: .45; }
+.des-papel-op.apertado, .des-guia-op.apertado { transform: scale(.93); }
+.des-papel-op.ativo, .des-guia-op.ativo { box-shadow: 0 0 0 4px #fff, 0 0 0 7px #4FC3DC; }
+.des-separador { display: flex; justify-content: center; gap: 10px; padding: 16px 0; }
+.des-separador i { width: 10px; height: 10px; border-radius: 50%; background: #4FC3DC; }
+
+/* ---------------- paisagem: ferramentas à esquerda, tela ao centro, cores e ações à direita ---------------- */
+@media (orientation: landscape) {
+  .des-raiz {
+    --eixo: y;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "ferr mesa cores acoes";
+  }
+  .des-ferr {
+    flex-direction: column; align-items: center;
+    overflow: hidden; padding: 6px 6px 6px; touch-action: manipulation;
+  }
+  .des-cores {
+    display: grid; grid-template-columns: repeat(2, var(--item, 64px)); grid-auto-rows: var(--item, 64px);
+    row-gap: var(--vao-item, 6px); column-gap: 6px; align-content: start;
+    overflow: hidden; touch-action: manipulation;
+    padding: 8px 8px; border-radius: 34px;
+  }
+  .des-acoes { flex-direction: column; padding: 2px 2px 4px; justify-content: flex-start; }
+  .des-pronto { margin: auto 0 0; width: var(--bt); height: calc(var(--bt) * 1.15); }
+
+  .des-raiz[data-faixa="0"] .des-ferr {
+    display: grid; grid-template-columns: repeat(2, var(--item, 64px)); grid-auto-rows: var(--item, 64px);
+    row-gap: var(--vao-item, 6px); column-gap: 6px; align-content: center;
+  }
+  .des-raiz[data-faixa="0"] {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "ferr mesa cores acoes";
+  }
+  .des-raiz[data-faixa="0"] .des-cores {
+    grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(2, var(--item, 64px));
+    grid-auto-columns: auto; align-content: center; row-gap: var(--vao-item, 6px);
+  }
+  .des-raiz[data-faixa="0"] .des-acoes { justify-content: center; }
+  .des-raiz[data-faixa="0"] .des-pronto { height: var(--bt); }
+}
+
+/* telas baixas (celular deitado): 4 botões de ação empilhados cabem em ~300 px */
+@media (orientation: landscape) and (max-height: 500px) {
+  .des-raiz { --bt: 66px; --vao: 6px; }
+  .des-raiz[data-faixa="0"] { --bt: 64px; }
+  .des-acoes { gap: 8px; }
+  .des-pronto { height: var(--bt); }
+}
+/* celular pequeno deitado (≈ 360 px de altura): os 4 botões de ação ainda cabem empilhados (alvo ≥ 56 px) */
+@media (orientation: landscape) and (max-height: 380px) {
+  .des-raiz, .des-raiz[data-faixa="0"] { --bt: 60px; }
+  .des-acoes { gap: 6px; }
+}
+/* retrato alto: cores em 2 fileiras (como na faixa 0), mostra o dobro sem rolar */
+@media (orientation: portrait) and (min-height: 700px) {
+  .des-raiz:not([data-faixa="0"]) .des-cores {
+    display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, var(--item, 64px));
+    grid-auto-columns: var(--item, 64px); row-gap: 6px; column-gap: var(--vao-item, 6px);
+    border-radius: 30px; padding: 6px;
+  }
+}
+/* telas grandes (tablet) */
+@media (min-width: 900px) and (min-height: 700px) {
+  .des-raiz { --bt: 80px; --vao: 12px; }
+  .des-raiz[data-faixa="0"] { --bt: 84px; }
+  .des-tam { width: 76px; height: 76px; }
+}
+
+/* botão "mais" (src/core/transbordo.js): nas cores, bolinha arco-íris com "+"; nas ferramentas, botão branco.
+   Se a cor ou o pincel escolhido estiver lá dentro, aparece um pontinho no canto. */
+.des-mais-cores { background: conic-gradient(#E53935, #FF8C1A, #FFD320, #2FA84F, #6FCBF0, #3D6FD9, #8A4FC8, #F0508A, #E53935); }
+.des-mais-cores svg { position: relative; z-index: 1; width: 62%; height: 62%; padding: 8%; background: #fff; border: 3px solid var(--ameixa); border-radius: 50%; }
+.des-mais.tem-escolhido::before {
+  content: ""; position: absolute; z-index: 2; top: -6px; right: -6px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--escolhido, var(--rosa)); border: 3px solid #fff; box-shadow: 0 0 0 3px var(--ameixa);
+}

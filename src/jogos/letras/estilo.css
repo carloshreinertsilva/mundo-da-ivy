@@ -1,0 +1,222 @@
+/* Estilos do jogo Letras (prefixo .let-) */
+
+.let-cena { gap: 10px; }
+
+/* ---------- letras desenhadas ---------- */
+.let-letra { display: inline-flex; align-items: baseline; justify-content: center; gap: .12em; line-height: 1; font-weight: 900; }
+.let-glifo { display: inline-block; line-height: 1; }
+.let-glifo-i { width: .42em; height: .72em; align-self: center; }
+.let-glifo-i svg { display: block; width: 100%; height: 100%; }
+.let-dupla .let-glifo:last-child { color: var(--coral); }
+
+/* ---------- opções (grade montada pelo index.js com --tam) ---------- */
+.let-opcoes {
+  --tam: 110px;
+  flex: none; display: grid; justify-content: center; align-content: center;
+  gap: 14px; padding: 4px 0 12px;   /* embaixo: a sombra dos cartões fica dentro da moldura */
+}
+@media (orientation: landscape) {
+  .let-opcoes { padding: 0 8px 10px 0; }
+}
+.let-opcoes > .opcao { width: var(--tam); height: var(--tam); border-radius: calc(var(--tam) * .24); }
+.let-opcao-letra { font-size: calc(var(--tam) * .6); }
+.let-opcao-letra .let-dupla { font-size: .8em; }
+.let-opcao-letra:not(.certa):not(.errada) { --cor-opcao: #FFF4F0; }
+.let-opcao-fig { padding: 8px; }
+.let-opcao-fig img.arte { width: 80%; height: 80%; transition: transform .3s var(--mola); }
+.let-opcao-fig .let-rotulo {
+  position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%) scale(0);
+  background: #fff; border: 2.5px solid var(--ameixa); border-radius: 12px; padding: 0 8px;
+  white-space: nowrap; pointer-events: none; transition: transform .4s var(--mola);
+}
+.let-opcao-fig .let-rotulo .let-palavra { --fonte: clamp(15px, calc(var(--tam) * .15), 24px); gap: 0; }
+.let-opcao-fig.com-rotulo img.arte { transform: translateY(-6%) scale(.92); }
+.let-opcao-fig.com-rotulo .let-rotulo { transform: translateX(-50%) scale(1); }
+
+/* ---------- figura e palavra ---------- */
+.let-figura {
+  --fig: 220px;
+  width: var(--fig); height: var(--fig); flex: none;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 42%, #fff 0 58%, #FFE3DD 59% 100%);
+  border: var(--contorno); border-radius: 50%;
+  box-shadow: 0 7px 0 rgba(59,36,64,.18);
+  animation: entrar-mola .6s var(--mola) both;
+}
+.let-figura img.arte { width: 70%; height: 70%; }
+.let-figura.menor { background: radial-gradient(circle at 50% 42%, #fff 0 58%, #FFF1C9 59% 100%); }
+
+.let-palavra {
+  --fonte: 44px;
+  display: flex; justify-content: center; gap: .04em;
+  font-size: var(--fonte); font-weight: 900; line-height: 1.1; letter-spacing: .02em; color: var(--ameixa);
+}
+.let-palavra .let-destaque { color: var(--coral); text-shadow: 0 3px 0 rgba(59,36,64,.15); }
+.let-cena > .let-palavra { background: #fff; border: var(--contorno); border-radius: 18px; padding: 2px 16px; box-shadow: 0 4px 0 rgba(59,36,64,.18); }
+.let-palavra.escondida { visibility: hidden; }
+.let-palavra.aparece { animation: entrar-mola .5s var(--mola) both; }
+
+/* ---------- ouvir de novo ---------- */
+.let-ouvir {
+  position: absolute; right: 12px; bottom: 12px; z-index: 4;
+  width: 76px; height: 76px; border-radius: 50%; padding: 0;
+  background: var(--manga); border: var(--contorno); box-shadow: 0 6px 0 rgba(59,36,64,.25);
+  display: grid; place-items: center; cursor: pointer;
+  transition: transform .14s var(--mola);
+}
+.let-ouvir svg { width: 56%; height: 56%; }
+.let-ouvir.apertado { transform: translateY(4px) scale(.94); }
+
+@media (orientation: landscape) {
+  /* na paisagem a fileira de letras fica embaixo: o alto-falante sobe para o canto de cima */
+  .let-cena[data-modo="falta"] > .let-ouvir, .let-cena[data-modo="montar"] > .let-ouvir { top: 12px; bottom: auto; }
+}
+
+/* ---------- placa com a letra (quem começa com...) ---------- */
+.let-placa {
+  --fonte: 180px;
+  font-size: var(--fonte); color: var(--ameixa);
+  background: #fff; border: var(--contorno); border-radius: calc(var(--fonte) * .2);
+  padding: calc(var(--fonte) * .08) calc(var(--fonte) * .2);
+  box-shadow: 0 8px 0 rgba(59,36,64,.2), inset 0 -10px 0 rgba(255,122,107,.18);
+  animation: entrar-mola .6s var(--mola) both, let-respirar 2.6s ease-in-out .7s infinite;
+}
+@keyframes let-respirar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+/* ---------- fileiras de quadradinhos (palavra, ordem, montar) ---------- */
+.let-fileira { --tile: 70px; display: flex; justify-content: center; align-items: center; gap: calc(var(--tile) * .12); flex-wrap: nowrap; }
+.let-tile {
+  width: var(--tile); height: calc(var(--tile) * 1.08); flex: none;
+  display: grid; place-items: center;
+  font-size: calc(var(--tile) * .66); font-weight: 900; line-height: 1; color: var(--ameixa);
+  background: #fff; border: var(--contorno); border-radius: calc(var(--tile) * .22);
+  box-shadow: 0 5px 0 rgba(59,36,64,.2);
+  animation: entrar-mola .5s var(--mola) both;
+}
+.let-tile.vazio { color: var(--coral); border-style: dashed; background: #FFF8F5; animation: entrar-mola .5s var(--mola) both, let-respirar 1.6s ease-in-out 1s infinite; }
+.let-tile.slot.vazio { animation: entrar-mola .5s var(--mola) both; }
+.let-tile.slot.atual { border-color: var(--coral); background: #FFE9E4; animation: let-respirar 1.4s ease-in-out infinite; }
+.let-tile.preenchido { background: var(--grama); animation: opcao-certa .5s var(--mola); }
+.let-tile.pronto { background: #FFF1C9; animation: entrar-mola .5s var(--mola) both; }
+.let-tile.festa { animation: let-onda .7s var(--mola) both; }
+@keyframes let-onda { 0% { transform: none; } 40% { transform: translateY(-28%) scale(1.08); } 100% { transform: none; } }
+.let-trilha .let-tile:not(.vazio):not(.preenchido) { background: #FFF1C9; }
+.let-trilha .let-tile:nth-child(2):not(.vazio):not(.preenchido) { background: #FFE0F0; }
+.let-trilha .let-tile:nth-child(3):not(.vazio):not(.preenchido) { background: #E3ECFF; }
+
+/* blocos de montar */
+.let-bloco { font-size: calc(var(--tam) * .58); font-weight: 900; --cor-opcao: #FFF1C9; }
+.let-bloco:nth-child(3n+2) { --cor-opcao: #FFE0F0; }
+.let-bloco:nth-child(3n) { --cor-opcao: #E3ECFF; }
+.let-bloco.usado { opacity: .18; transform: scale(.8); pointer-events: none; box-shadow: none; }
+
+/* ---------- liga maiúscula com minúscula ---------- */
+.let-par { --tile: 100px; position: relative; display: flex; flex-direction: column; justify-content: space-around; align-items: center; width: 100%; height: 100%; }
+.let-par-fila { position: relative; z-index: 2; display: flex; gap: calc(var(--tile) * .14); justify-content: center; }
+.let-par .opcao { width: var(--tile); height: var(--tile); font-size: calc(var(--tile) * .62); border-radius: calc(var(--tile) * .24); animation: entrar-mola .5s var(--mola) both; }
+.let-par-cima { --cor-opcao: #FFE3DD; }
+.let-par-baixo { --cor-opcao: #FFF; }
+.let-par-cima.selecionada { --cor-opcao: var(--manga); transform: translateY(-6px); box-shadow: 0 12px 0 rgba(59,36,64,.25), 0 0 0 6px rgba(255,201,60,.45); }
+.let-par .opcao.ligada { --cor-opcao: var(--grama); pointer-events: none; }
+.let-linhas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+.let-linhas line { stroke: var(--coral); stroke-width: 9; stroke-linecap: round; }
+.let-linhas line.nova { stroke-dasharray: 600; stroke-dashoffset: 600; animation: let-traco .5s var(--suave) forwards; }
+@keyframes let-traco { to { stroke-dashoffset: 0; } }
+
+/* ---------- balões ---------- */
+.let-cena-ceu { padding: 0; justify-content: flex-start; background: linear-gradient(180deg, rgba(215,240,250,.85), rgba(255,255,255,.55)); }
+.let-ceu {
+  --balao: 100px; position: absolute; inset: 0; overflow: hidden;
+  /* o topo do céu fica logo abaixo da placa: os balões esmaecem ali em vez de passar por trás dela */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 44px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 44px);
+}
+.let-balao-voo { position: absolute; left: 0; top: 0; width: var(--balao); will-change: transform; }
+.let-balao {
+  position: relative; display: block; width: var(--balao); height: calc(var(--balao) * 1.16);
+  padding: 0; border: 0; background: none; cursor: pointer;
+  animation: let-balancar 3s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.let-balao-corpo {
+  position: absolute; inset: 0 0 calc(var(--balao) * .1) 0;
+  display: grid; place-items: center;
+  background: var(--cor-balao);
+  background-image: radial-gradient(circle at 32% 28%, rgba(255,255,255,.75) 0 9%, rgba(255,255,255,0) 22%);
+  border: var(--contorno); border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
+  box-shadow: inset -8px -10px 0 rgba(59,36,64,.12);
+  color: var(--cor-letra); font-size: calc(var(--balao) * .56); font-weight: 900;
+}
+.let-balao-corpo .let-letra { text-shadow: 0 3px 0 rgba(59,36,64,.18); }
+.let-balao-no {
+  position: absolute; left: 50%; bottom: 0; width: calc(var(--balao) * .16); height: calc(var(--balao) * .13);
+  transform: translateX(-50%); background: var(--cor-balao); border: 2.5px solid var(--ameixa);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 3px;
+}
+.let-cordinha { position: absolute; left: 50%; top: calc(var(--balao) * 1.14); width: 14px; height: calc(var(--balao) * .45); transform: translateX(-50%); pointer-events: none; }
+.let-cordinha svg { display: block; width: 100%; height: 100%; }
+@keyframes let-balancar { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.let-balao.apertado { transform: scale(.92); }
+.let-balao.fx-balancar { animation: balancar .5s ease-in-out; }
+.let-balao.fx-pulsar { animation: pulsar 1s ease-in-out infinite; }
+.let-balao.fx-pulsar .let-balao-corpo { box-shadow: 0 0 0 6px rgba(255,255,255,.9), 0 0 22px 8px rgba(255,201,60,.9); }
+/* balão dourado de bônus (estrelinhas) */
+.let-balao-ouro { --cor-balao: #FFC93C; }
+.let-balao-ouro .let-balao-corpo {
+  background-image: radial-gradient(circle at 32% 28%, rgba(255,255,255,.9) 0 9%, rgba(255,255,255,0) 24%),
+    linear-gradient(160deg, #FFE27A, #FFB800 60%, #F29A00);
+  box-shadow: inset -8px -10px 0 rgba(59,36,64,.12), 0 0 18px 4px rgba(255,214,80,.75);
+  animation: let-brilho 1.2s ease-in-out infinite;
+}
+.let-estrela { width: 58%; height: 58%; display: grid; place-items: center; }
+.let-estrela svg { width: 100%; height: 100%; display: block; }
+@keyframes let-brilho { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.let-balao.estourando { animation: let-pop .4s ease-out forwards; pointer-events: none; }
+.let-balao-voo:has(.estourando) .let-cordinha { animation: let-cai .4s ease-in forwards; }
+@keyframes let-pop { 0% { transform: scale(1); opacity: 1; } 40% { transform: scale(1.35); opacity: .9; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes let-cai { to { transform: translate(-50%, 60px); opacity: 0; } }
+
+/* placa do céu: alvo + pontinhos */
+.let-placa-ceu {
+  position: absolute; z-index: 3; top: 10px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,.94); border: var(--contorno); border-radius: 24px;
+  padding: 6px 8px 6px 18px; box-shadow: 0 6px 0 rgba(59,36,64,.18);
+  font-size: clamp(56px, 12vmin, 84px); color: var(--ameixa);
+  pointer-events: none; animation: entrar-mola .6s var(--mola) both;
+  max-width: calc(100% - 20px);
+}
+.let-placa-ceu .let-ouvir { position: static; pointer-events: auto; width: 72px; height: 72px; flex: none; }
+.let-pontos { display: flex; gap: 6px; }
+.let-pontos i { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--ameixa); transition: background .3s, transform .3s var(--mola); }
+.let-pontos i.cheio { background: var(--coral); transform: scale(1.25); }
+.let-fileira-placa { --tile: clamp(34px, 6.5vmin, 52px); }
+.let-mini { width: 64px; height: 64px; flex: none; }
+.let-duas { display: flex; gap: .3em; }
+.let-mini img.arte { width: 100%; height: 100%; }
+
+/* prêmio ao fim de um desafio de balões */
+.let-premio {
+  position: absolute; z-index: 5; left: 50%; top: 55%;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: #fff; border: var(--contorno); border-radius: 30px; padding: 14px 22px 10px;
+  box-shadow: 0 10px 0 rgba(59,36,64,.22);
+  animation: let-premio .6s var(--mola) both;
+}
+.let-premio-fig { width: clamp(90px, 22vmin, 170px); height: clamp(90px, 22vmin, 170px); }
+.let-premio-fig img.arte { width: 100%; height: 100%; }
+.let-premio .let-palavra { --fonte: clamp(30px, 6vmin, 52px); }
+@keyframes let-premio { from { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(-12deg); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.let-premio { transform: translate(-50%, -50%); }
+
+/* figura que voa até a letra no acerto */
+.let-voando { position: absolute; z-index: 20; margin: 0; pointer-events: none; object-fit: contain; transform-origin: 50% 50%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .let-balao, .let-placa, .let-tile.vazio, .let-tile.slot.atual { animation: none; }
+}
+
+/* ---------- rimas ---------- */
+.let-rima { gap: 0; }
+.let-cena > .let-rima { --fonte: var(--fonte-rima, 40px); }
+.let-placa-rima { font-weight: 900; color: var(--coral); }

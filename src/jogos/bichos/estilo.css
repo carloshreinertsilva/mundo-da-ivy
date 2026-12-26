@@ -1,0 +1,253 @@
+/* Estilos do jogo Bichos (prefixo .bic-) */
+
+.bic-raiz {
+  position: relative; flex: 1 1 auto; min-height: 0;
+  padding-bottom: 8px; /* respiro: as sombras dos cartões (6–7 px) ficam dentro da moldura do palco */
+  display: flex; flex-direction: column;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.bic-raiz.trocando { opacity: 0; transform: scale(.96); }
+.bic-raiz > * { flex: 1 1 auto; min-height: 0; }
+
+/* ---------------- cartas de resposta ---------------- */
+.bic-opcoes {
+  --s: 110px;
+  flex: none; display: grid; gap: 14px; justify-content: center; align-content: center;
+  padding: 4px 0 8px;
+}
+.bic-carta { width: var(--s); height: var(--s); padding: 6px; border-radius: calc(var(--s) * .22); overflow: visible; }
+.bic-carta img.arte { width: 82%; height: 82%; pointer-events: none; }
+.bic-carta .bic-silhueta { filter: brightness(0); opacity: .8; transition: filter .7s ease, opacity .5s ease, transform .5s var(--mola); }
+.bic-carta .bic-silhueta.acesa { filter: none; opacity: 1; transform: scale(1.06); }
+.bic-carta.errada .bic-silhueta { opacity: .45; }
+
+/* ---------------- quem é pela sombra ---------------- */
+.bic-holofote {
+  --h: 260px;
+  position: relative; width: var(--h); height: var(--h); border-radius: 50%;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 55%, #FFFBEA 0 42%, #FFEFB8 55%, rgba(255,239,184,0) 70%);
+}
+.bic-holofote::before {
+  content: ""; position: absolute; inset: -6%; border-radius: 50%; opacity: 0;
+  background: repeating-conic-gradient(rgba(255,201,60,.55) 0 10deg, rgba(255,201,60,0) 10deg 24deg);
+  -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%); mask: radial-gradient(circle, #000 30%, transparent 70%);
+  transition: opacity .5s ease;
+}
+.bic-holofote.aceso::before { opacity: 1; animation: bic-girar 9s linear infinite; }
+img.bic-figura { position: relative; width: 74%; height: 74%; animation: bic-cai .7s var(--mola) both; }
+img.bic-figura.bic-sombra { filter: brightness(0); opacity: .82; transition: filter .9s ease, opacity .6s ease; }
+img.bic-figura.bic-sombra.acesa { filter: none; opacity: 1; animation: bic-festa .8s var(--mola); }
+@keyframes bic-girar { to { transform: rotate(360deg); } }
+@keyframes bic-cai {
+  0% { opacity: 0; transform: translateY(-30px) scale(.4); }
+  60% { opacity: 1; transform: translateY(4px) scale(1.08, .94); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes bic-festa {
+  0% { transform: scale(1); } 30% { transform: scale(1.18, .86) translateY(4px); }
+  55% { transform: scale(.94, 1.1) translateY(-14px); } 100% { transform: scale(1); }
+}
+
+/* ---------------- quem faz esse som ---------------- */
+.bic-som { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; width: 100%; }
+
+.bic-balao-som {
+  --fonte: 80px;
+  position: relative; max-width: 92%;
+  font-size: var(--fonte); font-weight: 900; line-height: 1.05; color: var(--rosa); text-align: center;
+  background: #fff; border: var(--contorno); border-radius: calc(var(--fonte) * .45);
+  padding: .14em .5em .18em; box-shadow: 0 8px 0 rgba(59,36,64,.18);
+  animation: bic-cai .7s var(--mola) both, bic-tremer 2.2s ease-in-out 1s infinite;
+  overflow-wrap: anywhere;
+}
+.bic-balao-som::after {
+  content: ""; position: absolute; left: 22%; bottom: -16px; width: 26px; height: 26px; background: #fff;
+  border: var(--contorno); border-top: 0; border-left: 0; transform: rotate(45deg);
+}
+.bic-balao-som.respondido { background: #EAF8DC; color: var(--ameixa); }
+.bic-balao-som.respondido::after { background: #EAF8DC; }
+@keyframes bic-tremer { 0%, 100% { transform: rotate(0); } 8% { transform: rotate(-3deg) scale(1.03); } 16% { transform: rotate(3deg) scale(1.03); } 24% { transform: rotate(0); } }
+/* botão grande "ouvir de novo" (toca o som sintetizado do bicho) */
+.bic-ouvir {
+  --b: 96px;
+  height: var(--b); min-width: calc(var(--b) * 1.9); padding: 0 calc(var(--b) * .28) 0 calc(var(--b) * .14); flex: none;
+  border-radius: 999px; background: var(--manga); border: var(--contorno); box-shadow: 0 6px 0 rgba(59,36,64,.25);
+  display: flex; align-items: center; gap: calc(var(--b) * .1); cursor: pointer; color: var(--ameixa);
+  font: inherit; font-weight: 900; font-size: calc(var(--b) * .22); line-height: 1.05;
+}
+.bic-ouvir-ico {
+  width: calc(var(--b) * .72); height: calc(var(--b) * .72); flex: none; display: grid; place-items: center;
+  background: #fff; border: 3px solid var(--ameixa); border-radius: 50%;
+}
+.bic-ouvir-ico svg { width: 70%; height: 70%; }
+.bic-ouvir-txt { text-align: left; max-width: 5.2em; }
+.bic-balao-som.tocando { animation: bic-cai .7s var(--mola) both, bic-cantar .5s ease-in-out 3; }
+@keyframes bic-cantar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08) rotate(-2deg); } }
+.bic-ouvir.apertado { transform: translateY(4px); box-shadow: 0 2px 0 rgba(59,36,64,.25); }
+.bic-mini-balao {
+  position: absolute; top: -22px; right: -14px; z-index: 3; pointer-events: none;
+  background: #fff; border: 3px solid var(--ameixa); border-radius: 16px; padding: 2px 10px;
+  font-size: 18px; font-weight: 900; color: var(--rosa); white-space: nowrap;
+  animation: entrar-mola .45s var(--mola) both;
+}
+
+/* ---------------- esconde-esconde ---------------- */
+.bic-esconde {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  border: var(--contorno); border-radius: 32px; box-shadow: 0 6px 0 rgba(59,36,64,.15);
+}
+.bic-esconde.cob-moita { background: radial-gradient(140% 60% at 50% 100%, #9ED872 0 70%, transparent 70.5%), linear-gradient(180deg, #C7ECF8 0%, #E6F7FC 60%); }
+.bic-esconde.cob-pedra { background: radial-gradient(140% 60% at 50% 100%, #EBC46A 0 70%, transparent 70.5%), linear-gradient(180deg, #FFE7A8 0%, #FFF6DA 60%); }
+.bic-esconde.cob-nuvem { background: linear-gradient(180deg, #7FCDEB 0%, #CDEFFA 100%); }
+.bic-sol {
+  position: absolute; top: 14px; right: 18px; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--manga); border: var(--contorno); box-shadow: 0 0 0 10px rgba(255,201,60,.3);
+  animation: num-respirar 3s ease-in-out infinite;
+}
+.bic-esconderijos {
+  --s: 140px; position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-content: center;
+  column-gap: calc(var(--s) * .22); row-gap: calc(var(--s) * .26);
+}
+.bic-esconderijo {
+  position: relative; width: var(--s); height: var(--s); padding: 0; border: 0; background: none; cursor: pointer;
+  transform: translateY(var(--dy, 0)); animation: bic-brota .6s var(--mola) both;
+}
+@keyframes bic-brota { from { opacity: 0; transform: translateY(var(--dy, 0)) scale(.3); } to { opacity: 1; transform: translateY(var(--dy, 0)); } }
+.bic-espiando {
+  position: absolute; left: 15%; top: 12%; width: 70%; height: 70%; z-index: 1;
+  transform: translate(var(--dx, 0), var(--desce, 0)) rotate(var(--giro, 0));
+  transition: transform .55s var(--mola), opacity .3s ease, filter .3s ease;
+}
+.bic-espiando img.arte { width: 100%; height: 100%; }
+.bic-esconderijo:not(.aberto) .bic-espiando { animation: bic-espiar 2.6s ease-in-out infinite; }
+@keyframes bic-espiar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5%; } }
+.bic-cobertura {
+  position: absolute; left: -7%; right: -7%; bottom: 0; height: 76%; z-index: 2;
+  transform-origin: 50% 100%; transition: transform .45s var(--mola);
+}
+.bic-cobertura svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 5px 0 rgba(59,36,64,.18)); }
+.bic-esconderijo.apertado .bic-cobertura { transform: scale(1.06, .9); }
+.bic-esconderijo.aberto .bic-cobertura { transform: translateY(30%) scaleY(.6); }
+.bic-esconderijo.aberto .bic-espiando { transform: translate(0, -2%) rotate(0) scale(1.05); }
+.bic-esconderijo.errada .bic-espiando { opacity: .55; filter: grayscale(.5); }
+/* pista: o bicho procurado espia mais alto e a moita dele mexe de tempos em tempos */
+.bic-esconderijo.mexendo:not(.aberto) .bic-cobertura { animation: bic-mexer .9s ease-in-out; }
+.bic-esconderijo.mexendo:not(.aberto) .bic-espiando { animation: bic-espiar-alto .9s var(--mola); }
+@keyframes bic-mexer {
+  0%, 100% { transform: none; } 15% { transform: rotate(-4deg) scale(1.03, .97); } 35% { transform: rotate(4deg) scale(1.03, .97); }
+  55% { transform: rotate(-3deg); } 75% { transform: rotate(2deg); }
+}
+@keyframes bic-espiar-alto { 0%, 100% { translate: 0 0; } 40%, 60% { translate: 0 -16%; } }
+.bic-esconderijo.achado .bic-espiando { animation: bic-festa .8s var(--mola) .1s; filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 4px #FFC93C); }
+
+/* ---------------- destinos (onde mora e classificar) ---------------- */
+.bic-palco-destinos { --chegada: 120px; --morador: 40px; display: flex; flex-direction: column; gap: 10px; }
+.bic-palco-destinos.deitado { flex-direction: row; }
+.bic-chegada { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.bic-palco-destinos.deitado .bic-chegada { width: calc(var(--chegada) * 1.3); }
+.bic-pedestal { position: relative; width: var(--chegada); height: var(--chegada); display: grid; place-items: center; }
+.bic-pedestal::after {
+  content: ""; position: absolute; left: 12%; right: 12%; bottom: -2%; height: 14%; border-radius: 50%;
+  background: rgba(59,36,64,.16); z-index: -1;
+}
+.bic-chegando { width: 100%; height: 100%; animation: bic-cai .7s var(--mola) both, bic-flutuar 2.6s ease-in-out .8s infinite; }
+@keyframes bic-flutuar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+.bic-nome {
+  background: #fff; border: 3px solid var(--ameixa); border-radius: 999px; padding: 2px 14px;
+  font-size: clamp(17px, 2.6vmin, 24px); font-weight: 900; box-shadow: 0 4px 0 rgba(59,36,64,.18);
+}
+.bic-nome.entra { animation: entrar-mola .5s var(--mola) .25s both; }
+.bic-destinos { --cols: 2; flex: 1 1 auto; min-height: 0; min-width: 0; display: grid; gap: 10px; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+
+.bic-destino {
+  position: relative; min-height: var(--alvo-min); min-width: var(--alvo-min); padding: 0; overflow: hidden; cursor: pointer;
+  border: var(--contorno); border-radius: 26px; background: #fff; color: var(--ameixa);
+  box-shadow: 0 6px 0 rgba(59,36,64,.22);
+  transition: transform .14s var(--mola), box-shadow .14s ease, filter .3s ease;
+  animation: entrar-mola .5s var(--mola) both;
+}
+.bic-destino.apertado { transform: translateY(4px) scale(.98); box-shadow: 0 2px 0 rgba(59,36,64,.22); }
+.bic-destino.errada { filter: saturate(.45) brightness(.96); }
+.bic-destino.certa { box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--grama), 0 6px 0 rgba(59,36,64,.22); }
+.bic-fundo { position: absolute; inset: 0; pointer-events: none; }
+.bic-decor { position: absolute; left: 0; bottom: 0; width: 100%; height: 66%; overflow: visible; }
+.bic-ondas { position: absolute; left: 0; right: 0; top: 0; height: 18px; }
+.bic-ondas svg { display: block; width: 100%; height: 100%; }
+.bic-rotulo {
+  position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 2;
+  display: flex; align-items: center; gap: 6px; white-space: nowrap; pointer-events: none;
+  background: #fff; border: 3px solid var(--ameixa); border-radius: 999px; padding: 2px 12px;
+  font-size: clamp(15px, 2.4vmin, 21px); font-weight: 900; box-shadow: 0 3px 0 rgba(59,36,64,.18);
+}
+.bic-rotulo-ico { display: grid; place-items: center; }
+.bic-rotulo-ico svg { width: 1.9em; height: 1.9em; }
+.bic-moradores {
+  position: absolute; left: 6px; right: 6px; top: 48px; bottom: 8px; z-index: 1; pointer-events: none;
+  display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 4px;
+}
+img.bic-morador { width: var(--morador); height: var(--morador); filter: drop-shadow(0 3px 0 rgba(59,36,64,.25)); }
+img.bic-morador.chegou { animation: entrar-mola .5s var(--mola) both; }
+img.bic-viajante { position: fixed; z-index: 90; pointer-events: none; margin: 0; transform-origin: 50% 50%; }
+
+/* ambientes */
+.amb-fazenda { background: linear-gradient(180deg, #C7ECF8 0%, #E9F8DD 100%); }
+.amb-mar { background: linear-gradient(180deg, #A6E3F2 0%, #4A9BE0 100%); }
+.amb-floresta { background: linear-gradient(180deg, #DDF3C8 0%, #86C95F 100%); }
+.amb-gelo { background: linear-gradient(180deg, #F2FBFF 0%, #BFE3F5 100%); }
+.amb-savana { background: linear-gradient(180deg, #FFF6D6 0%, #FCE3A4 100%); }
+
+/* caixas de classificar: ícone grande em cima do nome */
+.bic-classificar .bic-rotulo { flex-direction: column; gap: 0; border-radius: 18px; padding: 4px 12px 2px; line-height: 1.1; }
+.bic-classificar .bic-rotulo-ico svg { width: 2.4em; height: 2.4em; }
+.bic-classificar .bic-moradores { top: calc(8px + 3.9em); }
+.caixa-anda { background: #FFE9C7; } .caixa-voa { background: #DDF4FB; } .caixa-nada { background: #CFE3FF; }
+.caixa-mamifero { background: #FFE3EC; } .caixa-ave { background: #E2F2FF; } .caixa-peixe { background: #FFEBD6; }
+.caixa-inseto { background: #EAF8D9; } .caixa-reptil { background: #E0F0D0; }
+.caixa-2 { background: #F1E7FD; } .caixa-4 { background: #FFF1C9; } .caixa-6 { background: #DFF5E6; }
+.caixa-plantas { background: #E3F6D3; } .caixa-carne { background: #FFE1DA; }
+.bic-classificar .bic-destino { background-image: radial-gradient(circle at 50% 120%, rgba(255,255,255,.75), rgba(255,255,255,0) 60%); }
+
+/* ---------------- quem é diferente ---------------- */
+.bic-diferente { justify-content: center; gap: 14px; }
+.bic-chip { font-size: clamp(22px, 3.8vmin, 36px); text-align: center; max-width: 94%; animation: entrar-mola .5s var(--mola) both; }
+.bic-grade4 { --s: 140px; display: grid; gap: 16px; justify-content: center; align-content: center; }
+.bic-carta.bic-juntos { --cor-opcao: #E3ECFF; box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--anil), 0 7px 0 rgba(59,36,64,.28); }
+
+/* ---------------- quem sou eu ---------------- */
+.bic-quemsou { --m: 160px; display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+.bic-quemsou.deitado { flex-direction: row; justify-content: center; gap: 20px; }
+.bic-misterio { flex: none; width: var(--m); height: var(--m); perspective: 900px; }
+.bic-misterio-giro { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s var(--mola); }
+.bic-misterio.revelado .bic-misterio-giro { transform: rotateY(180deg); }
+.bic-misterio-frente, .bic-misterio-verso {
+  position: absolute; inset: 0; display: grid; place-items: center; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border: var(--contorno); border-radius: calc(var(--m) * .2); box-shadow: 0 7px 0 rgba(59,36,64,.25);
+}
+.bic-misterio-frente {
+  background: radial-gradient(circle at 50% 35%, #C9A6E6, var(--lilas)); color: #fff;
+  font-size: calc(var(--m) * .62); font-weight: 900; line-height: 1; text-shadow: 0 5px 0 rgba(59,36,64,.35);
+  animation: num-respirar 2.2s ease-in-out infinite;
+}
+.bic-misterio-verso { background: #fff; transform: rotateY(180deg); }
+.bic-misterio-verso img.arte { width: 80%; height: 80%; }
+.bic-dicas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-width: min(100%, 460px); counter-reset: dica; }
+.bic-dica {
+  counter-increment: dica; position: relative; display: flex; align-items: center; gap: 10px;
+  background: #fff; border: 3px solid var(--ameixa); border-radius: 16px; padding: 6px 14px 6px 8px;
+  font-size: clamp(16px, 2.5vmin, 22px); font-weight: 800; line-height: 1.2;
+  box-shadow: 0 4px 0 rgba(59,36,64,.15);
+  opacity: 0; transform: translateY(10px) scale(.9); transition: opacity .3s ease, transform .45s var(--mola);
+}
+.bic-dica-ico { flex: none; width: 34px; height: 34px; display: grid; place-items: center; }
+.bic-dica-ico img.arte, .bic-dica-ico svg { width: 100%; height: 100%; }
+.bic-dica-txt { min-width: 0; }
+.bic-dica::before {
+  content: counter(dica); flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--lilas); color: #fff; font-weight: 900; font-size: 17px; border: 2.5px solid var(--ameixa);
+}
+.bic-dica.visivel { opacity: 1; transform: none; }
+
+/* marca d'água do critério no fundo de cada caixa */
+.bic-marca { position: absolute; inset: 22% 10% 6%; display: grid; place-items: center; opacity: .16; pointer-events: none; }
+.bic-marca svg { width: min(100%, 220px); height: 100%; max-height: 220px; }

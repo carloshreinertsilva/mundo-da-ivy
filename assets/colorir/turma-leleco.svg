@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Leleco</title>
+  <path d="M150,214 C104,214 52,170 40,112 C64,124 78,128 92,126 C74,108 70,90 72,70 C96,96 112,104 124,104 C116,88 118,74 126,60 C150,100 166,150 168,196 Z" data-regiao="1" data-cor-original="#5AA9E6" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 250 214 C 296 214 348 170 360 112 C 336 124 322 128 308 126 C 326 108 330 90 328 70 C 304 96 288 104 276 104 C 284 88 282 74 274 60 C 250 100 234 150 232 196 Z" data-regiao="2" data-cor-original="#5AA9E6" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M180,322 L176,356 M168,360 L176,356 L186,362 M220,322 L224,356 M214,362 L224,356 L232,360" data-fixo="1" pointer-events="none" fill="none" stroke="#3B2440" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="200" cy="258" rx="80" ry="72" data-regiao="3" data-cor-original="#FFD43B" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="200" cy="278" rx="48" ry="44" data-regiao="4" data-cor-original="#FFF1B8" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="200" cy="160" r="70" data-regiao="5" data-cor-original="#FFD43B" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M186,96 C176,70 190,56 200,74 C204,52 224,50 220,78 C232,66 246,78 226,98 Z" data-regiao="6" data-cor-original="#FFD43B" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="150" cy="184" r="18" data-regiao="7" data-cor-original="#FF9AA2" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="250" cy="184" r="18" data-regiao="8" data-cor-original="#FF9AA2" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M178,180 C186,164 214,164 222,180 C214,200 186,200 178,180 Z" data-regiao="9" data-cor-original="#FF9F1C" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M180,181 L220,181" data-fixo="1" pointer-events="none" fill="none" stroke="#3B2440" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="172" cy="148" r="12" data-fixo="1" pointer-events="none" fill="#3B2440" stroke="#3B2440" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="176" cy="143" r="4" data-fixo="1" pointer-events="none" fill="#ffffff" stroke="#3B2440" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="228" cy="148" r="12" data-fixo="1" pointer-events="none" fill="#3B2440" stroke="#3B2440" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="232" cy="143" r="4" data-fixo="1" pointer-events="none" fill="#ffffff" stroke="#3B2440" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

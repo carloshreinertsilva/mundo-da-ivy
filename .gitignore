@@ -1,0 +1,26 @@
+node_modules/
+e2e/capturas/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+android/app/build/
+ios/App/build/
+www/
+
+# Capacitor / empacotamento
+.icones-tmp/
+distribuicao/
+android/.gradle/
+android/build/
+android/local.properties
+android/keystore.properties
+*.jks
+*.keystore
+ios/App/DerivedData/
+ios/App/Pods/
+*.p8
+*.mobileprovision
+tool/arte/gemini-bruto/

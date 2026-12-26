@@ -1,0 +1,192 @@
+/* Estilos do jogo Idiomas — "Viagem do Leleco" (prefixo .idi-) */
+
+.idi-raiz {
+  --leleco: 110px;
+  position: relative; flex: 1 1 auto; min-height: 0;
+  display: flex; flex-direction: column; gap: 8px;
+  padding-bottom: 8px; /* sombras dos cartões dentro do palco */
+}
+.idi-raiz.deitado { flex-direction: row; gap: 12px; }
+
+/* ---------------- cena: Leleco + malinha com o selo + ouvir de novo ---------------- */
+.idi-cena {
+  position: relative; flex: none;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  min-height: calc(var(--leleco) * .92);
+}
+.idi-raiz.deitado .idi-cena { flex-direction: column; gap: 10px; width: calc(var(--leleco) + 56px); min-height: 0; }
+.idi-leleco { width: var(--leleco); flex: none; display: grid; place-items: center; }
+.idi-leleco .guia { width: 100%; cursor: pointer; }
+.idi-cena-lado { display: flex; align-items: center; gap: 12px; }
+
+.idi-selo { position: relative; width: 70px; height: 70px; flex: none; animation: idi-cai .7s var(--mola) both .2s; }
+.idi-mala { display: block; width: 100%; height: 100%; }
+.idi-mala svg { width: 100%; height: 100%; display: block; }
+.idi-sigla {
+  position: absolute; right: -8px; bottom: -4px;
+  min-width: 38px; padding: 1px 6px; text-align: center;
+  font-size: 19px; font-weight: 900; letter-spacing: 1px; line-height: 1.25;
+  color: #fff; border: 3px solid var(--ameixa); border-radius: 12px;
+  box-shadow: 0 3px 0 rgba(59,36,64,.25);
+}
+.idi-selo[data-lang="en"] .idi-sigla { background: #3D6FD9; }
+.idi-selo[data-lang="es"] .idi-sigla { background: #E8473B; }
+
+.idi-ouvir {
+  width: 78px; height: 78px; flex: none; border-radius: 50%;
+  background: var(--manga); border: var(--contorno); box-shadow: 0 6px 0 rgba(59,36,64,.25);
+  display: grid; place-items: center; cursor: pointer; padding: 0;
+  transition: transform .14s var(--mola), opacity .3s ease;
+}
+.idi-ouvir.apertado { transform: translateY(4px) scale(.95); box-shadow: 0 2px 0 rgba(59,36,64,.25); }
+.idi-ouvir.escondido { visibility: hidden; }
+.idi-ouvir-ico { width: 58%; height: 58%; display: block; }
+.idi-ouvir-ico svg { width: 100%; height: 100%; display: block; }
+
+/* chegada: o Leleco viajante passa voando com a malinha; no fim, olha o mapa */
+.idi-perso { position: relative; display: grid; place-items: center; pointer-events: none; }
+.idi-perso img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.idi-perso-dica { position: absolute; right: -6px; bottom: -2px; font-size: 30px; line-height: 1; }
+.idi-chegada, .idi-tchau {
+  position: absolute; z-index: 5; width: calc(var(--leleco) * 1.1); height: calc(var(--leleco) * 1.1);
+  left: 50%; top: 50%; margin: calc(var(--leleco) * -.55) 0 0 calc(var(--leleco) * -.55);
+}
+.idi-chegada { animation: idi-voa 1.6s var(--suave) both; }
+.idi-tchau { animation: idi-aparece 2.4s var(--mola) both; }
+.idi-raiz[data-estado="abrindo"] .idi-leleco { animation: idi-pousa 1.7s ease both; }
+.idi-raiz[data-estado="fim"] .idi-leleco { opacity: 0; transition: opacity .3s ease; }
+@keyframes idi-voa {
+  0% { transform: translate(60vw, -30px) rotate(10deg) scale(.7); opacity: 1; }
+  55% { transform: translate(0, -18px) rotate(-6deg) scale(1.05); opacity: 1; }
+  80% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(0, 0) scale(.9); opacity: 0; }
+}
+@keyframes idi-pousa { 0%, 75% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes idi-aparece { 0% { transform: scale(.3); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes idi-cai {
+  0% { opacity: 0; transform: translateY(-24px) scale(.5); }
+  60% { opacity: 1; transform: translateY(3px) scale(1.06, .95); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* ---------------- área do desafio ---------------- */
+.idi-area {
+  position: relative; flex: 1 1 auto; min-height: 0; min-width: 0;
+  display: flex; transition: opacity .24s ease, transform .24s ease;
+}
+.idi-area.trocando { opacity: 0; transform: scale(.96); }
+.idi-layout {
+  flex: 1 1 auto; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+}
+.idi-layout.deitado { flex-direction: row; gap: 14px; }
+
+.idi-prompt { flex: 1 1 auto; min-height: 0; min-width: 0; width: 100%; display: flex; }
+.idi-layout.deitado .idi-prompt { height: 100%; width: auto; }
+.idi-quadro {
+  flex: 1 1 auto; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(255,255,255,.82); border: var(--contorno); border-radius: 28px;
+  box-shadow: 0 6px 0 rgba(59,36,64,.16); padding: 10px 14px; overflow: hidden;
+  animation: idi-cai .6s var(--mola) both;
+}
+
+.idi-opcoes {
+  --s: 120px; --fonte: 26px; --alto: 84px;
+  flex: none; display: grid; gap: 14px; justify-content: center; align-content: center;
+  padding: 2px 4px 8px; max-width: 100%;
+}
+/* 2 + 1: a carta que sobra fica no meio da última fileira */
+.idi-opcoes[data-sobra="centro"] > :last-child { grid-column: 1 / -1; justify-self: center; }
+.idi-carta { width: var(--s); height: var(--s); padding: 6px; border-radius: calc(var(--s) * .22); overflow: visible; }
+.idi-carta img.arte { width: 80%; height: 80%; object-fit: contain; pointer-events: none; }
+
+/* grupos para contar (dentro de uma carta ou no quadro) */
+.idi-grupo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2%; width: 90%; height: 90%; pointer-events: none; }
+.idi-grupo-linha { display: flex; justify-content: center; gap: 2%; width: 100%; height: calc(96% / var(--linhas)); }
+.idi-grupo img.arte { height: 100%; width: calc(94% / var(--colunas)); object-fit: contain; }
+.idi-carta .idi-grupo img.arte { width: calc(94% / var(--colunas)); height: 100%; }
+
+/* textos: palavras, blocos, respostas */
+.idi-opcoes[data-forma="texto"], .idi-opcoes[data-forma="resposta"] { width: 100%; }
+.idi-texto {
+  min-height: var(--alto); width: 100%; padding: 8px 14px;
+  font-size: var(--fonte); font-weight: 900; line-height: 1.15; text-align: center;
+  border-radius: 22px; overflow-wrap: anywhere;
+}
+.idi-texto-t { pointer-events: none; }
+.idi-bloco { --cor-opcao: #FFF6D6; }
+.idi-bloco.usado { opacity: .35; transform: scale(.92); pointer-events: none; }
+.idi-resposta { --cor-opcao: #EEF6FF; font-weight: 800; }
+
+/* ler: a palavra grande */
+.idi-palavra {
+  --fp: 64px;
+  font-size: var(--fp); font-weight: 900; line-height: 1.05; color: var(--anil); text-align: center;
+  letter-spacing: .5px; overflow-wrap: anywhere; max-width: 100%;
+}
+.idi-quadro-figura img.arte { width: auto; height: 86%; max-width: 86%; object-fit: contain; animation: idi-cai .7s var(--mola) both; }
+
+/* frases com lacunas */
+.idi-quadro-frase { gap: 8px; }
+.idi-quadro-frase > .idi-fig-gosto, .idi-quadro-frase > .idi-grupo { flex: 1 1 auto; min-height: 0; max-height: 62%; }
+.idi-fig-gosto { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; }
+.idi-fig-gosto img.arte { height: 100%; max-height: 100%; width: auto; max-width: 70%; object-fit: contain; }
+.idi-coracao { position: absolute; left: 50%; top: 2%; width: 22%; max-width: 54px; aspect-ratio: 1; margin-left: 18%; z-index: 1; animation: idi-bate 1.4s ease-in-out infinite; }
+.idi-coracao svg { width: 100%; height: 100%; display: block; }
+@keyframes idi-bate { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(.95); } 45% { transform: scale(1.1); } }
+.idi-quadro-frase > .idi-grupo { width: 92%; }
+.idi-frase {
+  flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px;
+  font-size: clamp(22px, 4.2vmin, 36px); font-weight: 900; color: var(--ameixa); text-align: center;
+}
+.idi-lacuna {
+  display: inline-block; min-width: 3.2em; min-height: 1.3em; padding: 0 .3em;
+  border-bottom: 4px dashed var(--anil); color: var(--anil); line-height: 1.2;
+}
+.idi-lacuna.cheia { border-bottom-style: solid; border-color: var(--grama); color: #2E7D32; animation: idi-cai .5s var(--mola) both; }
+.idi-frase-montar .idi-lacuna { min-width: 2.2em; }
+.idi-frase.completa { animation: opcao-certa .6s var(--mola); }
+
+/* diálogo */
+.idi-quadro-dialogo { gap: 8px; }
+.idi-fig-dialogo { flex: 1 1 auto; min-height: 0; max-height: 58%; width: 100%; display: flex; align-items: center; justify-content: center; }
+.idi-fig-dialogo img.arte { height: 100%; width: auto; max-width: 60%; object-fit: contain; }
+.idi-fig-dialogo .idi-grupo { width: 80%; height: 100%; }
+.idi-pergunta {
+  flex: none; font-size: clamp(22px, 4.4vmin, 36px); font-weight: 900; line-height: 1.15; text-align: center;
+  color: var(--anil); background: #fff; border: var(--contorno); border-radius: 20px; padding: 6px 16px;
+  box-shadow: 0 4px 0 rgba(59,36,64,.18); max-width: 100%; overflow-wrap: anywhere;
+}
+.idi-quadro-dialogo { position: relative; }
+.idi-ivy-responde { position: absolute; left: 8px; top: 8px; width: clamp(56px, 18%, 84px); aspect-ratio: 1; }
+.idi-ivy-responde.escondido { display: none; }
+
+/* memória: verso com a malinha; frente com figura ou som */
+.idi-mem { --cor-opcao: #fff; perspective: 600px; }
+.idi-mem .idi-mem-verso, .idi-mem .idi-mem-frente {
+  position: absolute; inset: 0; border-radius: inherit; display: grid; place-items: center;
+  backface-visibility: hidden; transition: transform .35s var(--suave); pointer-events: none;
+}
+.idi-mem .idi-mem-verso {
+  background: radial-gradient(circle at 50% 50%, #7CCBF2 0 34%, #4FB3E8 35% 100%);
+  transform: rotateY(0deg);
+}
+.idi-mem .idi-mem-verso::after {
+  content: "?"; font-size: calc(var(--s) * .42); font-weight: 900; color: #fff;
+  text-shadow: 0 3px 0 rgba(59,36,64,.35);
+}
+.idi-mem .idi-mem-frente { transform: rotateY(180deg); background: #fff; }
+.idi-mem .idi-mem-frente.som { background: #FFF6D6; }
+.idi-mem .idi-mem-frente img.arte { width: 76%; height: 76%; object-fit: contain; }
+.idi-mem-som { width: 60%; height: 60%; display: block; }
+.idi-mem-som svg { width: 100%; height: 100%; display: block; }
+.idi-mem.aberta .idi-mem-verso { transform: rotateY(-180deg); }
+.idi-mem.aberta .idi-mem-frente { transform: rotateY(0deg); }
+.idi-mem.achada .idi-mem-frente { background: #EAF8DC; }
+.idi-mem.achada { pointer-events: none; }
+
+/* retrato: a altura sobra; malinha e alto-falante crescem com o Leleco */
+.idi-raiz:not(.deitado) .idi-selo { width: max(70px, calc(var(--leleco) * .62)); height: max(70px, calc(var(--leleco) * .62)); }
+.idi-raiz:not(.deitado) .idi-ouvir { width: max(78px, calc(var(--leleco) * .66)); height: max(78px, calc(var(--leleco) * .66)); }
+.idi-raiz:not(.deitado) .idi-cena-lado { gap: max(12px, calc(var(--leleco) * .12)); }

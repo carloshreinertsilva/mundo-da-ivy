@@ -1,0 +1,30 @@
+{
+  "name": "mundo-da-ivy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mundo da Ivy: jogo educativo para crianças de 3 a 8 anos, com a Ivy, a Amora e o Leleco.",
+  "scripts": {
+    "dev": "python -m http.server 5180",
+    "build": "node scripts/build-www.mjs",
+    "build:app": "node scripts/build-www.mjs --app",
+    "sync": "npm run build:app && npx cap sync",
+    "android": "npm run sync && npx cap open android",
+    "assets": "node scripts/icones.mjs",
+    "e2e": "node e2e/rodar.mjs"
+  },
+  "dependencies": {
+    "@capacitor-community/keep-awake": "^9.0.0",
+    "@capacitor-community/text-to-speech": "^8.0.2",
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/ios": "^9.1.0",
+    "@capacitor/network": "^9.0.3",
+    "@capacitor/splash-screen": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.0"
+  }
+}

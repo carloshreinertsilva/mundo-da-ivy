@@ -1,0 +1,362 @@
+/* Mundo da Ivy — base: cores, tipografia, botões, guia, camadas e efeitos. */
+
+:root {
+  --ceu: #8FD8E8;
+  --ceu-claro: #CDEFF5;
+  --grama: #9CD66B;
+  --grama-escura: #6FB346;
+  --areia: #F2D49B;
+  --manga: #FFC93C;
+  --coral: #FF7A6B;
+  --anil: #3D6FD9;
+  --rosa: #F0508A;
+  --lilas: #A77BCB;
+  --ameixa: #3B2440;
+  --creme: #FFF8EC;
+  --branco: #FFFFFF;
+  --cinza: #CFC6D3;
+
+  --fonte: "Baloo 2", "Nunito", ui-rounded, "Arial Rounded MT Bold", "Segoe UI Rounded", "Segoe UI", system-ui, sans-serif;
+
+  --seg-topo: env(safe-area-inset-top, 0px);
+  --seg-baixo: env(safe-area-inset-bottom, 0px);
+  --seg-esq: env(safe-area-inset-left, 0px);
+  --seg-dir: env(safe-area-inset-right, 0px);
+
+  --raio: 28px;
+  --raio-p: 18px;
+  --contorno: 3px solid var(--ameixa);
+  --mola: cubic-bezier(.34, 1.56, .64, 1);
+  --suave: cubic-bezier(.22, .9, .3, 1);
+  --alvo-min: 72px;
+
+  /* unidade fluida: cresce com a menor dimensão da tela */
+  --u: clamp(6px, 1.25vmin, 13px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0; height: 100%; width: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--ceu);
+  color: var(--ameixa);
+  font-family: var(--fonte);
+  font-weight: 700;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+body { position: fixed; inset: 0; }
+img { -webkit-user-drag: none; user-select: none; pointer-events: none; }
+button { font: inherit; color: inherit; touch-action: manipulation; }
+input, textarea { user-select: text; -webkit-user-select: text; font: inherit; }
+
+#app { position: absolute; inset: 0; overflow: hidden; }
+#telas { position: absolute; inset: 0; }
+#camadas { position: absolute; inset: 0; pointer-events: none; z-index: 50; }
+#camadas > * { pointer-events: auto; }
+
+/* ---------- carregando ---------- */
+#carregando {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  background: var(--ceu); z-index: 100; transition: opacity .4s ease;
+}
+#carregando.sumir { opacity: 0; pointer-events: none; }
+.carregando-bolinhas { display: flex; gap: 14px; }
+.carregando-bolinhas span {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--rosa);
+  border: var(--contorno); animation: bolinha 1s var(--suave) infinite;
+}
+.carregando-bolinhas span:nth-child(2) { background: var(--manga); animation-delay: .15s; }
+.carregando-bolinhas span:nth-child(3) { background: var(--anil); animation-delay: .3s; }
+.abrindo-tela { position: absolute; left: 50%; top: 50%; z-index: 60; transform: translate(-50%, -50%); pointer-events: none; }
+@keyframes bolinha { 0%, 100% { transform: translateY(0) scale(1, 1); } 30% { transform: translateY(-16px) scale(.9, 1.1); } 55% { transform: translateY(0) scale(1.15, .85); } }
+
+/* ---------- telas e transições ---------- */
+.tela {
+  position: absolute; inset: 0; overflow: hidden;
+  padding: var(--seg-topo) var(--seg-dir) var(--seg-baixo) var(--seg-esq);
+  display: flex; flex-direction: column;
+}
+.tela.entrando { animation: tela-entra .22s var(--suave) both; }
+.tela.saindo { animation: tela-sai .15s ease-in both; pointer-events: none; }
+/* só esmaece: com escala, o jogo que começa na hora mediria alvos fora do tamanho certo */
+@keyframes tela-entra { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tela-sai { to { opacity: 0; } }
+
+.rolavel { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; }
+.rolavel::-webkit-scrollbar { width: 0; height: 0; }
+
+/* ---------- botões gordinhos ---------- */
+.botao {
+  --cor: var(--manga);
+  --cor-texto: var(--ameixa);
+  --sombra: color-mix(in srgb, var(--cor) 62%, var(--ameixa));
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-width: var(--alvo-min); min-height: var(--alvo-min);
+  padding: 10px 22px;
+  border: var(--contorno); border-radius: 999px;
+  background: var(--cor);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,0) 55%);
+  color: var(--cor-texto);
+  font-size: clamp(20px, calc(var(--u) * 2.4), 30px); font-weight: 800; line-height: 1;
+  box-shadow: 0 7px 0 var(--sombra), 0 10px 16px rgba(59,36,64,.18);
+  cursor: pointer; outline: none;
+  transition: transform .12s var(--mola), box-shadow .12s ease, filter .2s;
+  transform: translateY(0);
+}
+.botao::after { /* brilho de bolha */
+  content: ""; position: absolute; top: 10%; left: 16%; width: 22%; height: 18%;
+  border-radius: 50%; background: rgba(255,255,255,.55); pointer-events: none; transform: rotate(-18deg);
+}
+.botao.apertado, .botao:active { transform: translateY(5px) scale(.97); box-shadow: 0 2px 0 var(--sombra), 0 3px 6px rgba(59,36,64,.18); }
+.botao:disabled, .botao.desligado { filter: grayscale(.7) opacity(.55); pointer-events: none; }
+.botao svg { width: 1.35em; height: 1.35em; flex: none; }
+.botao.redondo { padding: 0; width: var(--alvo-min); height: var(--alvo-min); border-radius: 50%; }
+.botao.redondo svg { width: 58%; height: 58%; }
+.botao.grande { min-height: 96px; min-width: 96px; font-size: clamp(24px, calc(var(--u) * 3), 36px); }
+.botao.grande.redondo { width: 96px; height: 96px; }
+.botao.enorme { min-height: 120px; min-width: 120px; }
+.botao.enorme.redondo { width: 120px; height: 120px; }
+.botao.pequeno { min-height: 56px; min-width: 56px; font-size: 20px; padding: 8px 16px; }
+.botao.pequeno.redondo { width: 56px; height: 56px; }
+.botao.rosa { --cor: var(--rosa); --cor-texto: #fff; }
+.botao.coral { --cor: var(--coral); --cor-texto: #fff; }
+.botao.anil { --cor: var(--anil); --cor-texto: #fff; }
+.botao.lilas { --cor: var(--lilas); --cor-texto: #fff; }
+.botao.grama { --cor: var(--grama); }
+.botao.ceu { --cor: var(--ceu); }
+.botao.manga { --cor: var(--manga); }
+.botao.branco { --cor: #fff; }
+.botao.creme { --cor: var(--creme); }
+.botao.areia { --cor: var(--areia); }
+.botao.texto-claro { --cor-texto: #fff; }
+
+/* ---------- cartões ---------- */
+.cartao {
+  background: var(--creme);
+  border: var(--contorno); border-radius: var(--raio);
+  box-shadow: 0 6px 0 rgba(59,36,64,.22);
+  padding: 16px;
+}
+
+.titulo-tela {
+  font-size: clamp(26px, calc(var(--u) * 3.6), 44px); font-weight: 800; margin: 0;
+  color: #fff; -webkit-text-stroke: 0;
+  text-shadow: 0 3px 0 var(--ameixa), 2px 0 0 var(--ameixa), -2px 0 0 var(--ameixa), 0 -2px 0 var(--ameixa), 2px 3px 0 var(--ameixa), -2px 3px 0 var(--ameixa);
+  letter-spacing: .5px;
+}
+
+/* barra simples com voltar + título (telas secundárias) */
+.barra-tela {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px 6px; flex: none; position: relative; z-index: 3;
+}
+.barra-tela .titulo-tela { flex: 1; }
+
+/* ---------- guia (Ivy, Amora, Leleco) ---------- */
+.guia {
+  position: relative; display: inline-block; cursor: pointer;
+  touch-action: manipulation;
+}
+.guia .guia-corpo {
+  position: relative; transform-origin: 50% 100%;
+  animation: respirar 3.4s ease-in-out infinite;
+}
+.guia .guia-pulo { transform-origin: 50% 100%; }
+.guia .guia-camada {
+  display: block; width: 100%; height: auto;
+}
+.guia .guia-camada + .guia-camada { position: absolute; left: 0; top: 0; opacity: 0; }
+.guia.piscando .guia-camada.piscando { opacity: 1; }
+.guia.falando:not(.piscando) .guia-camada.falando { opacity: 1; }
+.guia.falando.piscando .guia-camada.falando { opacity: 0; }
+
+/* substituto em SVG (enquanto a arte não existe) */
+.guia svg.guia-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.guia svg .olho-fechado, .guia svg .boca-aberta { display: none; }
+.guia.piscando svg .olho-aberto { display: none; }
+.guia.piscando svg .olho-fechado { display: inline; }
+.guia.falando svg .boca-fechada { display: none; }
+.guia.falando svg .boca-aberta { display: inline; }
+
+@keyframes respirar {
+  0%, 100% { transform: scale(1, 1); }
+  45% { transform: scale(1.012, 1.028); }
+  60% { transform: scale(1.014, 1.026); }
+}
+.guia.pulando .guia-pulo { animation: pulinho .75s var(--suave); }
+@keyframes pulinho {
+  0% { transform: translateY(0) scale(1, 1); }
+  14% { transform: translateY(0) scale(1.12, .86); }
+  38% { transform: translateY(-22%) scale(.92, 1.1); }
+  58% { transform: translateY(-24%) scale(.96, 1.04); }
+  78% { transform: translateY(0) scale(1.1, .9); }
+  90% { transform: translateY(0) scale(.97, 1.03); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+.guia.cutucado .guia-pulo { animation: cutucar .5s var(--mola); }
+@keyframes cutucar {
+  0% { transform: scale(1, 1); } 25% { transform: scale(1.08, .9); }
+  55% { transform: scale(.95, 1.06) rotate(-2deg); } 80% { transform: scale(1.02, .98) rotate(1deg); } 100% { transform: none; }
+}
+.guia.pensando .guia-pulo { animation: pensar 1.6s ease-in-out; }
+@keyframes pensar {
+  0%, 100% { transform: rotate(0); } 25% { transform: rotate(-4deg); } 60% { transform: rotate(3deg); }
+}
+.guia.girando .guia-pulo { animation: girar .9s var(--suave); }
+@keyframes girar {
+  0% { transform: scaleX(1); } 25% { transform: scaleX(-1) translateY(-6%); } 50% { transform: scaleX(1) translateY(-10%); }
+  75% { transform: scaleX(-1) translateY(-4%); } 100% { transform: scaleX(1); }
+}
+
+/* Leleco vivo (src/core/leleco.js): só o corpo (círculo .leleco-alvo) recebe toques */
+.leleco-caixa { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; will-change: transform; }
+.leleco-caixa .guia { width: 100%; pointer-events: none; display: block; }
+.leleco-alvo { position: absolute; left: 22%; top: 12%; width: 56%; height: 70%; border-radius: 50%; pointer-events: auto; cursor: pointer; }
+/* pousado numa ilha (casa), ele fica por cima do rótulo/alto dela: o toque é da ilha, não dele */
+.leleco-caixa[data-estado="pousado"][data-pouso^="ilha:"] .leleco-alvo { pointer-events: none; }
+.guia-leleco .guia-corpo { animation-duration: 2.2s; }
+.leleco-caixa.decolando .guia { animation: leleco-decola .26s ease-out; transform-origin: 50% 100%; }
+@keyframes leleco-decola { 0% { transform: none; } 50% { transform: scale(1.14, .82); } 100% { transform: scale(.94, 1.08); } }
+.leleco-caixa.pousando .guia { animation: leleco-pousa .42s var(--mola); transform-origin: 50% 100%; }
+@keyframes leleco-pousa { 0% { transform: scale(.92, 1.1); } 35% { transform: scale(1.18, .8); } 70% { transform: scale(.96, 1.05); } 100% { transform: none; } }
+.leleco-caixa.pirueta .guia-pulo { animation: leleco-pirueta .85s var(--suave); }
+@keyframes leleco-pirueta {
+  0% { transform: none; } 15% { transform: scale(1.12, .86); }
+  55% { transform: translateY(-28%) rotate(200deg) scale(.95, 1.05); }
+  85% { transform: translateY(-4%) rotate(360deg); } 100% { transform: rotate(360deg); }
+}
+
+/* recorte de rosto (Ivy pequena na barra de topo) */
+.guia.rosto { overflow: hidden; border-radius: 50%; background: #fff6fa; border: var(--contorno); box-shadow: 0 4px 0 rgba(59,36,64,.25); }
+.guia.rosto .guia-corpo { animation-duration: 3s; }
+
+/* balão de fala (posição, largura e letra calculadas em src/core/guia.js) */
+.balao {
+  position: absolute; z-index: 40;
+  max-width: min(78vw, 440px); min-width: 120px;
+  padding: 10px 16px;
+  background: #fff; border: var(--contorno); border-radius: 22px;
+  box-shadow: 0 6px 0 rgba(59,36,64,.18);
+  font-size: clamp(18px, calc(var(--u) * 2.2), 26px); line-height: 1.2; font-weight: 800; text-align: center;
+  pointer-events: none !important; /* nunca intercepta toques, em nenhuma tela */
+  transform-origin: var(--origem, 50% 100%);
+  animation: balao-entra .42s var(--mola) both;
+}
+.balao-texto { display: block; overflow-wrap: anywhere; hyphens: auto; }
+.balao.com-figura { display: flex; align-items: center; gap: 10px; text-align: left; }
+.balao.com-figura .balao-texto { flex: 1 1 auto; min-width: 0; }
+.balao-figura { flex: none; width: 2.4em; height: 2.4em; display: grid; place-items: center; }
+.balao-figura img, .balao-figura svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+.balao.saindo { animation: balao-sai .4s ease-in both; }
+.balao::after {
+  content: ""; position: absolute; width: 18px; height: 18px; background: #fff;
+  border: var(--contorno); border-top: 0; border-left: 0;
+  transform: rotate(45deg);
+}
+.balao.cauda-baixo::after { bottom: -11px; left: var(--cauda-x, 50%); margin-left: -9px; }
+.balao.cauda-cima::after { top: -11px; left: var(--cauda-x, 50%); margin-left: -9px; transform: rotate(-135deg); }
+.balao.cauda-esq::after { left: -11px; top: var(--cauda-y, 50%); margin-top: -9px; transform: rotate(135deg); }
+.balao.cauda-dir::after { right: -11px; top: var(--cauda-y, 50%); margin-top: -9px; transform: rotate(-45deg); }
+@keyframes balao-entra { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes balao-sai { from { opacity: 1; } to { opacity: 0; transform: translateY(-4px) scale(.96); } }
+
+/* ---------- camadas (portão, diálogos, anúncio simulado) ---------- */
+.camada {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  padding: calc(var(--seg-topo) + 12px) calc(var(--seg-dir) + 12px) calc(var(--seg-baixo) + 12px) calc(var(--seg-esq) + 12px);
+  background: rgba(59,36,64,.45);
+  animation: fundo-entra .25s ease both;
+}
+.camada.saindo { pointer-events: none; animation: fundo-sai .2s ease both; }
+.camada > .janela { animation: janela-entra .45s var(--mola) both; }
+.camada.saindo > .janela { animation: janela-sai .2s ease-in both; }
+@keyframes fundo-entra { from { opacity: 0; } }
+@keyframes fundo-sai { to { opacity: 0; } }
+@keyframes janela-entra { from { opacity: 0; transform: scale(.6) translateY(30px); } }
+@keyframes janela-sai { to { opacity: 0; transform: scale(.85); } }
+.janela {
+  position: relative;
+  background: var(--creme); border: var(--contorno); border-radius: 32px;
+  box-shadow: 0 10px 0 rgba(59,36,64,.3);
+  padding: 22px; max-width: min(94vw, 560px); max-height: 100%; overflow: auto;
+  text-align: center;
+}
+.janela h2 { margin: 0 0 10px; font-size: clamp(22px, calc(var(--u) * 2.8), 32px); }
+.janela p { margin: 6px 0 14px; font-size: 18px; line-height: 1.35; font-weight: 700; }
+.janela .fechar { position: absolute; top: 10px; right: 10px; }
+.janela .linha-botoes { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+
+/* ---------- efeitos ---------- */
+.fx-balancar { animation: balancar .5s ease-in-out; }
+@keyframes balancar {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  18% { transform: translateX(-10px) rotate(-5deg); }
+  36% { transform: translateX(9px) rotate(4deg); }
+  54% { transform: translateX(-6px) rotate(-2deg); }
+  72% { transform: translateX(4px) rotate(1deg); }
+}
+/* dica: pulsa (só transform, que roda no compositor) com um brilho dourado parado. Animar o `filter` a
+   cada quadro obrigava o celular a refazer as camadas no fio principal (≈ 3× mais trabalho na trilha). */
+.fx-pulsar { animation: pulsar 1s ease-in-out infinite; z-index: 2; filter: drop-shadow(0 0 9px rgba(255,201,60,.9)); }
+@keyframes pulsar {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+/* celular: sombra desfocada em coisa que se mexe é refeita a cada quadro */
+@media (pointer: coarse) { .fx-pulsar { filter: none; } }
+.fx-pular { animation: pular-fx .55s var(--suave); }
+@keyframes pular-fx {
+  0% { transform: scale(1, 1); } 20% { transform: scale(1.15, .85); } 45% { transform: translateY(-18px) scale(.92, 1.1); }
+  75% { transform: translateY(0) scale(1.08, .92); } 100% { transform: none; }
+}
+.fx-entrar { animation: entrar-mola .32s var(--mola) both; }
+/* começa quase do tamanho final: já dá para tocar enquanto entra */
+@keyframes entrar-mola { from { opacity: 0; transform: scale(.82) translateY(12px); } }
+
+.fx-estrela {
+  position: fixed; z-index: 90; width: 46px; height: 46px; pointer-events: none;
+  margin: -23px 0 0 -23px;
+}
+.fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 89; }
+
+/* selo "simulação" */
+.selo-simulacao {
+  display: inline-block; background: var(--coral); color: #fff; border: var(--contorno);
+  border-radius: 12px; padding: 4px 10px; font-size: 15px; font-weight: 800; letter-spacing: .5px;
+}
+
+/* utilidades */
+.oculto { display: none !important; }
+.centro { display: grid; place-items: center; }
+.cresce { flex: 1 1 auto; min-height: 0; }
+
+/* ---------- barra sem rolagem com botão "mais" (src/core/transbordo.js) ---------- */
+.transbordo-fora { display: none !important; }
+.transbordo-mais { position: relative; flex: none; display: grid; place-items: center; padding: 0; cursor: pointer; }
+.transbordo-mais[hidden] { display: none !important; }
+.transbordo-mais svg { width: 52%; height: 52%; display: block; }
+.transbordo-fundo {
+  position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: 8px;
+  background: rgba(59,36,64,.28); animation: transbordo-fundo .2s ease both;
+}
+@keyframes transbordo-fundo { from { opacity: 0; } }
+.transbordo-fundo.saindo { opacity: 0; transition: opacity .18s; }
+.transbordo-janela {
+  position: relative; max-width: 100%; max-height: 100%; padding: 18px 18px 16px;
+  background: var(--creme, #FFF8EC); border: var(--contorno); border-radius: 28px; box-shadow: 0 6px 0 rgba(59,36,64,.25);
+  animation: entrar-mola .32s var(--mola) both;
+}
+.transbordo-grade { display: grid; gap: 12px; justify-content: center; align-content: center; }
+.transbordo-grade > * { --bola: var(--lado); --item: var(--lado); --bt: var(--lado); width: var(--lado) !important; height: var(--lado) !important; margin: 0 !important; }
+.transbordo-fechar { position: absolute; top: -14px; right: -14px; }
+.transbordo-fechar svg { width: 50%; height: 50%; }
+.transbordo-fundo.saindo { pointer-events: none; }

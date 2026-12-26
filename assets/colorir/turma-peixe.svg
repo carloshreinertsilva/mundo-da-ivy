@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Peixinho no mar</title>
+  <path d="M0,60 Q50,40 100,60 Q150,80 200,60 Q250,40 300,60 Q350,80 400,60 L400,330 L0,330 Z" data-regiao="1" data-cor-original="#BDE7F7" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0,320 Q100,296 200,318 Q300,340 400,312 L400,396 L0,396 Z" data-regiao="2" data-cor-original="#F4D35E" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M40,322 C20,280 60,250 40,210 C30,190 44,170 56,180 C70,212 46,240 66,272 C78,292 70,316 62,322 Z" data-regiao="3" data-cor-original="#2A9D8F" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M336,320 C322,284 352,262 340,228 C334,210 350,196 360,208 C370,236 352,258 366,286 C374,302 370,316 362,320 Z" data-regiao="4" data-cor-original="#52B788" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="300.0,316.0 309.4,337.1 332.3,339.5 315.2,354.9 320.0,377.5 300.0,366.0 280.0,377.5 284.8,354.9 267.7,339.5 290.6,337.1" data-regiao="5" data-cor-original="#F28482" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M276,196 C306,160 334,150 344,152 C336,180 336,212 344,240 C334,242 306,232 276,204 Z" data-regiao="6" data-cor-original="#FF9F1C" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M150,150 C170,104 220,100 252,140 Z" data-regiao="7" data-cor-original="#FF9F1C" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M156,244 C160,296 214,302 232,252 Z" data-regiao="8" data-cor-original="#FF9F1C" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="190" cy="200" rx="96" ry="62" data-regiao="9" data-cor-original="#FFBF69" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M196,142 C214,172 214,228 196,258 C214,262 228,258 238,252 C252,220 252,180 238,150 C226,144 212,140 196,142 Z" data-regiao="10" data-cor-original="#FFFFFF" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="128" cy="188" r="11" data-fixo="1" pointer-events="none" fill="#3B2440" stroke="#3B2440" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="131" cy="184" r="3.5" data-fixo="1" pointer-events="none" fill="#ffffff" stroke="#3B2440" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M104,214 Q114,222 124,214" data-fixo="1" pointer-events="none" fill="none" stroke="#3B2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="96" cy="140" r="14" data-fixo="1" pointer-events="none" fill="#ffffff" stroke="#3B2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="74" cy="104" r="10" data-fixo="1" pointer-events="none" fill="#ffffff" stroke="#3B2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="104" cy="82" r="8" data-fixo="1" pointer-events="none" fill="#ffffff" stroke="#3B2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

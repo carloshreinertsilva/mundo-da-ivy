@@ -1,0 +1,290 @@
+/* Mexe-Mexe (prefixo .mex-). Retrato: cena em cima e botões embaixo; paisagem: lado a lado. */
+
+.mex-raiz { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.mex-layout { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+
+.mex-cena {
+  position: relative; flex: 1 1 auto; min-height: 0; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  background: rgba(255, 255, 255, .55); border: var(--contorno); border-radius: 32px;
+  box-shadow: inset 0 -8px 0 rgba(59,36,64,.06), 0 6px 0 rgba(59,36,64,.15);
+  padding: 10px 10px 12px; overflow: hidden;
+}
+/* chão e sol de fundo: um tapetinho onde a figura pisa */
+.mex-cena::before {
+  content: ""; position: absolute; left: 6%; right: 6%; bottom: 4%; height: 18%;
+  background: radial-gradient(ellipse at 50% 40%, rgba(255, 140, 90, .28), rgba(255, 140, 90, 0) 70%);
+  pointer-events: none;
+}
+
+/* plaquinha com o nome do movimento */
+.mex-placa {
+  flex: none; z-index: 2; display: inline-flex; align-items: center; gap: 10px;
+  padding: 4px 18px 4px 10px; border: var(--contorno); border-radius: 999px; background: var(--creme);
+  box-shadow: 0 4px 0 rgba(59,36,64,.18);
+  font-weight: 900; font-size: clamp(20px, 3.4vmin, 30px); line-height: 1.15; color: var(--ameixa);
+  max-width: 100%;
+}
+.mex-placa-emoji { font-size: 1.35em; line-height: 1; }
+.mex-placa-nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mex-placa.entra { animation: mex-mola .5s var(--mola); }
+
+/* selo "A Amora mandou" (só nas ordens de verdade) */
+.mex-selo {
+  position: absolute; z-index: 3; top: 58px; right: 10px; display: none;
+  padding: 6px 12px; border: var(--contorno); border-radius: 14px; background: var(--coral); color: #fff;
+  font-weight: 900; font-size: clamp(15px, 2.4vmin, 20px); transform: rotate(6deg);
+  box-shadow: 0 4px 0 rgba(59,36,64,.25);
+}
+.mex-raiz.mex-mandou-real[data-etapa="mandou"] .mex-selo { display: block; animation: mex-carimbo .45s var(--mola); }
+
+/* área da figura */
+.mex-fig-area {
+  position: relative; flex: 1 1 auto; min-height: 0; width: 100%;
+  display: flex; align-items: stretch; justify-content: center;
+  transition: opacity .18s ease;
+}
+.mex-raiz.trocando .mex-fig-area { opacity: .15; }
+.mex-raiz[data-modo="mandou"] .mex-fig-area { padding-left: clamp(60px, 16vmin, 130px); }
+
+.mex-fig { --ritmo: 1200ms; position: relative; z-index: 1; width: 100%; height: 100%; min-height: 0; }
+.mex-fig.entra { animation: mex-entra .55s var(--mola); }
+.mex-fig.festa { animation: mex-festa .7s var(--mola); }
+.mex-fig-corpo { width: 100%; height: 100%; transform-origin: 50% 100%; }
+.mex-fig-img {
+  display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%;
+  transform-origin: 50% 100%; transition: transform calc(var(--ritmo) * .35) var(--mola);
+  filter: drop-shadow(0 6px 0 rgba(59,36,64,.12));
+  user-select: none; -webkit-user-drag: none; pointer-events: none;
+}
+/* substituto (arte da pose ainda não existe): personagem parado + selo com o emoji da pose */
+.mex-fig-emoji {
+  display: none; position: absolute; z-index: 2; top: 2%; left: 50%; margin-left: clamp(30px, 9vmin, 80px);
+  width: clamp(64px, 13vmin, 112px); height: clamp(64px, 13vmin, 112px);
+  align-items: center; justify-content: center;
+  font-size: clamp(38px, 8vmin, 70px); line-height: 1;
+  background: #fff; border: var(--contorno); border-radius: 50%; box-shadow: 0 5px 0 rgba(59,36,64,.18);
+  animation: mex-selo-emoji 2.2s ease-in-out infinite;
+}
+.mex-fig.substituto .mex-fig-emoji:not(:empty) { display: flex; }
+
+/* animações que sugerem o movimento (no corpo) */
+.mex-anim-alongar .mex-fig-corpo { animation: mex-alongar 2.4s ease-in-out infinite alternate; }
+.mex-anim-esticar .mex-fig-corpo { animation: mex-esticar 1.8s ease-in-out infinite alternate; }
+.mex-anim-voar .mex-fig-corpo { animation: mex-voar var(--ritmo) ease-in-out infinite; }
+.mex-anim-pular .mex-fig-corpo { animation: mex-pular var(--ritmo) var(--suave) infinite; }
+.mex-anim-encolher .mex-fig-corpo { animation: mex-encolher 2s ease-in-out infinite alternate; }
+.mex-anim-balancar .mex-fig-corpo { animation: mex-balancar 2.2s ease-in-out infinite alternate; }
+.mex-anim-parado .mex-fig-corpo { animation: mex-parado 3s ease-in-out infinite alternate; }
+.mex-anim-polichinelo .mex-fig-corpo { animation: mex-pular var(--ritmo) var(--suave) infinite; }
+.mex-anim-marchar .mex-fig-corpo { animation: mex-marchar var(--ritmo) ease-in-out infinite; }
+.mex-anim-girar .mex-fig-corpo { animation: mex-balancar 1s ease-in-out infinite alternate; }
+.mex-anim-girar .mex-fig-emoji { animation: mex-girar 1.2s linear infinite; }
+.mex-anim-palmas .mex-fig-corpo { animation: mex-palmas .5s ease-in-out infinite; }
+.mex-anim-respirar .mex-fig-corpo { animation: mex-respirar 3s ease-in-out infinite alternate; }
+.mex-anim-dancar .mex-fig-corpo { animation: mex-dancar .9s ease-in-out infinite; }
+
+/* segunda "pose" do substituto (alterna a cada batida) */
+.mex-fig.substituto.mex-anim-polichinelo.lado-b .mex-fig-img { transform: scale(1.14, .92); }
+.mex-fig.substituto.mex-anim-sobe-desce .mex-fig-img { transform: translateY(-4%) scaleY(1.05); }
+.mex-fig.substituto.mex-anim-sobe-desce.lado-b .mex-fig-img { transform: translateY(6%) scale(1.04, .78); }
+.mex-fig.substituto.mex-anim-marchar .mex-fig-img { transform: rotate(-4deg); }
+.mex-fig.substituto.mex-anim-marchar.lado-b .mex-fig-img { transform: rotate(4deg) translateY(-3%); }
+.mex-fig.substituto.mex-anim-voar.lado-b .mex-fig-img { transform: translateY(-6%) rotate(-5deg) scaleX(1.06); }
+.mex-fig.substituto.mex-anim-dancar .mex-fig-img { transform: rotate(-7deg); }
+.mex-fig.substituto.mex-anim-dancar.lado-b .mex-fig-img { transform: rotate(7deg) translateY(-4%); }
+.mex-fig.substituto.mex-anim-girar.lado-b .mex-fig-img { transform: rotate(5deg); }
+.mex-fig.substituto.mex-anim-encolher .mex-fig-img { transform: scale(.82, .72); }
+.mex-fig.substituto.mex-anim-esticar .mex-fig-img { transform: scaleY(1.06); }
+
+@keyframes mex-alongar { from { transform: none; } to { transform: scale(1.08, .94) rotate(-3deg); } }
+@keyframes mex-esticar { from { transform: none; } to { transform: translateY(-4%) scaleY(1.06); } }
+@keyframes mex-voar { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7%) rotate(3deg); } }
+@keyframes mex-pular {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  18% { transform: translateY(0) scale(1.08, .88); }
+  45% { transform: translateY(-14%) scale(.95, 1.06); }
+  72% { transform: translateY(0) scale(1.06, .92); }
+}
+@keyframes mex-encolher { from { transform: none; } to { transform: scale(.94, .9); } }
+@keyframes mex-balancar { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes mex-parado { from { transform: none; } to { transform: scaleY(1.012); } }
+@keyframes mex-marchar { 0%, 100% { transform: translateY(0); } 25%, 75% { transform: translateY(-4%); } 50% { transform: translateY(0); } }
+@keyframes mex-girar { to { transform: rotate(360deg); } }
+@keyframes mex-palmas { 0%, 100% { transform: none; } 50% { transform: scale(1.03) translateY(-2%); } }
+@keyframes mex-respirar { from { transform: scale(1); } to { transform: scale(1.04); } }
+@keyframes mex-dancar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6%); } }
+@keyframes mex-selo-emoji { 0%, 100% { transform: rotate(-6deg) scale(1); } 50% { transform: rotate(6deg) scale(1.08); } }
+@keyframes mex-entra { from { transform: scale(.7) translateY(8%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes mex-festa { 0%, 100% { transform: none; } 30% { transform: translateY(-9%) scale(1.06, .96); } 60% { transform: translateY(0) scale(.97, 1.03); } }
+@keyframes mex-mola { from { transform: scale(.8); } to { transform: none; } }
+@keyframes mex-carimbo { from { transform: rotate(6deg) scale(1.8); opacity: 0; } to { transform: rotate(6deg) scale(1); opacity: 1; } }
+
+/* contagem: bolinhas / estrelas que enchem */
+.mex-contador {
+  flex: none; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(5px, 1.2vmin, 10px);
+  max-width: 100%;
+}
+.mex-contador.oculto { display: none; }
+.mex-bolinha {
+  --t: clamp(30px, 7vmin, 48px);
+  width: var(--t); height: var(--t); border-radius: 50%; border: var(--contorno); background: #fff;
+  display: flex; align-items: center; justify-content: center; color: rgba(59,36,64,.35);
+  font-weight: 900; font-size: calc(var(--t) * .5);
+  transition: background .2s ease, transform .3s var(--mola), color .2s;
+}
+.mex-bolinha svg { width: 74%; height: 74%; opacity: .18; transition: opacity .2s; }
+.mex-bolinha.cheia { background: var(--manga); color: var(--ameixa); transform: scale(1.12); }
+.mex-bolinha.cheia svg { opacity: 1; }
+.mex-contador[data-n="10"] .mex-bolinha, .mex-contador[data-n="9"] .mex-bolinha { --t: clamp(28px, 6.4vmin, 42px); }
+
+/* botões grandes */
+.mex-acoes {
+  flex: none; display: flex; justify-content: center; align-items: center; gap: 14px;
+  padding: 2px 0 10px; min-height: 106px;
+}
+.mex-acoes[data-n="0"] { min-height: 0; padding: 0; }
+.mex-botao { min-width: 230px; min-height: 96px; font-size: clamp(24px, 3.6vmin, 34px); }
+.mex-acoes[data-n="2"] .mex-botao { min-width: 0; flex: 1 1 0; max-width: 240px; padding: 10px 14px; font-size: clamp(20px, 3vmin, 28px); }
+.mex-btn-emoji { font-size: 1.35em; line-height: 1; }
+.mex-botao.desligado { filter: grayscale(.5) opacity(.5); }
+
+/* a Amora que manda (só no "A Amora mandou") */
+.mex-amora { display: none; position: absolute; z-index: 3; left: 6px; bottom: 6px; width: clamp(76px, 17vmin, 140px); }
+.mex-amora .guia { width: 100%; }
+.mex-raiz[data-modo="mandou"] .mex-amora { display: block; }
+
+/* "Estátua!" */
+.mex-grito {
+  position: absolute; z-index: 4; left: 50%; top: 74%; transform: translate(-50%, -50%) scale(.4);
+  padding: 8px 22px; border: var(--contorno); border-radius: 24px; background: var(--manga);
+  font-weight: 900; font-size: clamp(30px, 7vmin, 60px); line-height: 1.1; color: var(--ameixa); width: max-content; max-width: 92%; text-align: center;
+  box-shadow: 0 6px 0 rgba(59,36,64,.25); opacity: 0; pointer-events: none;
+  transition: opacity .2s ease, transform .35s var(--mola);
+}
+.mex-grito.visivel { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+/* notinhas durante a dança */
+.mex-notas { position: absolute; inset: 0; pointer-events: none; z-index: 2; display: none; }
+.mex-raiz.dancando .mex-notas { display: block; }
+.mex-notas span {
+  position: absolute; bottom: 20%; left: calc(14% + var(--i) * 22%);
+  font-size: clamp(28px, 6vmin, 50px); font-weight: 900; color: var(--rosa);
+  animation: mex-nota 1.8s ease-in infinite; animation-delay: calc(var(--i) * .45s); opacity: 0;
+}
+.mex-notas span:nth-child(even) { color: var(--anil); }
+@keyframes mex-nota { 0% { transform: translateY(0) rotate(-10deg); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-220%) rotate(14deg); opacity: 0; } }
+
+/* respiração: círculo que enche (cheira a flor) e esvazia (sopra a vela) */
+.mex-respiro {
+  --dur: 3000ms;
+  position: absolute; z-index: 0; left: 50%; top: 50%; width: min(78%, 82vmin); aspect-ratio: 1; max-height: 100%;
+  transform: translate(-50%, -50%) scale(.55); border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 80, 138, .18), rgba(240, 80, 138, .05) 65%, rgba(240, 80, 138, 0) 72%);
+  border: 4px dashed rgba(240, 80, 138, .45); opacity: 0; pointer-events: none;
+  transition: transform var(--dur) ease-in-out, opacity .4s;
+}
+.mex-respiro.visivel { opacity: 1; }
+.mex-respiro.inspira { transform: translate(-50%, -50%) scale(1.05); }
+.mex-respiro.expira { transform: translate(-50%, -50%) scale(.55); }
+.mex-respiro-emoji {
+  position: absolute; left: 50%; top: -2%; transform: translate(-50%, -50%);
+  font-size: clamp(40px, 9vmin, 76px); background: #fff; border: var(--contorno); border-radius: 50%;
+  width: 1.5em; height: 1.5em; display: flex; align-items: center; justify-content: center;
+}
+
+/* sequência */
+.mex-seq { flex: none; z-index: 2; display: none; gap: clamp(6px, 1.4vmin, 12px); justify-content: center; }
+.mex-seq.visivel { display: flex; }
+.mex-seq-carta {
+  position: relative; min-width: clamp(58px, 11vmin, 92px); padding: 4px 6px;
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  background: #fff; border: var(--contorno); border-radius: 16px; box-shadow: 0 4px 0 rgba(59,36,64,.15);
+  transition: transform .3s var(--mola), background .2s;
+}
+.mex-seq-emoji { font-size: clamp(26px, 5.6vmin, 44px); line-height: 1.1; }
+.mex-seq-nome { font-size: clamp(11px, 1.8vmin, 15px); font-weight: 800; white-space: nowrap; max-width: 12ch; overflow: hidden; text-overflow: ellipsis; }
+.mex-seq-carta.atual { transform: scale(1.12) translateY(-3px); background: var(--manga); }
+.mex-seq-carta.feita { background: var(--grama); }
+.mex-seq-carta.escondida > * { visibility: hidden; }
+.mex-seq-carta.escondida::after {
+  content: "?"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: clamp(28px, 6vmin, 46px); font-weight: 900; color: var(--lilas);
+}
+
+/* aviso de segurança: espaço livre em volta (desenho) */
+.mex-aviso { position: relative; width: 100%; height: 100%; min-height: 0; container-type: size; }
+.mex-aviso-roda {
+  position: absolute; left: 50%; top: 50%; width: min(86cqw, 92cqh); height: min(86cqw, 92cqh); transform: translate(-50%, -50%);
+  border: 5px dashed var(--grama-escura); border-radius: 50%; background: rgba(156, 214, 107, .18);
+  animation: mex-roda 14s linear infinite;
+}
+@keyframes mex-roda { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.mex-aviso-fig { position: absolute; left: 50%; top: 50%; height: 70%; width: 60%; transform: translate(-50%, -50%); }
+.mex-aviso-obj {
+  --lado: 1;
+  position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 2px;
+  flex-direction: row; animation: mex-afasta 1.6s ease-in-out infinite alternate; animation-delay: var(--atraso);
+}
+.mex-aviso-obj[data-lado="-1"] { --lado: -1; flex-direction: row-reverse; }
+.mex-aviso-emoji { font-size: clamp(34px, 7.5vmin, 62px); line-height: 1; filter: drop-shadow(0 3px 0 rgba(59,36,64,.15)); }
+.mex-aviso-seta { width: clamp(20px, 4vmin, 32px); height: clamp(20px, 4vmin, 32px); color: var(--coral); }
+.mex-aviso-seta svg { width: 100%; height: 100%; display: block; }
+.mex-aviso-obj[data-lado="-1"] .mex-aviso-seta svg { transform: scaleX(-1); }
+@keyframes mex-afasta { from { translate: 0 0; } to { translate: calc(var(--lado) * 10px) 0; } }
+
+/* paisagem: cena e botões lado a lado */
+@media (orientation: landscape) {
+  .mex-layout { flex-direction: row; }
+  .mex-acoes { flex-direction: column; min-height: 0; min-width: 0; padding: 0 4px 8px 0; width: clamp(200px, 30%, 300px); }
+  .mex-acoes[data-n="0"] { width: 0; padding: 0; }
+  .mex-botao { min-width: 0; width: 100%; }
+  .mex-acoes[data-n="2"] .mex-botao { flex: none; max-width: none; width: 100%; }
+}
+@media (orientation: landscape) and (max-height: 460px) {
+  .mex-cena { gap: 4px; padding: 6px 8px 8px; border-radius: 24px; }
+  .mex-placa { font-size: 19px; padding: 2px 14px 2px 8px; }
+  .mex-bolinha { --t: 26px; }
+  .mex-contador[data-n="10"] .mex-bolinha, .mex-contador[data-n="9"] .mex-bolinha { --t: 24px; }
+  .mex-botao, .mex-acoes[data-n="2"] .mex-botao { min-height: 84px; font-size: 23px; padding: 8px 12px; }
+  .mex-selo { top: 40px; font-size: 14px; }
+  .mex-fig-emoji { width: 58px; height: 58px; font-size: 34px; }
+  .mex-seq-carta { min-width: 54px; }
+  .mex-seq-emoji { font-size: 22px; }
+}
+
+/* ---------------- tela da pausa ativa (src/jogos/mexer/pausa.js) ---------------- */
+.mex-pausa {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  background: linear-gradient(180deg, #FFE3D3 0%, #FFF8EC 60%, #DFF3C8 100%);
+}
+.mex-pausa-topo { display: flex; align-items: center; gap: 12px; padding: calc(10px + var(--seg-topo)) calc(12px + var(--seg-dir)) 10px calc(12px + var(--seg-esq)); flex: none; }
+.mex-pausa-topo .mex-pausa-titulo { flex: 1; font-weight: 900; font-size: clamp(22px, 4vmin, 32px); color: var(--ameixa); }
+.mex-pausa-ivy { flex: none; }
+.mex-pausa-ivy .guia.rosto { width: 72px; height: 72px; }
+.mex-pausa-palco {
+  position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
+  margin: 0 calc(10px + var(--seg-dir)) calc(10px + var(--seg-baixo)) calc(10px + var(--seg-esq));
+}
+.mex-convite {
+  flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  text-align: center;
+}
+.mex-convite-fig { flex: 1 1 auto; min-height: 0; width: 100%; max-height: 52vh; position: relative; }
+.mex-convite-texto { font-weight: 900; font-size: clamp(24px, 4.4vmin, 38px); color: var(--ameixa); line-height: 1.15; padding: 0 10px; }
+.mex-convite-botoes { flex: none; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; padding-bottom: 10px; }
+.mex-convite-botoes .botao.vamos { min-width: 220px; min-height: 110px; font-size: clamp(28px, 4.6vmin, 40px); }
+.mex-convite-botoes .botao.depois { min-height: 80px; }
+@media (orientation: landscape) {
+  .mex-convite { flex-direction: row; gap: 18px; }
+  .mex-convite-fig { max-height: none; height: 100%; width: 34%; }
+  .mex-convite-lado { flex: 1; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; }
+}
+@media (orientation: portrait) { .mex-convite-lado { display: contents; } }
+@media (orientation: landscape) and (max-height: 460px) {
+  .mex-pausa-topo { padding-top: calc(6px + var(--seg-topo)); padding-bottom: 6px; }
+  .mex-pausa-ivy .guia.rosto { width: 60px; height: 60px; }
+  .mex-convite-botoes { flex-wrap: nowrap; padding-bottom: 8px; }
+  .mex-convite-botoes .botao.vamos { min-height: 92px; min-width: 180px; }
+  .mex-convite-botoes .botao.depois { min-height: 74px; }
+}

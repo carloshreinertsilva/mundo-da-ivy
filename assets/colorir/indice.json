@@ -1,0 +1,250 @@
+[
+  {
+    "id": "balao",
+    "arquivo": "assets/colorir/balao.svg",
+    "nome": "Balão",
+    "regioes": 4,
+    "dificuldade": 1,
+    "gratis": true
+  },
+  {
+    "id": "baleia",
+    "arquivo": "assets/colorir/baleia.svg",
+    "nome": "Baleia",
+    "regioes": 4,
+    "dificuldade": 1,
+    "gratis": true
+  },
+  {
+    "id": "girassol",
+    "arquivo": "assets/colorir/girassol.svg",
+    "nome": "Girassol",
+    "regioes": 4,
+    "dificuldade": 1,
+    "gratis": false
+  },
+  {
+    "id": "sorvete",
+    "arquivo": "assets/colorir/sorvete.svg",
+    "nome": "Sorvete",
+    "regioes": 4,
+    "dificuldade": 1,
+    "gratis": false
+  },
+  {
+    "id": "tartaruga",
+    "arquivo": "assets/colorir/tartaruga.svg",
+    "nome": "Tartaruga",
+    "regioes": 4,
+    "dificuldade": 1,
+    "gratis": false
+  },
+  {
+    "id": "bolinho",
+    "arquivo": "assets/colorir/bolinho.svg",
+    "nome": "Bolinho",
+    "regioes": 5,
+    "dificuldade": 1,
+    "gratis": false
+  },
+  {
+    "id": "caracol",
+    "arquivo": "assets/colorir/caracol.svg",
+    "nome": "Caracol",
+    "regioes": 5,
+    "dificuldade": 1,
+    "gratis": false
+  },
+  {
+    "id": "carro",
+    "arquivo": "assets/colorir/carro.svg",
+    "nome": "Carro",
+    "regioes": 5,
+    "dificuldade": 1,
+    "gratis": false
+  },
+  {
+    "id": "cogumelo",
+    "arquivo": "assets/colorir/cogumelo.svg",
+    "nome": "Cogumelo",
+    "regioes": 5,
+    "dificuldade": 1,
+    "gratis": false
+  },
+  {
+    "id": "elefante",
+    "arquivo": "assets/colorir/elefante.svg",
+    "nome": "Elefante",
+    "regioes": 5,
+    "dificuldade": 1,
+    "gratis": false
+  },
+  {
+    "id": "panda",
+    "arquivo": "assets/colorir/panda.svg",
+    "nome": "Panda",
+    "regioes": 5,
+    "dificuldade": 1,
+    "gratis": false
+  },
+  {
+    "id": "porco",
+    "arquivo": "assets/colorir/porco.svg",
+    "nome": "Porquinho",
+    "regioes": 5,
+    "dificuldade": 1,
+    "gratis": false
+  },
+  {
+    "id": "ursinho",
+    "arquivo": "assets/colorir/ursinho.svg",
+    "nome": "Ursinho",
+    "regioes": 5,
+    "dificuldade": 1,
+    "gratis": false
+  },
+  {
+    "id": "sapo",
+    "arquivo": "assets/colorir/sapo.svg",
+    "nome": "Sapo",
+    "regioes": 6,
+    "dificuldade": 2,
+    "gratis": false
+  },
+  {
+    "id": "foguete",
+    "arquivo": "assets/colorir/foguete.svg",
+    "nome": "Foguete",
+    "regioes": 7,
+    "dificuldade": 2,
+    "gratis": false
+  },
+  {
+    "id": "leao",
+    "arquivo": "assets/colorir/leao.svg",
+    "nome": "Leão",
+    "regioes": 7,
+    "dificuldade": 2,
+    "gratis": false
+  },
+  {
+    "id": "coelho",
+    "arquivo": "assets/colorir/coelho.svg",
+    "nome": "Coelho",
+    "regioes": 8,
+    "dificuldade": 2,
+    "gratis": false
+  },
+  {
+    "id": "trem",
+    "arquivo": "assets/colorir/trem.svg",
+    "nome": "Trem",
+    "regioes": 8,
+    "dificuldade": 2,
+    "gratis": false
+  },
+  {
+    "id": "coruja",
+    "arquivo": "assets/colorir/coruja.svg",
+    "nome": "Coruja",
+    "regioes": 9,
+    "dificuldade": 2,
+    "gratis": false
+  },
+  {
+    "id": "turma-leleco",
+    "arquivo": "assets/colorir/turma-leleco.svg",
+    "nome": "Leleco",
+    "regioes": 9,
+    "dificuldade": 2,
+    "gratis": false
+  },
+  {
+    "id": "unicornio",
+    "arquivo": "assets/colorir/unicornio.svg",
+    "nome": "Unicórnio",
+    "regioes": 9,
+    "dificuldade": 2,
+    "gratis": false
+  },
+  {
+    "id": "turma-peixe",
+    "arquivo": "assets/colorir/turma-peixe.svg",
+    "nome": "Peixinho no mar",
+    "regioes": 10,
+    "dificuldade": 2,
+    "gratis": false
+  },
+  {
+    "id": "borboleta",
+    "arquivo": "assets/colorir/borboleta.svg",
+    "nome": "Borboleta",
+    "regioes": 11,
+    "dificuldade": 3,
+    "gratis": false
+  },
+  {
+    "id": "joaninha",
+    "arquivo": "assets/colorir/joaninha.svg",
+    "nome": "Joaninha",
+    "regioes": 11,
+    "dificuldade": 3,
+    "gratis": false
+  },
+  {
+    "id": "turma-ivy",
+    "arquivo": "assets/colorir/turma-ivy.svg",
+    "nome": "Ivy",
+    "regioes": 11,
+    "dificuldade": 3,
+    "gratis": true
+  },
+  {
+    "id": "turma-bolo",
+    "arquivo": "assets/colorir/turma-bolo.svg",
+    "nome": "Bolo de aniversário",
+    "regioes": 12,
+    "dificuldade": 3,
+    "gratis": false
+  },
+  {
+    "id": "vaca",
+    "arquivo": "assets/colorir/vaca.svg",
+    "nome": "Vaca",
+    "regioes": 12,
+    "dificuldade": 3,
+    "gratis": false
+  },
+  {
+    "id": "turma-amora",
+    "arquivo": "assets/colorir/turma-amora.svg",
+    "nome": "Amora",
+    "regioes": 13,
+    "dificuldade": 3,
+    "gratis": true
+  },
+  {
+    "id": "turma-casinha",
+    "arquivo": "assets/colorir/turma-casinha.svg",
+    "nome": "Casinha com árvore",
+    "regioes": 13,
+    "dificuldade": 3,
+    "gratis": false
+  },
+  {
+    "id": "turma-castelo",
+    "arquivo": "assets/colorir/turma-castelo.svg",
+    "nome": "Castelo",
+    "regioes": 13,
+    "dificuldade": 3,
+    "gratis": false
+  },
+  {
+    "id": "turma-arco-iris",
+    "arquivo": "assets/colorir/turma-arco-iris.svg",
+    "nome": "Arco-íris e flores",
+    "regioes": 15,
+    "dificuldade": 3,
+    "gratis": false
+  }
+]

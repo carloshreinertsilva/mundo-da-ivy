@@ -1,0 +1,130 @@
+/* Estilos do jogo Escrever (prefixo .trc-) */
+
+.trc-palco { touch-action: none; overscroll-behavior: none; }
+.trc-raiz {
+  flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 10px;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+
+/* quadro onde fica a forma (ocupa todo o espaço que sobra) */
+.trc-quadro {
+  position: relative; flex: 1 1 auto; min-height: 0; min-width: 0;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%),
+    rgba(255, 255, 255, .72);
+  border: var(--contorno); border-radius: 32px;
+  box-shadow: inset 0 -8px 0 rgba(59,36,64,.06), 0 6px 0 rgba(59,36,64,.15);
+  overflow: hidden; touch-action: none; cursor: crosshair;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.trc-quadro.trocando { opacity: 0; transform: scale(.96); }
+.trc-svg { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); overflow: hidden; touch-action: none; }
+.trc-svg.entrando .trc-forma { animation: trc-entra .55s var(--mola) both; transform-box: fill-box; transform-origin: center; }
+@keyframes trc-entra { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+
+/* pauta de caderno (de leve, ao fundo): topo, altura-x, base (rosa) e descendente */
+.trc-linha { stroke: #C9D8F7; fill: none; }
+.trc-linha.base { stroke: #F3A8C2; }
+.trc-linha.desc { stroke: #DCE5F9; }
+
+/* forma gordinha e clara + tinta arco-íris */
+.trc-fundo { fill: none; stroke: #DCE6FB; stroke-linecap: round; stroke-linejoin: round; }
+.trc-svg.sem-tracejado .trc-fundo { stroke: #D6E1FA; }
+.trc-tinta { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trc-rastro { fill: none; stroke: #FFC93C; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+
+/* tracejado, setas e números de ordem */
+.trc-tracejado { fill: none; stroke: #3D6FD9; stroke-linecap: round; opacity: .75; }
+.trc-seta { fill: #3D6FD9; stroke: #fff; stroke-linejoin: round; paint-order: stroke; }
+.trc-guia-traco { transition: opacity .3s ease; }
+.trc-guia-traco.futuro { opacity: .32; }
+.trc-guia-traco.feito { opacity: 0; }
+.trc-svg.sem-tracejado .trc-guias, .trc-svg.sem-tracejado .trc-numeros { display: none; }
+.trc-numero circle { fill: #fff; stroke: #3D6FD9; }
+.trc-numero text { fill: #3D6FD9; font-weight: 900; font-family: inherit; }
+.trc-numero.atual circle { fill: #3D6FD9; stroke: #fff; }
+.trc-numero.atual text { fill: #fff; }
+.trc-numero.futuro { opacity: .55; }
+.trc-numero.feito, .trc-numero.outra-letra { opacity: 0; }
+.trc-numero { transition: opacity .3s ease; }
+
+/* ponto de chegada do traço atual e partidas (folha de conferência) */
+.trc-marca-fim { fill: #fff; stroke: #F0508A; stroke-dasharray: 2 1.4; }
+.trc-partida-folha { fill: #7ED957; stroke: #fff; }
+
+/* cursor: anel verde pulsando + bichinho que anda junto */
+.trc-cursor { pointer-events: none; }
+.trc-anel { fill: #7ED957; stroke: #fff; filter: drop-shadow(0 0 1.2px rgba(59,36,64,.45)); }
+.trc-anel-pulso { animation: trc-pulsa 1.15s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.trc-cursor.arrastando .trc-anel-pulso { animation: none; opacity: .55; }
+.trc-cursor.chamando .trc-anel-pulso { animation: trc-chama .5s ease-in-out infinite; opacity: 1; }
+.trc-cursor.chamando .trc-anel { fill: #FFC93C; }
+@keyframes trc-pulsa { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.22); opacity: .8; } }
+@keyframes trc-chama { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.5); } }
+.trc-bicho { pointer-events: none; }
+.trc-chegada { animation: trc-balanca 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 90%; }
+@keyframes trc-balanca { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.trc-mao { pointer-events: none; filter: drop-shadow(0 1px 1px rgba(59,36,64,.3)); }
+
+/* forma pronta: pula */
+.trc-svg.pronta .trc-forma { animation: trc-pula .8s var(--mola); transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes trc-pula {
+  0% { transform: scale(1); } 25% { transform: translateY(4%) scale(1.06, .92); }
+  55% { transform: translateY(-7%) scale(.96, 1.06); } 100% { transform: translateY(0) scale(1); }
+}
+/* "a minha letra": o caminho do dedo da criança, desenhado por cima do modelo ao terminar */
+.trc-meu {
+  fill: none; stroke: #3B2440; stroke-linecap: round; stroke-linejoin: round; opacity: .8; pointer-events: none;
+  stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: trc-meu .45s ease-out forwards;
+}
+@keyframes trc-meu { to { stroke-dashoffset: 0; } }
+.trc-brilho { position: absolute; width: 2px; height: 2px; pointer-events: none; }
+
+/* figura que aparece ao completar ("A de abelha") */
+.trc-figura {
+  position: absolute; right: 12px; bottom: 12px; z-index: 3;
+  width: clamp(96px, 30%, 190px); aspect-ratio: 1; padding: 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: #fff; border: var(--contorno); border-radius: 26px; box-shadow: 0 6px 0 rgba(59,36,64,.2);
+  animation: entrar-mola .55s var(--mola) both; pointer-events: none;
+}
+.trc-figura img { flex: 1 1 0; min-height: 0; width: 82%; object-fit: contain; }
+.trc-legenda { font-size: clamp(16px, 3.2vmin, 26px); font-weight: 800; line-height: 1; color: var(--ameixa); }
+.trc-legenda b { color: #3D6FD9; font-weight: 900; }
+.trc-figura.quantidade { flex-direction: row; flex-wrap: wrap; align-content: center; gap: 2px; width: clamp(110px, 36%, 230px); aspect-ratio: auto; }
+.trc-figura.quantidade img { flex: none; width: calc(33% - 4px); aspect-ratio: 1; animation: entrar-mola .45s var(--mola) both; }
+.trc-figura.quantidade[data-n="1"] img, .trc-figura.quantidade[data-n="2"] img { width: calc(48% - 4px); }
+
+/* barra: botão de ajuda + fila das formas da rodada */
+.trc-barra { flex: none; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 0; }
+.trc-ajuda { flex: none; width: 76px; height: 76px; min-width: 76px; min-height: 76px; padding: 0; }
+.trc-ajuda svg { width: 72%; height: 72%; }
+.trc-fila { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; min-width: 0; min-height: 0; }
+.trc-chip {
+  flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+  background: rgba(255,255,255,.75); border: 3px solid rgba(59,36,64,.35); color: #3D6FD9;
+  font-weight: 900; font-size: 26px; line-height: 1; transition: transform .25s var(--mola), background .25s;
+}
+.trc-chip.palavra { width: auto; min-width: 46px; padding: 0 8px; font-size: 19px; }
+.trc-chip svg { width: 80%; height: 80%; fill: none; stroke: #3D6FD9; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.trc-chip.atual { background: #fff; border-color: var(--ameixa); transform: scale(1.14); box-shadow: 0 4px 0 rgba(59,36,64,.2); }
+.trc-chip.feito { background: var(--grama); border-color: var(--ameixa); color: #fff; }
+.trc-chip.feito svg { stroke: #fff; }
+
+@media (orientation: landscape) {
+  .trc-raiz { flex-direction: row; }
+  .trc-barra { flex-direction: column; width: 84px; justify-content: flex-start; padding-top: 4px; }
+  .trc-fila { flex-direction: column; flex-wrap: nowrap; }
+  .trc-chip.palavra { max-width: 80px; font-size: 14px; padding: 0 4px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .trc-ajuda { width: 64px; height: 64px; min-width: 64px; min-height: 64px; }
+  .trc-barra { gap: 8px; width: 70px; }
+  .trc-fila { gap: 5px; }
+  .trc-chip { width: 36px; height: 36px; font-size: 20px; border-radius: 11px; border-width: 2.5px; }
+  .trc-chip.palavra { font-size: 13px; min-width: 36px; padding: 0 4px; }
+}
+@media (orientation: portrait) and (max-width: 420px) {
+  .trc-chip { width: 40px; height: 40px; font-size: 22px; }
+  .trc-chip.palavra { font-size: 15px; }
+}

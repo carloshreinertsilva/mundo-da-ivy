@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Arco-íris e flores</title>
+  <path d="M0,320 Q200,290 400,320 L400,396 L0,396 Z" data-regiao="1" data-cor-original="#7BD389" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M24,270 A176,176 0 0 1 376,270 L354,270 A154,154 0 0 0 46,270 Z" data-regiao="2" data-cor-original="#FF595E" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M46,270 A154,154 0 0 1 354,270 L332,270 A132,132 0 0 0 68,270 Z" data-regiao="3" data-cor-original="#FF924C" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M68,270 A132,132 0 0 1 332,270 L310,270 A110,110 0 0 0 90,270 Z" data-regiao="4" data-cor-original="#FFCA3A" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M90,270 A110,110 0 0 1 310,270 L288,270 A88,88 0 0 0 112,270 Z" data-regiao="5" data-cor-original="#8AC926" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M112,270 A88,88 0 0 1 288,270 L266,270 A66,66 0 0 0 134,270 Z" data-regiao="6" data-cor-original="#1982C4" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M134,270 A66,66 0 0 1 266,270 L244,270 A44,44 0 0 0 156,270 Z" data-regiao="7" data-cor-original="#6A4C93" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M10.8,290.0 C-17.2,290.0 -11.6,256.4 14.8,262.0 C14.8,220.0 43.9,214.4 51.2,242.4 C61.6,217.2 89.7,231.2 82.4,259.2 C106.4,259.2 106.4,290.0 81.2,290.0 Z" data-regiao="8" data-cor-original="#FFFFFF" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M318.8,290.0 C290.8,290.0 296.4,256.4 322.8,262.0 C322.8,220.0 351.9,214.4 359.2,242.4 C369.6,217.2 397.7,231.2 390.4,259.2 C414.4,259.2 414.4,290.0 389.2,290.0 Z" data-regiao="9" data-cor-original="#FFFFFF" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M90,360 L90,388" data-fixo="1" pointer-events="none" fill="none" stroke="#3B2440" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M90,380 C100,364 124,366 126,372 C116,384 100,386 90,380 Z" data-fixo="1" pointer-events="none" fill="#ffffff" stroke="#3B2440" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M80.0,326.2 C58.1,301.5 121.9,301.5 100.0,326.2 C116.8,297.8 136.5,358.4 106.2,345.3 C138.4,352.4 86.9,389.9 90.0,357.0 C93.1,389.9 41.6,352.4 73.8,345.3 C43.5,358.4 63.2,297.8 80.0,326.2 Z" data-regiao="10" data-cor-original="#FF70A6" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="90" cy="340" r="17" data-regiao="11" data-cor-original="#FFD43B" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M200,372 L200,400" data-fixo="1" pointer-events="none" fill="none" stroke="#3B2440" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M200,392 C210,376 234,378 236,384 C226,396 210,398 200,392 Z" data-fixo="1" pointer-events="none" fill="#ffffff" stroke="#3B2440" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M190.0,338.2 C168.1,313.5 231.9,313.5 210.0,338.2 C226.8,309.8 246.5,370.4 216.2,357.3 C248.4,364.4 196.9,401.9 200.0,369.0 C203.1,401.9 151.6,364.4 183.8,357.3 C153.5,370.4 173.2,309.8 190.0,338.2 Z" data-regiao="12" data-cor-original="#FFD670" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="200" cy="352" r="17" data-regiao="13" data-cor-original="#FFD43B" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M310,360 L310,388" data-fixo="1" pointer-events="none" fill="none" stroke="#3B2440" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M310,380 C320,364 344,366 346,372 C336,384 320,386 310,380 Z" data-fixo="1" pointer-events="none" fill="#ffffff" stroke="#3B2440" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M300.0,326.2 C278.1,301.5 341.9,301.5 320.0,326.2 C336.8,297.8 356.5,358.4 326.2,345.3 C358.4,352.4 306.9,389.9 310.0,357.0 C313.1,389.9 261.6,352.4 293.8,345.3 C263.5,358.4 283.2,297.8 300.0,326.2 Z" data-regiao="14" data-cor-original="#B388EB" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="310" cy="340" r="17" data-regiao="15" data-cor-original="#FFD43B" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

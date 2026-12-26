@@ -1,0 +1,335 @@
+/* Cantinho da Amora (prefixo .amo-) */
+
+.amo-raiz {
+  position: relative; flex: 1 1 auto; min-height: 0; display: flex;
+  --b: clamp(76px, 11vmin, 96px);
+  user-select: none; -webkit-user-select: none;
+}
+.amo-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* ---------------- moldura: topo (corações), palco da cena, barra ---------------- */
+.amo-tela {
+  flex: 1 1 auto; min-height: 0; min-width: 0;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  animation: amo-tela-entra .45s var(--suave) both;
+}
+@keyframes amo-tela-entra { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+.amo-topo { display: flex; align-items: center; gap: 10px; min-height: 0; }
+.amo-palco {
+  position: relative; min-height: 0; min-width: 0; overflow: hidden;
+  border: var(--contorno); border-radius: 30px;
+  background: var(--fundo, #F6EEFB);
+  box-shadow: inset 0 -8px 0 rgba(59,36,64,.06), 0 6px 0 rgba(59,36,64,.15);
+  touch-action: none;
+}
+.amo-barra {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: clamp(8px, 1.8vmin, 16px); padding: 2px 4px 6px; min-height: 0;
+  touch-action: none;
+}
+@media (orientation: landscape) {
+  .amo-tela { grid-template-rows: minmax(0, 1fr); grid-template-columns: auto minmax(0, 1fr) auto; }
+  .amo-topo { flex-direction: column; justify-content: flex-start; }
+  .amo-medidor { flex-direction: column; }
+  .amo-barra { flex-direction: column; flex-wrap: nowrap; align-content: center; padding: 0 2px; overflow-y: auto; }
+  .amo-barra[data-modo="itens"], .amo-barra[data-modo="grade"], .amo-barra.amo-menu {
+    display: grid; grid-template-columns: repeat(2, var(--b)); grid-auto-rows: var(--b); align-content: center;
+  }
+  .amo-barra[data-modo="itens"] { grid-template-columns: repeat(3, var(--b)); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .amo-raiz { --b: 72px; }
+  .amo-tela { gap: 8px; }
+  .amo-barra[data-modo="itens"] { grid-template-columns: repeat(4, 72px); gap: 6px; }
+  .amo-barra[data-modo="truques"] { display: grid; grid-template-columns: repeat(2, 72px); grid-auto-rows: auto; gap: 6px; align-content: center; }
+}
+@media (orientation: landscape) { .amo-barra { justify-content: safe center; } }
+@media (orientation: portrait) {
+  .amo-barra.amo-menu { display: grid; grid-template-columns: repeat(3, var(--b)); }
+  .amo-barra[data-modo="itens"] { display: grid; grid-template-columns: repeat(auto-fill, var(--b)); justify-content: center; max-height: 46vh; overflow-y: auto; }
+}
+
+/* ---------------- botões ---------------- */
+.amo-botao {
+  position: relative; flex: none;
+  width: var(--b); height: var(--b); min-width: var(--alvo-min); min-height: var(--alvo-min);
+  border: var(--contorno); border-radius: 26px; padding: 10px;
+  background: #fff linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,0) 60%);
+  background-color: var(--cor-fundo, #fff);
+  box-shadow: 0 7px 0 rgba(59,36,64,.25);
+  cursor: pointer; color: var(--ameixa);
+  transition: transform .16s var(--mola), box-shadow .16s ease, opacity .25s ease, filter .25s ease;
+  touch-action: none;
+}
+.amo-botao.apertado { transform: translateY(5px) scale(.95); box-shadow: 0 2px 0 rgba(59,36,64,.25); }
+.amo-botao img.arte { width: 100%; height: 100%; }
+.amo-atividade { --cor-fundo: color-mix(in srgb, var(--cor) 26%, #fff); border-radius: 30px; padding: 12px; }
+.amo-voltar { width: 72px; height: 72px; padding: 8px; --cor-fundo: #F3E8FA; }
+.amo-ferramenta.ativa { box-shadow: 0 7px 0 rgba(59,36,64,.25), 0 0 0 6px #fff, 0 0 0 10px var(--lilas); animation: amo-chama 1.6s ease-in-out infinite; }
+.amo-ferramenta.feita::after, .amo-truque.aprendido::after {
+  content: ''; position: absolute; right: -10px; top: -10px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--grama) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 17 L14 23 L25 10' fill='none' stroke='%233B2440' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
+  border: 2.5px solid var(--ameixa);
+}
+.amo-ferramenta.vazia > svg { opacity: .3; }
+.amo-ferramenta.tocando { animation: amo-balanca-caixa .5s ease-in-out infinite; }
+@keyframes amo-chama { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06) rotate(-2deg); } }
+@keyframes amo-balanca-caixa { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg) scale(1.05); } }
+.amo-passo {
+  position: absolute; left: -10px; top: -10px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--manga); border: 2.5px solid var(--ameixa); font-weight: 900; font-size: 17px; line-height: 25px; text-align: center;
+}
+.amo-ferramenta.feita .amo-passo { display: none; }
+
+/* ---------------- corações (medidor) ---------------- */
+.amo-medidor {
+  display: flex; gap: 6px; padding: 6px 10px; border-radius: 999px;
+  background: rgba(255,255,255,.85); border: var(--contorno); box-shadow: 0 4px 0 rgba(59,36,64,.15);
+}
+.amo-coracao { position: relative; width: clamp(40px, 6.4vmin, 54px); aspect-ratio: 100 / 92; }
+.amo-coracao-nivel { transition: y .8s var(--mola); }
+.amo-coracao-onda { transition: transform .8s var(--mola), opacity .3s; animation: amo-onda 1.6s linear infinite; }
+@keyframes amo-onda { from { translate: 0 0; } to { translate: -25px 0; } }
+.amo-coracao-icone {
+  position: absolute; right: -6px; bottom: -4px; width: 46%; height: 46%; padding: 2px;
+  background: #fff; border: 2px solid var(--ameixa); border-radius: 50%;
+}
+.amo-coracao.esperando .amo-coracao-svg { animation: amo-esperando 2.4s ease-in-out infinite; }
+@keyframes amo-esperando { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.amo-coracao.cheio .amo-coracao-svg { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--cor) 70%, #fff)); animation: amo-batida 1.8s ease-in-out infinite; }
+@keyframes amo-batida { 0%, 60%, 100% { transform: scale(1); } 70% { transform: scale(1.12); } 80% { transform: scale(.98); } 90% { transform: scale(1.06); } }
+.amo-coracao.enchendo { animation: amo-enche .6s var(--mola); }
+@keyframes amo-enche { 0% { transform: scale(1); } 40% { transform: scale(1.3, 1.15) rotate(-6deg); } 100% { transform: scale(1); } }
+
+/* ---------------- a Amora ---------------- */
+.amo-amora {
+  --amo-h: 300px;
+  position: absolute; left: 0; bottom: 0; z-index: 2;
+  width: calc(var(--amo-h) * .8047); height: var(--amo-h);
+  touch-action: none; -webkit-tap-highlight-color: transparent;
+}
+.amo-mover, .amo-pulo, .amo-vira, .amo-giro, .amo-respira, .amo-sobre { position: absolute; inset: 0; }
+.amo-vira { transform-origin: 50% 50%; transition: transform .28s var(--suave); }
+.amo-giro { transform-origin: 50% 96%; }
+.amo-respira { transform-origin: 50% 98%; animation: amo-respira 3.2s ease-in-out infinite; }
+@keyframes amo-respira { 0%, 100% { transform: scale(1, 1); } 45% { transform: scale(1.012, 1.024); } }
+.amo-amora.dormindo .amo-respira { animation-duration: 5.2s; }
+.amo-camada { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+.amo-camada.falando, .amo-camada.piscando { opacity: 0; }
+.amo-camada.piscando { clip-path: inset(0 0 54.5% 0); }       /* só a faixa dos olhos */
+.amo-camada.falando { clip-path: inset(43.5% 0 40% 0); }      /* só a faixa da boca */
+.amo-amora.boca-aberta .amo-camada.falando { opacity: 1; }
+.amo-amora.olhos-fechados .amo-camada.piscando { opacity: 1; }
+.amo-sombra {
+  position: absolute; left: 12%; right: 18%; bottom: -2.5%; height: 7%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(59,36,64,.24), rgba(59,36,64,0));
+}
+.amo-sobre { pointer-events: none; }
+.amo-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.amo-enfeite { position: absolute; transform: translate(-50%, -50%) rotate(var(--g)); filter: drop-shadow(0 3px 0 rgba(59,36,64,.18)); }
+.amo-enfeite .amo-svg { height: auto; }
+.amo-amora.andando .amo-pulo { animation: amo-passo .46s ease-in-out infinite; }
+.amo-amora.andando .amo-giro { animation: amo-ginga .92s ease-in-out infinite; }
+@keyframes amo-passo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(var(--amo-h) * -.035)); } }
+@keyframes amo-ginga { 0%, 100% { transform: rotate(-2.5deg) scale(1.02, .98); } 50% { transform: rotate(2.5deg) scale(.98, 1.02); } }
+
+/* balão da Amora (ícone ou "Au au!"), ao lado da cabeça */
+.amo-fala-ancora { position: absolute; left: 82%; top: 4%; width: 0; height: 0; z-index: 5; }
+.amo-fala {
+  position: absolute; left: 0; top: 0; transform-origin: 0% 100%;
+  min-width: 64px; padding: 8px 14px; border-radius: 22px;
+  background: #fff; border: var(--contorno); box-shadow: 0 5px 0 rgba(59,36,64,.15);
+  font-weight: 900; font-size: clamp(18px, 3.2vmin, 26px); line-height: 1.1; white-space: nowrap; color: var(--ameixa);
+  animation: amo-fala-entra .42s var(--mola) both;
+  translate: 0 -60%;
+}
+.amo-fala::before {
+  content: ''; position: absolute; left: -12px; bottom: 10px; width: 18px; height: 18px; background: #fff;
+  border-left: var(--contorno); border-bottom: var(--contorno); transform: rotate(45deg) skew(10deg, 10deg); border-radius: 0 0 0 5px;
+}
+.amo-fala.icone { padding: 6px; width: clamp(64px, 10vmin, 84px); height: clamp(64px, 10vmin, 84px); min-width: 0; }
+.amo-fala.icone > svg { width: 100%; height: 100%; display: block; }
+.amo-fala.pedido { pointer-events: auto; cursor: pointer; width: 84px; height: 84px; animation: amo-fala-entra .42s var(--mola) both, amo-pedido 2.2s 1s ease-in-out infinite; }
+.amo-fala.saindo { animation: amo-fala-sai .22s ease-in both; }
+@keyframes amo-fala-entra { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes amo-fala-sai { to { opacity: 0; transform: scale(.6); } }
+@keyframes amo-pedido { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-4deg); } }
+
+/* partículas presas à Amora */
+.amo-particula { position: absolute; width: calc(var(--amo-h) * .085 * var(--tam, 1)); aspect-ratio: 1; pointer-events: none; background: center / contain no-repeat; }
+.amo-particula.coracao { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath d='M50 86 C14 62 4 42 8 26 C12 10 30 4 42 12 C46 15 49 19 50 22 C51 19 54 15 58 12 C70 4 88 10 92 26 C96 42 86 62 50 86 Z' fill='%23F0508A' stroke='%233B2440' stroke-width='7'/%3E%3Cpath d='M24 28 Q28 18 38 18' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.amo-particula.brilho { width: calc(var(--amo-h) * .06 * var(--tam, 1)); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z' fill='%23FFE27A' stroke='%23F5A623' stroke-width='2'/%3E%3C/svg%3E"); }
+.amo-particula.terra { width: calc(var(--amo-h) * .04 * var(--tam, 1)); border-radius: 50%; background: #9A5F2E; border: 2px solid var(--ameixa); }
+.amo-particula.petala { width: calc(var(--amo-h) * .05 * var(--tam, 1)); aspect-ratio: .7; border-radius: 50% 50% 50% 0; background: #F7A8C8; border: 2px solid var(--ameixa); }
+.amo-particula.fungada { width: calc(var(--amo-h) * .05 * var(--tam, 1)); border-radius: 50%; background: rgba(255,255,255,.9); border: 2px solid rgba(59,36,64,.35); }
+.amo-rabo-linhas { position: absolute; width: 11%; aspect-ratio: 1; transform: translate(-60%, -50%); animation: amo-pisca-linhas .26s steps(2) infinite; }
+@keyframes amo-pisca-linhas { 50% { opacity: .2; transform: translate(-70%, -50%) rotate(-12deg); } }
+.amo-patinha { position: absolute; width: 15%; transform-origin: 50% 100%; z-index: 3; }
+.amo-bola-na-boca { position: absolute; width: 19%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+
+/* objetos soltos (seguem o dedo / voam) */
+.amo-fantasma { position: fixed; left: 0; top: 0; z-index: 95; pointer-events: none; will-change: transform; }
+.amo-fantasma > svg, .amo-fantasma > img, .amo-fantasma .arte { width: 100%; height: 100%; display: block; }
+.amo-fantasma.segurando { filter: drop-shadow(0 12px 6px rgba(59,36,64,.3)); }
+.amo-fantasma.ferramenta { filter: drop-shadow(0 8px 4px rgba(59,36,64,.25)); }
+.amo-pingo { position: fixed; z-index: 94; width: 11px; height: 15px; margin: -7px 0 0 -5px; pointer-events: none;
+  background: #8FD8E8; border: 2px solid #3D6FD9; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; }
+.amo-pingo.grande { width: 16px; height: 21px; }
+.amo-jato { position: fixed; z-index: 94; width: 12px; margin-left: -6px; border-radius: 6px; pointer-events: none;
+  background: repeating-linear-gradient(180deg, #8FD8E8 0 12px, #CDEFF5 12px 20px); border: 2px solid #3D6FD9; animation: amo-jato .3s linear infinite; }
+@keyframes amo-jato { to { background-position: 0 20px; } }
+.amo-notinha { position: fixed; z-index: 95; width: 34px; pointer-events: none; }
+
+/* ---------------- cenários ---------------- */
+.amo-quarto, .amo-cozinha, .amo-banheiro, .amo-camarim, .amo-jardim { position: absolute; inset: 0; pointer-events: none; }
+.amo-parede { position: absolute; inset: 0 0 26% 0; background: #F3E3F7 radial-gradient(circle, rgba(167,123,203,.22) 3px, transparent 4px) 0 0 / 34px 34px; }
+.amo-parede.bolinhas { background: #FCE4EE radial-gradient(circle, rgba(240,80,138,.2) 5px, transparent 6px) 0 0 / 40px 40px; }
+.amo-parede.azul { background: #CBD5F5 radial-gradient(circle, rgba(61,111,217,.18) 3px, transparent 4px) 0 0 / 34px 34px; }
+.amo-chao { position: absolute; left: 0; right: 0; bottom: 0; height: 27%; border-top: var(--contorno); background: #E8B27A; }
+.amo-chao.madeira { background: #E8B27A repeating-linear-gradient(90deg, rgba(59,36,64,.12) 0 3px, transparent 3px 90px); }
+.amo-chao.piso { background: repeating-linear-gradient(90deg, rgba(61,111,217,.2) 0 2px, transparent 2px 60px), repeating-linear-gradient(0deg, rgba(61,111,217,.2) 0 2px, transparent 2px 30px), #DDEFF4; }
+.amo-chao.tapete-rosa { background: #F7A8C8 repeating-linear-gradient(45deg, rgba(255,255,255,.3) 0 10px, transparent 10px 20px); }
+.amo-tapete { position: absolute; left: 14%; right: 14%; bottom: 6%; height: 14%; border-radius: 50%; background: #A77BCB; border: var(--contorno); box-shadow: inset 0 0 0 8px rgba(255,255,255,.35); }
+.amo-janela { position: absolute; left: 6%; top: 8%; width: 22%; aspect-ratio: 1; max-width: 130px; border: var(--contorno); border-radius: 50% 50% 14px 14px; overflow: hidden;
+  background: linear-gradient(#8FD8E8, #CDEFF5); box-shadow: 0 0 0 6px #fff, 0 0 0 9px var(--ameixa); }
+.amo-janela::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 5px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 2px var(--ameixa); }
+.amo-janela-sol { position: absolute; right: 14%; top: 18%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--manga); border: 2.5px solid var(--ameixa); }
+.amo-quadro { position: absolute; right: 7%; top: 10%; width: 16%; max-width: 92px; aspect-ratio: 1; padding: 8px; background: #FFF8EC; border: var(--contorno); border-radius: 12px; box-shadow: 0 0 0 5px #F7A8C8; }
+.amo-azulejos { position: absolute; inset: 0 0 26% 0; background: repeating-linear-gradient(90deg, rgba(240,80,138,.25) 0 3px, transparent 3px 46px), repeating-linear-gradient(0deg, rgba(240,80,138,.25) 0 3px, transparent 3px 46px), #FFF8EC; }
+.amo-azulejos.azul { background: repeating-linear-gradient(90deg, rgba(61,111,217,.25) 0 3px, transparent 3px 46px), repeating-linear-gradient(0deg, rgba(61,111,217,.25) 0 3px, transparent 3px 46px), #E6F6FA; }
+.amo-espelho { position: absolute; left: 50%; top: 7%; width: min(56%, 300px); aspect-ratio: .9; transform: translateX(-50%); border-radius: 50% 50% 22px 22px;
+  background: linear-gradient(135deg, #E6F6FA, #fff 45%, #CDEFF5); border: 6px solid #FFC93C; box-shadow: 0 0 0 3px var(--ameixa), inset 0 0 0 3px var(--ameixa); }
+.amo-jardim { background: #CDEFF5 url("../../../assets/bg/campo_suave.webp") center bottom / cover no-repeat; }
+
+.amo-casinha .amo-palco { --fundo: #F3E3F7; }
+.amo-na-casinha { left: 50% !important; bottom: 7%; margin-left: calc(var(--amo-h) * -.40); cursor: pointer; }
+
+/* comer */
+.amo-tigela { position: absolute; z-index: 3; aspect-ratio: 160 / 84; }
+.amo-tigela.alvo { filter: drop-shadow(0 0 10px #FFC93C) drop-shadow(0 0 4px #fff); transform: scale(1.06); transition: transform .2s var(--mola); }
+.amo-tigela-conteudo { position: absolute; inset: -6% 0 auto 0; aspect-ratio: 160 / 84; transform-origin: 50% 40%; }
+.amo-tigela-conteudo:empty { display: none; }
+.amo-tigela-conteudo.sumindo { animation: amo-sumir 2.4s ease-in forwards; }
+@keyframes amo-sumir { 0% { transform: scale(1); opacity: 1; } 80% { transform: scale(.5, .3) translateY(30%); opacity: 1; } 100% { transform: scale(.2, .1) translateY(40%); opacity: 0; } }
+.amo-agua { position: absolute; left: 13%; right: 13%; top: 26%; height: 22%; pointer-events: none; }
+.amo-agua-nivel { position: absolute; inset: 0; border-radius: 50%; background: #8FD8E8 radial-gradient(ellipse at 35% 40%, rgba(255,255,255,.8) 0 18%, transparent 20%);
+  border: 2px solid #3D6FD9; transform: scale(var(--nivel, 0)); opacity: calc(var(--nivel, 0) * 3); transition: transform .2s ease; }
+.amo-contador { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; padding: 6px 12px; border-radius: 999px;
+  background: rgba(255,255,255,.9); border: var(--contorno); opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 4; }
+.amo-contador.visivel { opacity: 1; }
+.amo-contador-osso { width: 44px; height: 27px; opacity: .22; transition: all .3s var(--mola); }
+.amo-contador-osso.dado { filter: drop-shadow(0 0 4px #FFC93C) drop-shadow(0 0 2px #FFC93C); }
+.amo-contador-osso.dado { opacity: 1; transform: scale(1.15) rotate(-8deg); }
+.opcao.amo-comida { width: clamp(80px, 12.5vmin, 112px); height: clamp(80px, 12.5vmin, 112px); touch-action: none; }
+.opcao.amo-comida .amo-item-svg, .opcao.amo-comida img.arte { width: 80%; height: 80%; }
+.opcao.amo-comida.vazia > * { opacity: .25; }
+.opcao.amo-comida.nao-e { --cor-opcao: #F3EDF5; }
+.opcao.amo-comida.nao-e::after { content: ''; position: absolute; right: -8px; top: -8px; width: 26px; height: 26px; border-radius: 50%; background: #FF7A6B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 10 L22 22 M22 10 L10 22' stroke='%233B2440' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center / 80% no-repeat; border: 2.5px solid var(--ameixa); }
+
+/* banho */
+.amo-banheira { position: absolute; z-index: 3; pointer-events: none; }
+.amo-banheira > svg { width: 100%; height: 100%; }
+.amo-espuma-borda { position: absolute; left: 4%; right: 4%; top: -10%; height: 30%; display: flex; justify-content: space-around; }
+.amo-espuma-borda i { width: 14%; aspect-ratio: 1; border-radius: 50%; background: #fff; border: 2px solid #8FD8E8; animation: amo-espuma-mexe 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.3s); }
+@keyframes amo-espuma-mexe { 50% { transform: scale(1.1) translateY(-3px); } }
+.amo-bolhas { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+.amo-bolha {
+  position: absolute; padding: 0; border-radius: 50%; pointer-events: auto; cursor: pointer;
+  background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95) 0 12%, rgba(205,239,245,.35) 14%, rgba(143,216,232,.25) 60%, rgba(167,123,203,.35) 100%);
+  border: 2.5px solid rgba(61,111,217,.55);
+  animation: amo-bolha-sobe var(--dur, 7s) linear forwards, amo-bolha-balanca 1.6s ease-in-out infinite alternate;
+}
+@keyframes amo-bolha-sobe { from { transform: translateY(0); } to { transform: translateY(var(--sobe, -400px)); } }
+@keyframes amo-bolha-balanca { from { translate: calc(var(--balanco, 20px) * -.5) 0; } to { translate: calc(var(--balanco, 20px) * .5) 0; } }
+.amo-bolha.estourou { pointer-events: none; animation-play-state: paused, paused; opacity: 0; scale: 1.6; transition: opacity .22s ease, scale .22s ease; }
+
+/* escovar e enfeitar */
+.amo-gaveta, .amo-item { padding: 8px; }
+.amo-gaveta { --cor-fundo: #FFF3B0; }
+.amo-gaveta-voltar { --cor-fundo: #F3E8FA; padding: 14px; }
+.amo-item > svg { width: 100%; height: 100%; object-fit: contain; }
+.amo-item.escolhido { --cor-fundo: #E5F6D3; box-shadow: 0 7px 0 rgba(59,36,64,.25), 0 0 0 4px #fff, 0 0 0 8px var(--grama); }
+.amo-item.trancado > svg:first-child { opacity: .4; filter: grayscale(.6); }
+.amo-cadeado { position: absolute; right: -8px; bottom: -8px; width: 34px; height: 34px; background: #fff; border-radius: 50%; border: 2.5px solid var(--ameixa); padding: 2px; }
+
+/* brincar */
+.amo-bola { position: absolute; left: 0; top: 0; z-index: 4; padding: 0; border: 0; background: none; cursor: pointer; touch-action: none;
+  filter: drop-shadow(0 6px 2px rgba(59,36,64,.2)); }
+.amo-bola.apertado > svg { transform: scale(.9); }
+.amo-bola.escondida { opacity: 0; pointer-events: none; }
+.amo-palco:not([data-modo="bola"]) .amo-bola { display: none; }
+.amo-pegador, .amo-corda-camada { display: none; }
+.amo-palco[data-modo="cabo"] .amo-pegador { display: block; position: absolute; left: 0; top: 0; z-index: 4; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; }
+.amo-palco[data-modo="cabo"] .amo-corda-camada { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.amo-corda-camada svg { width: 100%; height: 100%; overflow: visible; }
+.amo-corda-sombra { fill: none; stroke: var(--ameixa); stroke-width: 16; stroke-linecap: round; }
+.amo-corda-fio { fill: none; stroke: #FF7A6B; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 10 7; }
+.amo-mural { position: absolute; top: 10px; right: 10px; z-index: 3; display: none; gap: 6px; padding: 8px; border-radius: 18px; background: #FFF8EC; border: var(--contorno); box-shadow: 0 5px 0 rgba(59,36,64,.15); }
+.amo-palco[data-modo="truques"] .amo-mural { display: flex; }
+.amo-medalha { position: relative; width: clamp(46px, 7.5vmin, 62px); aspect-ratio: 1; filter: grayscale(1); opacity: .3; }
+.amo-medalha.ganha { filter: none; opacity: 1; animation: amo-batida 2.4s ease-in-out infinite; }
+.amo-medalha-icone { position: absolute; left: 31%; top: 46%; width: 38%; height: 38%; }
+.amo-truque { --cor-fundo: #E5F6D3; padding: 12px 12px 22px; }
+.amo-pontos { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; gap: 5px; }
+.amo-ponto { width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 2px solid var(--ameixa); transition: background .3s, transform .3s var(--mola); }
+.amo-ponto.feito { background: var(--manga); transform: scale(1.2); }
+.amo-modo.ativa { --cor-fundo: #E5F6D3; box-shadow: 0 7px 0 rgba(59,36,64,.25), 0 0 0 4px #fff, 0 0 0 8px var(--grama); }
+
+/* passear */
+.amo-fundo-faixa { position: absolute; inset: 0; will-change: transform; }
+.amo-ladrilho { position: absolute; top: 0; bottom: 0; background: center / cover no-repeat; }
+.amo-ladrilho.espelhado { transform: scaleX(-1); }
+.amo-grama-frente { position: absolute; left: 0; right: 0; bottom: 0; height: 9%; min-height: 26px; z-index: 5; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40 L0 22 Q6 8 10 22 Q14 4 20 20 Q26 10 30 22 Q36 2 42 20 Q48 12 52 22 Q58 6 64 20 Q70 10 74 22 Q80 0 86 20 Q92 12 96 22 Q102 6 108 20 Q114 10 120 22 L120 40 Z' fill='%236FB346'/%3E%3Cpath d='M0 40 L0 30 Q8 20 14 30 Q22 18 30 30 Q38 22 46 30 Q54 16 62 30 Q70 22 78 30 Q86 18 94 30 Q102 22 110 30 Q116 24 120 30 L120 40 Z' fill='%239CD66B'/%3E%3C/svg%3E") 0 100% / auto 100% repeat-x; }
+.amo-coisas { position: absolute; inset: 0; z-index: 3; }
+.amo-coisa { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.amo-coisa > svg, .amo-coisa > img { width: 100%; height: 100%; display: block; }
+.amo-coisa.chamando { filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 6px #FFC93C); }
+.amo-coisa.chamando > * { animation: amo-chama 1.1s ease-in-out infinite; }
+.amo-coisa.cavado > svg { animation: amo-cavado .4s ease-out forwards; }
+@keyframes amo-cavado { to { transform: scale(1.1, .7) translateY(15%); } }
+.amo-voando { animation: amo-asas .35s ease-in-out infinite alternate; }
+@keyframes amo-asas { from { scale: 1 1; } to { scale: .7 1; } }
+.amo-achados { display: flex; gap: 10px; }
+@media (orientation: landscape) { .amo-achados { flex-direction: column; } }
+.amo-achado { width: 72px; height: 72px; padding: 10px; border-radius: 22px; background: #fff; border: var(--contorno); filter: grayscale(1); opacity: .35; transition: all .4s var(--mola); }
+.amo-achado.achado { filter: none; opacity: 1; transform: rotate(-6deg) scale(1.08); background: #FFF3B0; }
+.amo-achado > svg, .amo-achado > img { width: 100%; height: 100%; }
+
+/* dormir */
+.amo-quarto.noite .amo-parede { transition: filter 1.2s; }
+.amo-janela.noite { left: auto; right: 7%; background: linear-gradient(#3D4FA8, #6A7FD0); }
+.amo-lua { position: absolute; left: 18%; top: 16%; width: 38%; aspect-ratio: 1; border-radius: 50%; background: #FFF3B0; border: 2.5px solid var(--ameixa); box-shadow: inset -8px -4px 0 #FFE27A; }
+.amo-estrelinha { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #FFF3B0;
+  left: calc(55% + var(--i) * 7%); top: calc(14% + var(--i) * 12%); animation: amo-cintila 1.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.4s); }
+@keyframes amo-cintila { 50% { opacity: .2; transform: scale(.5); } }
+.amo-cama { position: absolute; z-index: 4; pointer-events: none; }
+.amo-cama > svg { width: 100%; height: 100%; }
+.amo-coberta { position: absolute; z-index: 3; cursor: grab; touch-action: none; filter: drop-shadow(0 -4px 0 rgba(59,36,64,.12)); }
+.amo-coberta > svg { width: 100%; height: 100%; }
+.amo-abajur { position: absolute; z-index: 2; padding: 0; border: 0; background: none; cursor: pointer; }
+.amo-abajur::before { content: ''; position: absolute; left: -60%; right: -60%; top: -50%; bottom: 10%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,226,122,.55), rgba(255,226,122,0)); transition: opacity 1s; pointer-events: none; }
+.amo-abajur.apagado::before { opacity: 0; }
+.amo-abajur.apagado svg path:nth-child(2) { fill: #CFC6D3; }
+.amo-escuro { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; transition: opacity 1.4s ease;
+  background: radial-gradient(ellipse 38% 46% at 56% 62%, rgba(30,30,80,.12), rgba(24,24,74,.68)); }
+.amo-palco.luz-apagada .amo-escuro { opacity: 1; }
+.amo-zzz-camada { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.amo-z { position: absolute; font-weight: 900; color: #FFF3B0; -webkit-text-stroke: 2px var(--ameixa); line-height: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .amo-respira, .amo-coracao-onda, .amo-coracao.esperando .amo-coracao-svg, .amo-coracao.cheio .amo-coracao-svg { animation: none; }
+}
+
+/* cama da Amora: fundo (atrás dela) + borda da frente */
+.amo-cama-fundo { position: absolute; z-index: 1; border-radius: 50%; background: #A77BCB; border: var(--contorno);
+  box-shadow: inset 0 0 0 10px #C9A6E3, inset 0 -14px 0 14px #8E62B3; }
+
+/* balão do lado esquerdo da cabeça (quando não cabe à direita) */
+.amo-fala.esq { left: auto; right: 0; transform-origin: 100% 100%; }
+.amo-fala.esq::before { left: auto; right: -12px; transform: rotate(-135deg) skew(10deg, 10deg); }
+.amo-fala.quebra { white-space: normal; }
+.amo-mao { position: absolute; width: 20%; aspect-ratio: 1; z-index: 3; pointer-events: none; }
+.amo-patinha { transform-origin: 50% 100%; }

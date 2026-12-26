@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Amora</title>
+  <path d="M280,322 C340,322 366,262 338,222 C332,250 318,272 286,284 Z" data-regiao="1" data-cor-original="#C98A4B" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116,364 C102,300 120,240 200,232 C280,240 298,300 284,364 Z" data-regiao="2" data-cor-original="#F4E6D2" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="164" cy="362" rx="34" ry="20" data-regiao="3" data-cor-original="#F4E6D2" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="236" cy="362" rx="34" ry="20" data-regiao="4" data-cor-original="#F4E6D2" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M158,354 L158,370 M170,354 L170,370 M230,354 L230,370 M242,354 L242,370" data-fixo="1" pointer-events="none" fill="none" stroke="#3B2440" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M174,104 C150,82 162,46 186,62 C184,32 216,30 214,62 C238,46 250,82 226,104 Z" data-regiao="5" data-cor-original="#F4E6D2" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M132,140 C90,150 70,220 88,272 C98,302 130,304 142,276 C152,246 154,196 156,160 Z" data-regiao="6" data-cor-original="#C98A4B" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 268 140 C 310 150 330 220 312 272 C 302 302 270 304 258 276 C 248 246 246 196 244 160 Z" data-regiao="7" data-cor-original="#C98A4B" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="200" cy="176" r="80" data-regiao="8" data-cor-original="#F4E6D2" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M128,160 C126,116 160,98 200,106 C240,98 274,116 272,160 C252,140 226,134 200,140 C174,134 148,140 128,160 Z" data-regiao="9" data-cor-original="#C98A4B" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="200" cy="214" rx="44" ry="30" data-regiao="10" data-cor-original="#F4E6D2" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M200,104 C178,78 140,82 146,108 C150,132 182,126 200,104 Z" data-regiao="11" data-cor-original="#9B7FD1" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 200 104 C 222 78 260 82 254 108 C 250 132 218 126 200 104 Z" data-regiao="12" data-cor-original="#9B7FD1" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="200" cy="105" r="14" data-regiao="13" data-cor-original="#9B7FD1" fill="#ffffff" stroke="#3B2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="164" cy="176" r="13" data-fixo="1" pointer-events="none" fill="#3B2440" stroke="#3B2440" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="168" cy="171" r="4.5" data-fixo="1" pointer-events="none" fill="#ffffff" stroke="#3B2440" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="236" cy="176" r="13" data-fixo="1" pointer-events="none" fill="#3B2440" stroke="#3B2440" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="240" cy="171" r="4.5" data-fixo="1" pointer-events="none" fill="#ffffff" stroke="#3B2440" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="200" cy="202" rx="15" ry="10" data-fixo="1" pointer-events="none" fill="#3B2440" stroke="#3B2440" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M180,222 Q190,234 200,224 Q210,234 220,222" data-fixo="1" pointer-events="none" fill="none" stroke="#3B2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

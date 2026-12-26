@@ -1,0 +1,48 @@
+.cade-raiz { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.cade-bandeja { flex: none; display: flex; justify-content: center; gap: 6px; }
+.cade-ficha {
+  --f: min(58px, 10.4vw, 11vh); width: var(--f); height: var(--f); display: grid; place-items: center; background: #fff;
+  border: var(--contorno); border-radius: 30%; font-size: calc(var(--f) * .6); font-weight: 900; color: var(--coral); transition: transform .3s var(--mola), background .3s;
+}
+.cade-ficha img.arte { width: 78%; height: 78%; object-fit: contain; }
+.cade-ficha.falta { opacity: .55; }
+.cade-ficha.falta img.arte { filter: grayscale(.75); }
+.cade-ficha.sombra img.arte { filter: brightness(0) opacity(.72); }
+.cade-ficha.agora { opacity: 1; transform: scale(1.14); background: #FFF3C4; }
+.cade-ficha.agora img.arte { filter: none; }
+.cade-ficha.cheia { opacity: 1; background: #CFF0B4; animation: opcao-certa .6s var(--mola); }
+.cade-moldura { position: relative; flex: 1; min-height: 0; }
+.cade-janela {
+  position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; border: var(--contorno); border-radius: 28px;
+  touch-action: pan-x; scrollbar-width: none; overscroll-behavior: contain;
+}
+.cade-janela::-webkit-scrollbar { display: none; }
+.cade-mundo { position: relative; height: 100%; width: 100%; overflow: hidden; }
+.cade-fundo, .cade-fundo svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cade-item { position: absolute; border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cade-corpo { position: absolute; inset: 0; display: grid; place-items: center; animation: entrar-mola .5s var(--mola) both; transition: transform .45s var(--mola); }
+.cade-corpo img.arte { width: 88%; height: 88%; object-fit: contain; pointer-events: none; }
+/* escondido: a figura fica baixa, atrás da moita, com um pedaço de fora */
+.cade-item.coberto .cade-corpo img.arte { width: 74%; height: 74%; transform: translateY(-14%); }
+.cade-cobre { position: absolute; left: -8%; right: -8%; bottom: -4%; height: 60%; transition: transform .45s var(--mola), opacity .45s; transform-origin: 50% 100%; pointer-events: none; }
+.cade-cobre svg { width: 100%; height: 100%; display: block; }
+.cade-item.espiou .cade-cobre, .cade-item.achado .cade-cobre { transform: scaleY(.42); }
+.cade-item.achado { z-index: 5000 !important; }
+.cade-item.achado .cade-corpo { transform: scale(1.18); }
+.cade-item.achado::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #FFF6C9; opacity: .8; animation: entrar-mola .5s var(--mola) both; }
+.cade-item.mexendo { animation: cade-mexe .7s ease-in-out infinite; }
+@keyframes cade-mexe { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg) translateY(-5px); } 75% { transform: rotate(9deg) translateY(-5px); } }
+.cade-seta {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 6000; width: 72px; height: 72px; border-radius: 50%; border: var(--contorno); background: rgba(255,255,255,.88);
+  font-size: 52px; line-height: .8; font-weight: 900; color: var(--ameixa); padding: 0 0 10px; opacity: .92; transition: opacity .25s;
+}
+.cade-seta.esq { left: -4px; } .cade-seta.dir { right: -4px; }
+.cade-seta.some { opacity: 0; pointer-events: none; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .cade-raiz { flex-direction: row; }
+  .cade-bandeja { flex-direction: column; flex-wrap: wrap; align-content: center; max-width: 130px; }
+}
+@media (prefers-reduced-motion: reduce) { .cade-item.mexendo { animation-duration: 1.4s; } }
+/* os maiores procuram mais: só um pedacinho aparece */
+.cade-raiz[data-faixa="1"] .cade-cobre { height: 68%; }
+.cade-raiz[data-faixa="2"] .cade-cobre { height: 76%; }
