@@ -1,24 +1,22 @@
-// Grátis × Clube da Ivy (PLANO §4). Nesta versão a loja e o anúncio são SIMULADOS:
-// nenhum pagamento, nenhuma rede, nenhum SDK de anúncio. Tudo fica no aparelho.
+// Grátis × Clube da Ivy (PLANO §4). Nesta versão a loja é SIMULADA: nenhum pagamento, nenhuma rede.
+// O app não tem anúncios, nem na versão grátis (decisão de 31/12/2026): só a assinatura libera o Clube.
 //
-//   clubeAtivo()                          -> assinatura ativa ou passe do dia válido
-//   passeAtivo(), passeRestanteMs()       -> passe do dia (vale até a meia-noite)
+//   clubeAtivo()                          -> assinatura ativa
 //   nivelGratis(indice)                   -> os 3 primeiros níveis (0, 1, 2)
 //   liberado(tipo, indice)                -> tipo: 'nivel' | 'colorir' | 'carimbo' | 'pincel' | 'historinha'
 //   assinar(planoId)                      -> confirmação + provedorLoja.comprar; resolve true se assinou
 //   restaurarCompras()                    -> provedorLoja.restaurar; resolve true se achou assinatura
 //   cancelarAssinatura()                  -> provedorLoja.cancelar (na simulação: desliga na hora)
-//   passeDoDia()                          -> provedorAnuncio.exibir; libera tudo até a meia-noite
 //   pedirAdulto(guia?, { aoLiberar, item, onde })
 //        para a criança: "Esse é do Clube! Chama um adulto." + botão "Sou adulto" → portão → Área dos pais,
 //        seção Clube. Ao liberar, a Área dos pais volta sozinha para `item` (o que a criança tocou, já
 //        aberto); sem liberar, o Voltar leva para `onde` (onde ela estava). Padrão: a tela atual.
-//   definirProvedores({ loja, anuncio })  -> PONTO DE EXTENSÃO dos SDKs reais (ver abaixo)
+//   definirProvedores({ loja })           -> PONTO DE EXTENSÃO do SDK real (ver abaixo)
 //
 // Regra: nenhuma oferta, preço ou link aparece para a criança sem passar pelo portão dos pais.
 
 import { CONFIG } from '../../config.js';
-import { store, proximaMeiaNoite } from './store.js';
+import { store } from './store.js';
 import { el, botao, camada } from './ui.js';
 import { abrirPortao } from './portao.js';
 import { ir, telaAtual } from './navegacao.js';
@@ -35,11 +33,10 @@ const GRATIS = {
 };
 
 // =====================================================================================================
-// PONTO DE EXTENSÃO: provedorLoja e provedorAnuncio
+// PONTO DE EXTENSÃO: provedorLoja
 // -----------------------------------------------------------------------------------------------------
-// Para publicar, troque as implementações simuladas abaixo pelas dos SDKs reais (ex.: RevenueCat ou
-// Google Play Billing / StoreKit para a loja; AdMob com anúncio "recompensado" só para o adulto), via
-// definirProvedores({ loja, anuncio }) no main.js. O resto do app só conversa com estes contratos:
+// Para publicar, troque a loja simulada abaixo pela do SDK real (ex.: RevenueCat ou Google Play Billing /
+// StoreKit), via definirProvedores({ loja }) no main.js. O resto do app só conversa com este contrato:
 //
 //   provedorLoja = {
 //     nome: 'simulado',
@@ -47,10 +44,6 @@ const GRATIS = {
 //     async restaurar()     -> { plano, desde } | null      (assinatura ainda válida na conta da loja)
 //     async cancelar()      -> true                          (real: abre a página de assinaturas da loja,
 //                                                             e a assinatura só cai no fim do período)
-//   }
-//   provedorAnuncio = {
-//     nome: 'simulado',
-//     async exibir()        -> true se o adulto assistiu até o fim (libera o passe do dia)
 //   }
 // =====================================================================================================
 
@@ -89,54 +82,17 @@ const lojaSimulada = {
   async cancelar() { contaLoja.gravar(null); return true; },
 };
 
-const anuncioSimulado = {
-  nome: 'simulado',
-  exibir() {
-    const dur = CONFIG.duracaoAnuncioSimuladoS;
-    return new Promise((resolve) => {
-      let resta = dur;
-      const contador = el('div.anuncio-contador', String(resta));
-      const barra = el('div.anuncio-barra', el('div.anuncio-barra-cheia'));
-      const fechar = botao({ texto: 'Fechar', classe: 'branco desligado', aoTocar: () => c.fechar(true) });
-      const conteudo = el('div.anuncio-simulado',
-        el('span.selo-simulacao', 'ANÚNCIO SIMULADO'),
-        el('div.anuncio-tela',
-          el('div.anuncio-texto', 'Aqui apareceria um anúncio para o adulto.'),
-          el('div.anuncio-sub', 'Simulação: nenhum anúncio real é carregado.'),
-          contador,
-        ),
-        barra,
-        el('div.linha-botoes', fechar),
-      );
-      const c = camada(conteudo, { fechavel: false, classe: 'janela-anuncio', aoFechar: (ok) => { clearInterval(t); resolve(ok === true); } });
-      barra.firstChild.style.animationDuration = `${dur}s`;
-      const t = setInterval(() => {
-        resta--;
-        contador.textContent = resta > 0 ? String(resta) : '✓';
-        if (resta <= 0) { clearInterval(t); fechar.classList.remove('desligado'); }
-      }, 1000);
-    });
-  },
-};
-
 let provedorLoja = lojaSimulada;
-let provedorAnuncio = anuncioSimulado;
 
-/** troca a loja e/ou o anúncio (SDKs reais). Sem argumento, volta aos simulados. */
-export function definirProvedores({ loja, anuncio } = {}) {
-  provedorLoja = loja || lojaSimulada;
-  provedorAnuncio = anuncio || anuncioSimulado;
-}
-export function provedores() { return { loja: provedorLoja.nome, anuncio: provedorAnuncio.nome }; }
-export const simulado = () => provedorLoja === lojaSimulada || provedorAnuncio === anuncioSimulado;
+/** troca a loja (SDK real). Sem argumento, volta à simulada. */
+export function definirProvedores({ loja } = {}) { provedorLoja = loja || lojaSimulada; }
+export function provedores() { return { loja: provedorLoja.nome }; }
+export const simulado = () => provedorLoja === lojaSimulada;
 
 // ---------------- estado ----------------
 export function clubeAtivo() {
-  const c = store.estado.clube;
-  return !!c.assinatura || (c.passeAte || 0) > Date.now();
+  return !!store.estado.clube.assinatura;
 }
-export function passeAtivo() { return (store.estado.clube.passeAte || 0) > Date.now(); }
-export function passeRestanteMs() { return Math.max(0, (store.estado.clube.passeAte || 0) - Date.now()); }
 export function nivelGratis(indice) { return indice < GRATIS.nivel; }
 export function liberado(tipo, indice) { return indice < (GRATIS[tipo] ?? Infinity) || clubeAtivo(); }
 export function quantosGratis(tipo) { return GRATIS[tipo] ?? Infinity; }
@@ -164,15 +120,6 @@ export async function cancelarAssinatura() {
   await provedorLoja.cancelar();
   store.mudar((e) => { e.clube.assinatura = null; }, 'clube');
 }
-
-export async function passeDoDia() {
-  const ok = await provedorAnuncio.exibir();
-  if (!ok) return false;
-  store.mudar((e) => { e.clube.passeAte = proximaMeiaNoite(); }, 'clube');
-  som.tocar('vitoria');
-  return true;
-}
-export const passeDoDiaSimulado = passeDoDia;
 
 // ---------------- volta para a criança depois de liberar ----------------
 let retorno = null; // { item: {nome, params}, onde: {nome, params} }

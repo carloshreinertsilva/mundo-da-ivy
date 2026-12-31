@@ -44,7 +44,8 @@ export default {
     if (!jogo) throw new Error('jogo indisponível: ' + jogoId);
     const faixa = store.faixa() ?? 0;
     const niveis = niveisDe(jogo, faixa);
-    const nivel = jogo.nivelAvulso?.(nivelParam, faixa) || acharNivel(niveis, nivelParam);
+    const nivel = jogo.nivelAvulso?.(nivelParam, faixa) || acharNivel(niveis, nivelParam)
+      || (origem === 'cineminha' ? niveis[0] : null); // convite de desenho para um nível que esta idade não tem: começa do começo
     if (!nivel) throw new Error(`nível ${nivelParam} não existe em ${jogoId}`);
 
     // o balão da Ivy nunca cobre a barra de progresso: começa abaixo (ou depois) dela

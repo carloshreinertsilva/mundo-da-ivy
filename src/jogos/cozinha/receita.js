@@ -22,7 +22,7 @@ export function criarReceita(api) {
   const { nivel, faixa, rng, raiz, temporarios } = api;
   const chave = receitaDoNivel(nivel, rng, api.estado);
   const R = RECEITAS[chave];
-  const passos = R.passos;
+  const passos = [...R.passos]; // cópia: passos com o mesmo `livre` podem trocar de lugar (queijo ou salada primeiro)
   const modo = ['tocar', 'qual', 'ordem'].includes(nivel.modo) ? nivel.modo : 'qual';
   const escrever = modo === 'ordem' || faixa >= 2;
   if (!nivel.receita || nivel.receita === 'sorteio') api.definirTotal(passos.length);
@@ -113,7 +113,15 @@ export function criarReceita(api) {
 
   async function tocar(c) {
     if (!api.livre() || c.classList.contains('usada') || c.classList.contains('errada')) return;
-    const k = Number(c.dataset.passo);
+    let k = Number(c.dataset.passo);
+    if (k > i && passos[k].livre && passos.slice(i, k).every((p) => p.livre === passos[k].livre)) {
+      // as duas ordens valem: este passo passa a ser o da vez
+      const outro = alvoCerto();
+      [passos[i], passos[k]] = [passos[k], passos[i]];
+      if (outro) outro.dataset.passo = String(k);
+      c.dataset.passo = String(i);
+      k = i;
+    }
     if (k !== i) {
       api.errou(c, i === 0 ? F.maosPrimeiro : F.aindaNao, { apagar: modo === 'qual' });
       return;

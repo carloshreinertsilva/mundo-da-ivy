@@ -36,7 +36,7 @@ function padrao() {
     tempo: { data: '', segundos: 0, extraMin: 0 },
     // o que acerta de primeira, por faixa e habilidade (formato em aprendizado.js)
     aprendizado: { habs: {}, niveis: {}, dias: {} },
-    clube: { assinatura: null, passeAte: 0 },
+    clube: { assinatura: null },
     // Cineminha: vistos[id do desenho] = quantas vezes chegou ao fim
     // catalogo: desenhos novos que chegaram pela internet (dados/filmoteca.js)
     cineminha: { vistos: {}, catalogo: [] },
@@ -57,11 +57,6 @@ export function hojeISO() {
   if (hojeForcado) return hojeForcado;
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-/** milissegundos da próxima meia-noite local, a partir de hoje (respeita definirHoje) */
-export function proximaMeiaNoite() {
-  const [a, m, d] = hojeISO().split('-').map(Number);
-  return new Date(a, m - 1, d + 1, 0, 0, 0, 0).getTime();
 }
 
 // ---------------- armazenamento com fallback em memória ----------------
@@ -129,9 +124,40 @@ let estado = carregar();
 const ouvintes = new Set();
 let timerSalvar = 0;
 
+// Sem espaço, o progresso vale mais que os desenhos: sai a obra mais antiga da Galeria (de qualquer jogo),
+// uma a uma, até caber. Quantas saíram fica em estado.obrasTrocadas, para a Área dos pais contar.
+const EH_OBRA = /^galeria\/(\d+)/;
+function tirarObraMaisAntiga() {
+  let velha = null;
+  for (const k of todasAsChaves()) {
+    if (!k || !k.startsWith(PREFIXO_JOGO)) continue;
+    let dados; try { dados = JSON.parse(lerBruto(k) || '{}') || {}; } catch { continue; }
+    for (const c of Object.keys(dados)) {
+      const em = Number(EH_OBRA.exec(c)?.[1]);
+      if (em && (!velha || em < velha.em)) velha = { k, c, em, dados };
+    }
+  }
+  if (!velha) return false;
+  delete velha.dados[velha.c];
+  if (!gravarBruto(velha.k, JSON.stringify(velha.dados))) return false;
+  estado.obrasTrocadas = (estado.obrasTrocadas || 0) + 1;
+  return true;
+}
+/** grava; sem espaço, abre lugar e tenta de novo. `texto` é função: o estado muda ao abrir lugar */
+function gravarComLugar(chave, texto) {
+  for (let i = 0; i < 80; i++) {
+    if (gravarBruto(chave, texto())) return true;
+    if (!tirarObraMaisAntiga()) return false;
+  }
+  return false;
+}
+
 function salvarAgora() {
   clearTimeout(timerSalvar); timerSalvar = 0;
-  return gravarBruto(CHAVE, JSON.stringify(estado));
+  const ok = gravarComLugar(CHAVE, () => JSON.stringify(estado));
+  // nem assim coube: tenta outra vez daqui a pouco (o progresso continua na memória enquanto o app está aberto)
+  if (!ok) timerSalvar = setTimeout(salvarAgora, 15000);
+  return ok;
 }
 
 export const store = {
@@ -181,7 +207,9 @@ export const store = {
   salvarJogo(jogo, chave, valor) {
     const t = this.todosDoJogo(jogo);
     if (valor === null || valor === undefined) delete t[chave]; else t[chave] = valor;
-    const ok = gravarBruto(PREFIXO_JOGO + jogo, JSON.stringify(t));
+    let ok = gravarBruto(PREFIXO_JOGO + jogo, JSON.stringify(t));
+    // Desenhar e Colorir cuidam do próprio espaço (e avisam a criança); nos outros jogos, abre lugar aqui
+    if (!ok && !['desenhar', 'colorir'].includes(jogo)) ok = gravarComLugar(PREFIXO_JOGO + jogo, () => JSON.stringify(t));
     for (const o of [...ouvintes]) { try { o(estado, 'jogo:' + jogo); } catch {} }
     return ok;
   },

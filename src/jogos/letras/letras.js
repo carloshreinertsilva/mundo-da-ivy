@@ -28,6 +28,11 @@ export function nomeLetra(l) {
   return NOME_LETRA[semAcento(L)] || l;
 }
 export const capitalizar = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+/** "Bê de bola": a letra apresentada com a 1ª figura dela (todas gravadas); sem figura, só o nome */
+export function letraComFigura(l) {
+  const fig = FIGURAS[semAcento(l).toUpperCase()]?.[0];
+  return capitalizar(nomeLetra(l)) + (fig ? ` de ${fig.palavra}` : '');
+}
 
 /** "Águia" → "Aguia"; "maçã" → "maca" */
 export function semAcento(s) {

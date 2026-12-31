@@ -790,7 +790,8 @@ function criarColorir(ctx) {
     mesa.cores = {};
     pintadas.forEach((id, i) => {
       const r = mesa.prep.regioes.get(id);
-      if (r) depois(i * 35, () => mesa && espalhar(r, BRANCO));
+      // desfez ou pintou enquanto a limpeza ainda passava: esta parte já tem cor de novo, não apaga
+      if (r) depois(i * 35, () => mesa && !(id in mesa.cores) && espalhar(r, BRANCO));
     });
     mesa.avisouTudo = false;
     mesa.pararPulsoPronto?.();

@@ -19,7 +19,7 @@ export const FALAS_MEMORIA = {
 
   // pedaços para explicar o porquê de um par
   e: 'e',
-  sombraDe: 'e a sombra!',
+  sombraDe: 'E a sombra!',
   grandeEPequena: 'grande e pequena!',
   de: 'de',
   mais: 'mais',
@@ -46,6 +46,7 @@ export const FALAS_MEMORIA = {
   casasOlhe: 'Olha quem mora em cada casinha!',
   casasFechar: 'As portas vão fechar...',
   ondeEsta: 'Onde está',
+  cade: 'Cadê',
   eAgora: 'E agora:',
 };
 

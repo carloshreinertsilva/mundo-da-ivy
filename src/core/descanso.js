@@ -6,6 +6,7 @@
 //   iniciarDescanso()   -> liga o cronômetro (main.js)
 //   segundosHoje(), limiteSegundos(), limiteAtingido()
 //   telaBoaNoite        -> módulo de tela registrado como 'boanoite'
+//   jaAmanheceu()       -> a boa-noite aberta é de ontem e já passou das 5h (main.js volta para a casa)
 //
 // Pausa ativa ("Pausa para se mexer", opção dos pais; padrão: ligada, a cada 15 min de tela):
 // conta o tempo de tela desde o último movimento; quando passa do intervalo, na PRÓXIMA navegação entre
@@ -134,8 +135,16 @@ export function estenderTempo(min) {
   }, 'tempo');
 }
 
+const HORA_DE_ACORDAR = 5;
+let boaNoiteDe = null; // dia em que a tela de boa-noite abriu
+/** a tela de boa-noite é de um dia que já passou e já é de manhã */
+export function jaAmanheceu(hora = new Date().getHours()) {
+  return !!boaNoiteDe && boaNoiteDe !== hojeISO() && hora >= HORA_DE_ACORDAR;
+}
+
 export const telaBoaNoite = {
   criar() {
+    boaNoiteDe = hojeISO();
     const ivy = criarGuia('ivy', { lado: 'direita', classe: 'dormindo' });
     ivy.el.classList.add('piscando');
     ivy.aoTocar = () => { ivy.dizer(FALAS.boaNoite); };

@@ -7,7 +7,7 @@ import { niveisDaFaixa, nivelAvulso } from './niveis.js';
 import { gerarDesafio } from './desafios.js';
 import { criarRevoada } from './baloes.js';
 import { FALAS_LETRAS as FL } from './falas.js';
-import { nomeLetra, capitalizar, semAcento } from './letras.js';
+import { nomeLetra, letraComFigura, capitalizar, semAcento } from './letras.js';
 import { FALAS, umaDe } from '../../dados/falas.js';
 import { el, aoTocar } from '../../core/ui.js';
 import { imagemArte, rotuloArte } from '../../core/recursos.js';
@@ -406,7 +406,7 @@ export default {
             if (bloqueado() || b.classList.contains('ligada')) return;
             selecionar(b);
             ctx.voz.parar();
-            guia.dizer(capitalizar(nomeLetra(l)));
+            guia.dizer(`${letraComFigura(l)}!`);
           }, { som: 'toque', imediato: true });
           cima.append(b);
           return b;
@@ -642,7 +642,7 @@ export default {
               // balão errado só balança (não estoura) e os toques param um instante
               const quem = semAcento(b.letra).toUpperCase();
               b.btn.dataset.letra = quem;
-              errar(b.btn, `${FL.esseE} ${nomeLetra(quem)}. ${FL.procura} ${procurado()}!`);
+              errar(b.btn, `${letraComFigura(quem)}! ${d.qualquer ? FL.procura : FL.estoura} ${procurado()}!`);
             }
           },
         });

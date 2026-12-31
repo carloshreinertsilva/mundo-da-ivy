@@ -115,7 +115,7 @@ export default {
         const mostrar = () => {
           const x = lista[vez];
           lista.forEach((y) => y.el.classList.toggle('agora', y === x));
-          caixas.forEach((c) => { c.classList.remove('dica'); certa(c, !!x && c._id === x.id); });
+          caixas.forEach((c) => { c.classList.remove('dica', 'fx-pulsar'); certa(c, !!x && c._id === x.id); });
           errosAqui = 0;
         };
         caixas.forEach((c) => aoTocar(c, () => {
@@ -126,6 +126,7 @@ export default {
           errosAqui++;
           fx.balancar(c);
           som.tocar('erro');
+          if (!ctx.voz.falando) guia.dizer(F.ondeIsso);
           if (errosAqui >= 2) { const boa = caixas.find((k) => k._id === x.id); boa.classList.add('dica'); fx.pulsar(boa); }
         }, { som: null, intervalo: 200 }));
         mostrar();

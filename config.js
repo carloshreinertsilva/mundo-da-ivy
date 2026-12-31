@@ -3,7 +3,7 @@
 
 export const CONFIG = {
   nome: 'Mundo da Ivy',
-  versao: '0.1.0',
+  versao: '1.0.0',
 
   // Chave única do localStorage. O número no fim é a versão do formato salvo;
   // ao mudar o formato, crie uma migração em src/core/store.js (nunca apague o progresso).
@@ -32,7 +32,6 @@ export const CONFIG = {
     { id: 'mensal', rotulo: 'Mensal', preco: 'R$ 14,90 por mês', curto: 'R$ 14,90/mês', exemplo: true, teste: '7 dias grátis' },
     { id: 'anual', rotulo: 'Anual', preco: 'R$ 89,90 por ano', curto: 'R$ 89,90/ano', exemplo: true, teste: '7 dias grátis', destaque: 'Economia de 50%' },
   ],
-  duracaoAnuncioSimuladoS: 5,
 
   // Desenhos do Cineminha: os de noApp vêm dentro do app; os outros baixam de `endereco` e ficam no aparelho.
   // No app das lojas, `endereco` é o site onde os desenhos ficam: npm run build:app -- --endereco=https://…/desenhos/

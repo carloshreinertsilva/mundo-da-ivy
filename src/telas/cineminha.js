@@ -159,7 +159,7 @@ export default {
 
     const proximo = VARIOS ? proximoDesenho(d.id) : null;
     const fim = el('div.cine-fim',
-      !d.brincar ? null : botao({ icone: d.brincar.icone || svgLetra(d.brincar.letra), texto: d.brincar.texto, classe: 'grande grama cine-brincar', som: 'pop', aoTocar: () => ir('rodada', { jogo: d.brincar.jogo, nivel: d.brincar.nivel, origem: 'cineminha', desenho: d.id }) }),
+      !d.brincar ? null : botao({ icone: d.brincar.icone || (d.brincar.letra ? svgLetra(d.brincar.letra) : icone(d.brincar.jogo)), texto: d.brincar.texto, classe: 'grande grama cine-brincar', som: 'pop', aoTocar: () => ir('rodada', { jogo: d.brincar.jogo, nivel: d.brincar.nivel, origem: 'cineminha', desenho: d.id }) }),
       botao({ icone: 'denovo', texto: 'Ver de novo', classe: 'grande ceu cine-denovo', som: 'pop', imediato: false, aoTocar: () => tocar({ doComeco: true }) }),
       proximo ? botao({ icone: 'proximo', texto: 'Próximo', classe: 'grande cine-proximo', rotulo: `Próximo desenho: ${proximo.nome}`, som: 'pop', aoTocar: () => ir('cineminha', { desenho: proximo.id }) }) : null,
     );

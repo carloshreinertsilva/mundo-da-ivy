@@ -8,6 +8,7 @@ import { ir } from '../core/navegacao.js';
 import { som } from '../core/som.js';
 import { fx } from '../core/fx.js';
 import { FALAS } from '../dados/falas.js';
+import { recadoFamilia } from './recado.js';
 
 const CORES_BOLO = [
   { massa: '#F7A8C8', cobertura: '#FFF3F8', detalhe: '#F0508A' },
@@ -66,6 +67,7 @@ export default {
       ivy.comemorar(); amora.comemorar();
       ivy.instrucao('');
       await Promise.race([ivy.dizer(FALAS.idadeEscolhida), esperar(2600)]);
+      if (vivo) { ivy.calarBalao(); await recadoFamilia(); }
       if (vivo) ir('casa', { primeira: true });
     }
 

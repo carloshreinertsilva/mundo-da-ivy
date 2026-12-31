@@ -755,7 +755,6 @@
 }
 .pais-clube-botoes { justify-content: flex-start; }
 .pais-sub { margin: 10px 0 0; font-size: 18px; }
-.pais-passe { font-size: 17px; min-height: 58px; align-self: flex-start; }
 .pais-liberado { padding: 10px 24px; text-align: center; }
 .pais-liberado h2 { margin: 0 0 4px; color: #3E7D1E; }
 .pais-aprendeu { margin: 8px 0 12px; }
@@ -819,22 +818,12 @@
   .janela-portao { padding: 14px 72px 14px 14px; } /* o X fica ao lado do teclado, sem cobrir o 3 */
 }
 
-.loja-simulada, .anuncio-simulado { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.loja-simulada { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .loja-simulada .pequeno { font-size: 15px; opacity: .8; max-width: 420px; }
 .janela-loja { width: min(92vw, 480px); }
 .loja-simulada h2 { margin: 4px 0 0; }
 .loja-simulada p { margin: 0; }
 .loja-preco { font-size: 26px; font-weight: 900; color: var(--anil); }
-.janela-anuncio { width: min(92vw, 520px); }
-.anuncio-tela {
-  width: 100%; min-height: 180px; margin: 10px 0; border: 3px dashed #9E8FA6; border-radius: 18px; background: #F1ECF3;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 14px;
-}
-.anuncio-texto { font-size: 20px; }
-.anuncio-sub { font-size: 15px; opacity: .7; }
-.anuncio-contador { font-size: 46px; font-weight: 900; color: var(--anil); }
-.anuncio-barra { width: 100%; height: 12px; border-radius: 999px; background: #E3DAE7; border: 2px solid var(--ameixa); overflow: hidden; }
-.anuncio-barra-cheia { height: 100%; width: 0; background: var(--grama); animation: encher-barra linear forwards; }
 @keyframes encher-barra { to { width: 100%; } }
 .pedir-adulto { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 30px 0; }
 .pedir-adulto-cadeado { width: 90px; height: 90px; animation: pulsar 1.4s ease-in-out infinite; }
@@ -1061,3 +1050,14 @@
 @media (orientation: landscape) and (max-height: 500px) { .historinhas[data-estado="estante"] .cine-estante { grid-template-columns: repeat(4, 1fr); padding-top: 24px; padding-left: calc(var(--seg-esq) + 78px); } }
 .hist-cadeado { background: #fff; border: 3px solid #3B2440; border-radius: 50%; padding: 5px; box-sizing: border-box; }
 .cine-cartao[data-clube="sim"] .cine-cartao-capa img { filter: brightness(.72) saturate(.8); }
+
+/* ---------- Área dos pais: atalhos, caminho recolhido e recado para a família ---------- */
+.pais-atalhos { display: flex; flex-wrap: wrap; gap: 8px; max-width: 1100px; margin: 0 auto 14px; }
+.pais-cartao.fechado .pais-caminho { display: none; }
+.recado-familia { max-width: 460px; text-align: left; }
+.recado-familia h2 { margin: 0 44px 10px 0; font-size: 24px; }
+.recado-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.recado-lista li { display: flex; gap: 12px; align-items: center; font-size: 17px; line-height: 1.35; }
+.recado-icone { flex: none; width: 42px; height: 42px; } .recado-icone svg { width: 100%; height: 100%; }
+.portao-teclado.descansando { opacity: .4; pointer-events: none; }
+@media (max-height: 460px) { .janela-recado { padding-top: 10px; padding-bottom: 14px; } .recado-familia { max-width: 600px; } .recado-familia h2 { font-size: 20px; margin-bottom: 4px; } .recado-lista { gap: 4px; } .recado-lista li { font-size: 15px; } .recado-lista li:first-child { padding-right: 52px; } .recado-icone { width: 32px; height: 32px; } .recado-familia .pais-ajuda { margin: 4px 0; } }

@@ -1,5 +1,5 @@
 // Área dos pais (sempre atrás do portão): idade, nome, limite diário, som/música/voz, idioma do jogo Idiomas,
-// Clube da Ivy (assinatura e passe do dia SIMULADOS), resumo do que a criança aprendeu,
+// Clube da Ivy (assinatura SIMULADA), resumo do que a criança aprendeu,
 // zerar progresso, política de privacidade e créditos/licenças (src/telas/creditos.js).
 
 import { CONFIG } from '../../config.js';
@@ -8,7 +8,7 @@ import { el, aoTocar, botao, perguntar, camada } from '../core/ui.js';
 import { ir } from '../core/navegacao.js';
 import { som } from '../core/som.js';
 import { voz } from '../core/voz.js';
-import { clubeAtivo, passeAtivo, passeRestanteMs, assinar, restaurarCompras, cancelarAssinatura, passeDoDia, pegarRetorno, quantosGratis } from '../core/clube.js';
+import { simulado, assinar, restaurarCompras, cancelarAssinatura, pegarRetorno, quantosGratis } from '../core/clube.js';
 import { icone, iconeIlha } from '../core/icones.js';
 import { segundosHoje, OPCOES_PAUSA_MOVIMENTO, pausaMovimentoMin, definirPausaMovimento } from '../core/descanso.js';
 import { resumoSemana } from '../core/aprendizado.js';
@@ -21,6 +21,7 @@ import { fase, paraBaixar, pesoDe, baixar } from '../dados/filmoteca.js';
 import { flores } from '../core/diario.js';
 import { carregarTodos, niveisDe } from '../jogos/registro.js';
 import { secaoCreditos } from './creditos.js';
+import { recadoFamilia } from './recado.js';
 
 function secao(titulo, ...conteudo) {
   return el('section.pais-cartao.cartao', el('h2', titulo), ...conteudo);
@@ -66,7 +67,7 @@ export default {
     );
     const campoNome = el('input.pais-nome', { type: 'text', maxlength: '20', placeholder: 'Nome (opcional)', value: e.perfil.nome || '', autocomplete: 'off' });
     campoNome.addEventListener('change', () => { store.mudar((s) => { s.perfil.nome = campoNome.value.trim().slice(0, 20); }, 'perfil'); desenharSemana(); });
-    const nome = secao('Nome', el('p.pais-ajuda', 'Opcional. A Ivy usa para dizer oi. Fica só neste aparelho.'), campoNome);
+    const nome = secao('Nome', el('p.pais-ajuda', 'Opcional. Aparece no balão da Ivy quando ela diz oi e no resumo da semana.'), campoNome);
 
     // ---- tempo ----
     const tempo = secao('Tempo por dia',
@@ -113,12 +114,7 @@ export default {
     const comNiveis = jogos.filter((j) => j.jogo.tipo !== 'livre').length;
     const clubeCorpo = el('div.pais-clube');
     const dataBR = (ms) => new Date(ms).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    const restante = () => {
-      const m = Math.ceil(passeRestanteMs() / 60000);
-      return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min` : `${m} min`;
-    };
     const item = (ic, texto) => el('li', el('span.pais-lista-icone', { html: ic }), el('span', texto));
-    let timerPasse = 0;
     function liberou() {
       desenharClube();
       if (!retorno?.item) return;
@@ -127,17 +123,13 @@ export default {
       setTimeout(() => { c.fechar(); ir(retorno.item.nome, retorno.item.params || {}); }, 1300);
     }
     function desenharClube() {
-      clearTimeout(timerPasse);
       clubeCorpo.innerHTML = '';
       const c = store.estado.clube;
-      clubeCorpo.append(el('span.selo-simulacao', 'SIMULAÇÃO: nenhuma cobrança, nenhum anúncio real'));
+      if (simulado()) clubeCorpo.append(el('span.selo-simulacao', 'SIMULAÇÃO: nenhuma cobrança'));
       // estado atual
       if (c.assinatura) {
         const plano = CONFIG.planos.find((p) => p.id === c.assinatura.plano);
         clubeCorpo.append(el('p.pais-status.ativo', `Clube ativo desde ${dataBR(c.assinatura.desde)} (plano ${plano?.rotulo || c.assinatura.plano}). Tudo liberado.`));
-      } else if (passeAtivo()) {
-        clubeCorpo.append(el('p.pais-status.ativo', `Passe do dia ativo: tudo liberado até a meia-noite (faltam ${restante()}).`));
-        timerPasse = setTimeout(desenharClube, 60000);
       } else {
         clubeCorpo.append(el('p.pais-status', 'Agora: versão grátis.'));
       }
@@ -148,6 +140,7 @@ export default {
           item(iconeIlha('colorir'), `${quantosGratis('colorir')} páginas de colorir`),
           item(iconeIlha('desenhar'), `Desenhar com ${quantosGratis('pincel')} pincéis e ${quantosGratis('carimbo')} carimbos`),
           item(iconeIlha('historinhas'), `${quantosGratis('historinha')} historinhas e todas as missões Juntinhos`),
+          item(iconeIlha('cineminha'), `Os ${DESENHOS.length} desenhos do Cineminha`),
           item(icone('bau'), 'Aventura do dia, álbum, jardim e galeria'),
         )),
         el('div.pais-coluna.clube', el('h3', 'Clube da Ivy'), el('ul.pais-lista',
@@ -156,9 +149,9 @@ export default {
           item(iconeIlha('desenhar'), 'Todos os pincéis e carimbos'),
           item(iconeIlha('historinhas'), `As ${HISTORINHAS.length} historinhas`),
           item(icone('bau'), 'Aventura do dia com novidades de todos os níveis'),
-          item(icone('ok'), 'Sem anúncios'),
         )),
       ));
+      clubeCorpo.append(el('p.pais-ajuda', 'O Mundo da Ivy não tem anúncios, nem na versão grátis.'));
       if (c.assinatura) {
         clubeCorpo.append(el('div.linha-botoes.pais-clube-botoes',
           botao({ texto: 'Cancelar assinatura (simulação)', classe: 'branco pequeno', aoTocar: async () => {
@@ -186,14 +179,6 @@ export default {
           if (ok) liberou();
           else perguntar({ titulo: 'Nenhuma assinatura encontrada', texto: 'Não achamos uma assinatura ativa nesta conta da loja (simulação).', botoes: [{ texto: 'OK', valor: true, classe: 'grama' }] });
         } })));
-      // passe do dia
-      if (!passeAtivo()) {
-        clubeCorpo.append(
-          el('h3.pais-sub', 'Passe do dia'),
-          el('p.pais-ajuda', 'Um adulto assiste a um anúncio curto e tudo fica liberado até a meia-noite de hoje.'),
-          botao({ texto: 'Assistir anúncio (simulado)', classe: 'manga pais-passe', aoTocar: async () => { if (await passeDoDia()) liberou(); } }),
-        );
-      }
     }
     desenharClube();
     const clube = secao('Clube da Ivy', clubeCorpo);
@@ -236,6 +221,11 @@ export default {
 
     // ---- caminho dos jogos (refeito ao trocar a idade) ----
     const aprendeu = secao('Caminho nos jogos');
+    aprendeu.classList.add('fechado');
+    const verCaminho = botao({ texto: 'Ver cada jogo', classe: 'branco pequeno pais-ver-caminho', aoTocar: () => {
+      const fechado = aprendeu.classList.toggle('fechado');
+      verCaminho.querySelector('span').replaceChildren(fechado ? 'Ver cada jogo' : 'Fechar');
+    } });
     function desenharAprendeu() {
       const faixa = store.faixa() ?? 0;
       const linhas = jogos.filter((j) => j.jogo.tipo !== 'livre').map(({ id, nome, jogo }) => {
@@ -255,8 +245,8 @@ export default {
         );
       });
       const { obtidas, total } = contagem();
-      aprendeu.replaceChildren(aprendeu.firstChild, ...linhas,
-        el('p.pais-ajuda', `Figurinhas: ${obtidas} de ${total}. Flores no jardim: ${flores().length}. Desenhos vistos no Cineminha: ${DESENHOS.filter((d) => store.estado.cineminha.vistos[d.id]).length} de ${DESENHOS.length}.`));
+      aprendeu.replaceChildren(aprendeu.firstChild, el('p.pais-ajuda', `Figurinhas: ${obtidas} de ${total}. Flores no jardim: ${flores().length}. Desenhos vistos no Cineminha: ${DESENHOS.filter((d) => store.estado.cineminha.vistos[d.id]).length} de ${DESENHOS.length}.`),
+        verCaminho, el('div.pais-caminho', ...linhas));
     }
     desenharAprendeu();
 
@@ -327,14 +317,32 @@ export default {
     );
 
     const privacidade = secao('Privacidade',
-      el('p.pais-texto', 'O Mundo da Ivy não tem login, não coleta dados e não envia nada sobre a criança. Todo o progresso fica guardado só neste aparelho. A internet é usada só para baixar desenhos do Cineminha. Não há links externos nem compras fora desta área protegida.'),
+      el('p.pais-texto', 'O Mundo da Ivy não tem login, não coleta dados e não envia nada sobre a criança. O progresso fica guardado neste aparelho; se o backup do aparelho estiver ligado, uma cópia pode ir para a conta Google ou Apple da família. A internet é usada só para baixar desenhos do Cineminha, de um servidor na Cloudflare, que, como em todo download, recebe o endereço de internet do aparelho. Não há links externos nem compras fora desta área protegida.'),
       el('p.pais-versao', `${CONFIG.nome} · versão ${CONFIG.versao}`),
     );
+
+    // ---- faltou espaço e desenhos antigos da Galeria saíram para o progresso caber: conta uma vez ----
+    const trocadas = store.estado.obrasTrocadas || 0;
+    const avisos = !trocadas ? [] : [secao('Pouco espaço no aparelho',
+      el('p.pais-texto', `Para não perder o progresso, ${trocadas === 1 ? 'o desenho mais antigo da Galeria foi apagado' : `os ${trocadas} desenhos mais antigos da Galeria foram apagados`}. Liberar espaço no aparelho evita que isso se repita.`))];
+    if (trocadas) store.mudar((s) => { s.obrasTrocadas = 0; }, 'config');
+
+    const comoFunciona = secao('Como funciona',
+      el('p.pais-ajuda', 'O recado que aparece na primeira abertura: tempo por dia, resumo da semana e o que fica com os adultos.'),
+      botao({ texto: 'Ler de novo', classe: 'branco pequeno pais-recado', aoTocar: () => recadoFamilia() }));
+
+    // ---- atalhos: no celular a página é comprida ----
+    const atalhos = el('nav.pais-atalhos', { 'aria-label': 'Ir para' },
+      [['Semana', semana], ['Clube', clube], ['Tempo', tempo], ['Idade', idade], ['Som', sons], ['Idiomas', idiomas]].map(([texto, alvo]) => {
+        const b = el('button.pais-opcao', { type: 'button' }, texto);
+        aoTocar(b, () => alvo.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        return b;
+      }));
 
     // veio de um cadeado: o Voltar leva de volta para onde a criança estava
     const sair = () => (params.volta ? ir(params.volta.nome, params.volta.params || {}) : retorno?.onde ? ir(retorno.onde.nome, retorno.onde.params || {}) : ir('casa'));
     const voltar = botao({ icone: 'casa', classe: 'redondo rosa', rotulo: 'Voltar para a casa', aoTocar: sair });
-    const area = el('div.pais-area.rolavel', el('div.pais-colunas', semana, idade, nome, tempo, aprendeu, clube, sons, cartaoDesenhos, idiomas, zerar, privacidade, secaoCreditos()));
+    const area = el('div.pais-area.rolavel', atalhos, el('div.pais-colunas', ...avisos, semana, clube, tempo, idade, nome, aprendeu, sons, cartaoDesenhos, idiomas, comoFunciona, zerar, privacidade, secaoCreditos()));
     const tela = el('div.pais',
       el('div.barra-tela', voltar, el('h1.titulo-tela', 'Área dos pais')),
       area,
@@ -343,7 +351,7 @@ export default {
     return {
       el: tela,
       voltar: sair,
-      destruir() { clearTimeout(timerPasse); largarPacotes(); baixandoTodos = false; },
+      destruir() { largarPacotes(); baixandoTodos = false; },
       aoMostrar() {
         som.musica(false);
         const alvo = { clube, desenhos: cartaoDesenhos }[params.secao];

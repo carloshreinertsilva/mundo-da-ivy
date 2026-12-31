@@ -14,7 +14,7 @@ import { registrarTelas, ir, telaAtual, aoTrocarTela, voltarTela } from './core/
 import { fecharCamadaDoTopo } from './core/ui.js';
 import { carregarRecursos, precarregarPersonagens } from './core/recursos.js';
 import { pacotes } from './core/pacotes.js';
-import { iniciarDescanso, telaBoaNoite } from './core/descanso.js';
+import { iniciarDescanso, telaBoaNoite, jaAmanheceu } from './core/descanso.js';
 import { carregarTodos, carregarJogo, niveisDe } from './jogos/registro.js';
 import { registrarDiaJogado } from './core/diario.js';
 import { ganharEstrelas } from './core/figurinhas.js';
@@ -91,9 +91,11 @@ function vigiarVirada() {
   let dia = hojeISO();
   const conferir = () => {
     const agora = hojeISO();
+    const t = telaAtual();
+    // boa-noite: some quando amanhece (não à meia-noite, para não acordar ninguém)
+    if (t?.nome === 'boanoite' && jaAmanheceu()) { dia = agora; ir('casa'); return; }
     if (agora === dia) return;
     dia = agora;
-    const t = telaAtual();
     if (t && ['casa', 'trilha', 'jardim'].includes(t.nome)) ir(t.nome, t.params);
   };
   setInterval(conferir, 30000);

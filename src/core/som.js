@@ -20,6 +20,7 @@ import { store } from './store.js';
 import { CONFIG } from '../../config.js';
 
 const MUDO = new URLSearchParams(location.search).has('mudo');
+const SEM_MUSICA = new URLSearchParams(location.search).has('semmusica'); // só para testes (tool/teste-musica.html)
 
 let ac = null;          // AudioContext
 let mestre = null;      // ganho geral dos efeitos
@@ -31,7 +32,7 @@ let passo = 0;
 
 function audioOk() { return !MUDO && !!(window.AudioContext || window.webkitAudioContext); }
 function somLigado() { return !MUDO && store.estado.config.som !== false; }
-function musicaLigada() { return !MUDO && store.estado.config.musica !== false; }
+function musicaLigada() { return !MUDO && !SEM_MUSICA && store.estado.config.musica !== false; }
 
 function garantirContexto() {
   if (ac || !audioOk()) return ac;

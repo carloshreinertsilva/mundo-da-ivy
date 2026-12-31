@@ -87,7 +87,7 @@ function gerarPar(tipo, nivel, rng, usados, qtd) {
       const nome = livre(SOMBRAS, usados.arte, rng);
       if (!nome) return null;
       usados.arte.add(nome);
-      const frase = `${maiuscula(rotuloArte(nome))} ${F.sombraDe}`;
+      const frase = `${maiuscula(rotuloArte(nome))}! ${F.sombraDe}`;
       return { tipo, frentes: [{ arte: nome }, { arte: nome, sombra: true }], fala: frase, porque: frase };
     }
     case 'numero': {

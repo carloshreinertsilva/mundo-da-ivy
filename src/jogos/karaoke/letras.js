@@ -17,14 +17,14 @@ const PROPRIAS = {
     melodia: `G4:0.5 G4 E4:0.5 G4:0.5 G4 E4:0.5 F4:0.5 F4:0.5 D4:0.5 F4:0.5 E4:2 | C4:0.5 E4 E4:0.5 D4:0.5 F4 F4:0.5 E4:0.5 D4:0.5 G4:2 |
               G4:0.5 A4 A4:0.5 G4:0.5 E4:0.5 F4:0.5 G4 F4:0.5 E4:2 | D4:0.5 D4:0.5 E4:0.5 F4:0.5 E4 D4 B3 C4:2`,
     versos: [['Es-co-va, es-co-va, pra lá e pra cá,', 'escova-de-dentes'], ['em ci-ma, em-bai-xo, sem pa-rar!', 'dente'],
-      ['Meu den-te fi-ca bem bran-qui-nho', 'dente'], ['e~o meu so-rri-so vai bri-lhar!', 'brilhos']],
+      ['Meu den-te fi-ca bem bran-qui-nho', 'dente'], ['e~o meu sor-ri-so vai bri-lhar!', 'brilhos']],
   },
   guarda: {
     titulo: 'Cada coisa no lugar', bpm: 108,
     melodia: `C4:0.5 E4:0.5 C4:0.5 E4:0.5 G4:0.5 G4:0.5 A4 G4 | F4:0.5 F4:0.5 F4 E4:0.5 E4:0.5 D4 D4 |
               C4:0.5 E4:0.5 G4 A4 G4:0.5 E4:0.5 G4:2 | F4:0.5 E4:0.5 D4:0.5 E4:0.5 F4:0.5 D4 C4:2`,
-    versos: [['Guar-da, guar-da, guar-da~a bo-la,', 'bola'], ['guar-da~o trem e~o ca-rri-nho!', 'carro'],
-      ['Ca-da coi-sa no lu-gar,', 'cesta'], ['e~o quar-to~a-rru-ma-di-nho!', 'casa']],
+    versos: [['Guar-da, guar-da, guar-da~a bo-la,', 'bola'], ['guar-da~o trem e~o car-ri-nho!', 'carro'],
+      ['Ca-da coi-sa no lu-gar,', 'cesta'], ['e~o quar-to~ar-ru-ma-di-nho!', 'casa']],
   },
 };
 const TRADICIONAIS = {

@@ -13,7 +13,7 @@ import {
   FICHAS, GRUPOS, bichosDe, parecidos, sombrasIguais, FAMILIAS_SOMBRA, AMBIENTES, FLORESTA_OU_FAZENDA,
   CLASSES, MOVIMENTOS, COMIDAS, CONJUNTOS, PISTAS, satisfazTodas, textoPista,
 } from './dados.js';
-import { FALAS_BICHOS as F, oBicho, OBicho, doBicho, listaOu, nomeBicho } from './falas.js';
+import { FALAS_BICHOS as F, oBicho, OBicho, doBicho, listaOu, nomeBicho, capitalizar } from './falas.js';
 import { COBERTURAS, ONDAS, decorAmbiente, ICONES, iconePatas, ALTO_FALANTE } from './cenarios.js';
 import { temSom } from './sons.js';
 
@@ -396,7 +396,7 @@ export const MECANICAS = {
         },
         errou(dd, alvo) {
           alvo.classList.add('aberto');
-          return `${F.aquiEsta} ${oBicho(alvo.dataset.valor)}! ${F.procuraDeNovo}`;
+          return `${capitalizar(nomeBicho(alvo.dataset.valor))}! ${F.procuraDeNovo}`;
         },
         async celebrar(dd, alvo) {
           achado = true;

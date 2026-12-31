@@ -11,6 +11,9 @@ import { ARTE } from '../../dados/arte.js';
 import { FALAS, umaDe } from '../../dados/falas.js';
 import { FALAS_MEMORIA as F, maiuscula } from './falas.js';
 import { BICHOS } from './conteudo.js';
+
+// destes só há gravação de "Cadê o gato?" (dos outros, "Onde está...?")
+const SO_CADE = ['gato', 'galinha', 'sapo', 'baleia'];
 import { caber, svgCasinha, comemorarFala, criarSinal, SVG_PRONTO } from './util.js';
 
 const CORES_CASA = ['#FFC93C', '#8FD8E8', '#9CD66B', '#F7A8C8', '#C9B2E6', '#F2D49B'];
@@ -118,7 +121,7 @@ export function jogarCasinhas(ctx, relogio) {
     d.errosAqui = 0;
     d.casas.forEach((c) => { c.el.setAttribute('aria-label', 'casinha'); delete c.el.dataset.certa; });
     if (ctx.debug) alvo.el.dataset.certa = 'sim';
-    const pergunta = `${d.k > 0 ? F.eAgora + ' ' : ''}${F.ondeEsta} ${comArtigo(alvo.bicho)}?`;
+    const pergunta = `${d.k > 0 ? F.eAgora + ' ' : ''}${SO_CADE.includes(alvo.bicho) ? F.cade : F.ondeEsta} ${comArtigo(alvo.bicho)}?`;
     guia.instrucao(pergunta);
     ctx.voz.parar();
     guia.dizer(pergunta);

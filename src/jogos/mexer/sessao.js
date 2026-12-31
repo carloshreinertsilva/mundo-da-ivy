@@ -26,6 +26,7 @@ const SEQ_POOL = [['girafa', 'sapo', 'tatu', 'leleco', 'marchar', 'arvore', 'esp
 function poolMandou(faixa) {
   const ids = [...Object.keys(MOVIMENTOS), ...Object.keys(GESTOS)];
   return ids.filter((id) => {
+    if (id === 'estatua') return false; // "Consegui!" e "Fiquei parado!" seriam os dois certos
     const m = movimento(id);
     return m.quem !== 'amora' && (m.faixaMin ?? 0) <= faixa && m.ordem;
   });

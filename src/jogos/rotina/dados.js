@@ -5,7 +5,7 @@ export const FALAS_ROTINA = {
   maos: 'Hora de lavar as mãos! Esfrega bem com o sabonete.',
   maosFim: 'Mãos limpinhas e cheirosas!',
   guardar: 'Quanta bagunça! Toca nos brinquedos para guardar.',
-  onde: 'Vamos guardar tudo! Onde fica isso?',
+  onde: 'Vamos guardar tudo! Onde fica isso?', ondeIsso: 'Onde fica isso?',
   guardarFim: 'Tudo no lugar! Ficou lindo!',
   dormir: 'É hora de dormir. Apaga as luzes, uma por uma.',
   dormirFim: 'Boa noite! Durma bem!',
